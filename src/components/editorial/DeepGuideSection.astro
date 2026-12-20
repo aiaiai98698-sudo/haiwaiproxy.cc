@@ -1,0 +1,265 @@
+---
+import { getEntry, render } from 'astro:content';
+import JsonLd from '../seo/JsonLd.astro';
+import { formatDateYYYYMMDD } from '../../lib/site';
+
+interface Props {
+  guideId: string;
+  includeFaqSchema?: boolean;
+}
+
+const { guideId, includeFaqSchema = true } = Astro.props;
+const entry = await getEntry('guides', guideId);
+if (!entry) {
+  throw new Error(`Missing guide entry: ${guideId}`);
+}
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2);
+
+const faqSchema =
+  includeFaqSchema && entry.data.faqs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: entry.data.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
+      }
+    : null;
+---
+
+{faqSchema && <JsonLd data={faqSchema} />}
+
+<section class="deep-guide-wrap" id="deep-guide" aria-labelledby="deep-guide-title">
+  <div class="card deep-guide-card">
+    <header class="deep-guide-header">
+      <div class="deep-guide-badges">
+        <span class="pill pill-lime">深度专题研究指南</span>
+        <span class="pill pill-blue">{entry.data.cluster}</span>
+        <span class="pill pill-muted tabular">更新：{formatDateYYYYMMDD(entry.data.updatedAt)}</span>
+        <span class="pill pill-warn">待人工复核</span>
+      </div>
+      <h2 id="deep-guide-title" class="deep-guide-main-title">{entry.data.title}</h2>
+      <p class="deep-guide-summary">{entry.data.summary}</p>
+
+      {toc.length > 0 && (
+        <nav class="deep-toc" aria-label="专题深度指南目录">
+          <span class="deep-toc-label">本指南目录</span>
+          <ol>
+            {toc.map((h) => (
+              <li><a href={`#${h.slug}`}>{h.text}</a></li>
+            ))}
+          </ol>
+        </nav>
+      )}
+    </header>
+
+    <div class="deep-guide-body prose">
+      <Content />
+    </div>
+
+    {entry.data.faqs.length > 0 && (
+      <div class="deep-faq-block" id="guide-faq">
+        <div class="deep-faq-head">
+          <h3>专题高频问答（FAQ）</h3>
+          <div class="deep-faq-tools">
+            <button type="button" class="chip" data-faq-toggle="open">展开全部</button>
+            <button type="button" class="chip" data-faq-toggle="close">收起全部</button>
+            <a href="#deep-guide" class="chip deep-top-chip">↑ 回到目录</a>
+          </div>
+        </div>
+        <div class="deep-faq-list">
+          {entry.data.faqs.map((f) => (
+            <details class="deep-faq-item">
+              <summary>{f.question}</summary>
+              <p>{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {entry.data.sources.length > 0 && (
+      <footer class="deep-sources">
+        <h3>参考依据与资料边界</h3>
+        <ul>
+          {entry.data.sources.map((s) => (
+            <li>{s}</li>
+          ))}
+        </ul>
+      </footer>
+    )}
+  </div>
+</section>
+
+<style>
+  .deep-guide-wrap {
+    margin-top: 2.2rem;
+  }
+  .deep-guide-card {
+    padding: clamp(20px, 3vw, 38px);
+    background: #fff;
+  }
+  .deep-guide-header {
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 1.4rem;
+    margin-bottom: 1.8rem;
+  }
+  .deep-guide-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .deep-guide-main-title {
+    font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+    font-weight: 800;
+    color: var(--color-navy);
+    margin: 0 0 10px;
+    line-height: 1.3;
+  }
+  .deep-guide-summary {
+    color: var(--color-text-muted);
+    font-size: 0.96rem;
+    margin: 0 0 16px;
+    line-height: 1.65;
+  }
+  .deep-toc {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+  }
+  .deep-toc-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--color-blue);
+    margin-bottom: 8px;
+    letter-spacing: 0.03em;
+  }
+  .deep-toc ol {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px 18px;
+    font-size: 0.88rem;
+  }
+  @media (min-width: 780px) {
+    .deep-toc ol {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .deep-toc a {
+    color: var(--color-text);
+    font-weight: 500;
+  }
+  .deep-toc a:hover {
+    color: var(--color-blue);
+  }
+  .deep-guide-body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2rem 0;
+    font-size: 0.9rem;
+    display: block;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+  .deep-guide-body :global(thead) {
+    background: var(--color-surface-alt);
+  }
+  .deep-guide-body :global(th),
+  .deep-guide-body :global(td) {
+    padding: 10px 13px;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+    min-width: 110px;
+  }
+  .deep-guide-body :global(tr:last-child td) {
+    border-bottom: none;
+  }
+  .deep-faq-block {
+    margin-top: 2.2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+  .deep-faq-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .deep-faq-head h3 {
+    font-size: 1.18rem;
+    margin: 0;
+  }
+  .deep-faq-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .deep-top-chip {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+  .deep-faq-list {
+    display: grid;
+    gap: 10px;
+  }
+  .deep-faq-item {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    background: var(--color-bg);
+  }
+  .deep-faq-item summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--color-navy);
+    font-size: 0.95rem;
+  }
+  .deep-faq-item p {
+    margin: 10px 0 0;
+    font-size: 0.91rem;
+    color: var(--color-text);
+    line-height: 1.65;
+  }
+  .deep-sources {
+    margin-top: 1.8rem;
+    padding: 16px 18px;
+    background: var(--color-surface-alt);
+    border-radius: var(--radius-md);
+    font-size: 0.87rem;
+  }
+  .deep-sources h3 {
+    font-size: 0.98rem;
+    margin: 0 0 8px;
+  }
+  .deep-sources ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--color-text-muted);
+  }
+</style>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('[data-faq-toggle]') as HTMLButtonElement | null;
+    if (!btn) return;
+    const block = btn.closest('.deep-faq-block');
+    if (!block) return;
+    const open = btn.dataset.faqToggle === 'open';
+    block.querySelectorAll('details.deep-faq-item').forEach((d) => {
+      (d as HTMLDetailsElement).open = open;
+    });
+  });
+</script>

@@ -1,0 +1,46 @@
+{
+  "name": "haiwaiproxy-cc",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build && node scripts/postbuild.mjs && npx pagefind --site dist",
+    "build:preview": "INDEXABLE=false astro build && INDEXABLE=false node scripts/postbuild.mjs && npx pagefind --site dist",
+    "build:production": "INDEXABLE=true astro build && INDEXABLE=true node scripts/postbuild.mjs && npx pagefind --site dist",
+    "preview": "astro preview",
+    "astro:check": "astro check",
+    "data:import": "python3 scripts/import_sources.py",
+    "data:validate": "node scripts/validate-data.mjs",
+    "data:diff": "node scripts/data-diff.mjs",
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "indexnow:dry": "node scripts/indexnow.mjs --dry-run",
+    "prelaunch:check": "node scripts/prelaunch-check.mjs",
+    "network:stats": "node scripts/network-stats.mjs",
+    "calculator:test": "node --test tests/calculators.test.mjs",
+    "content:audit": "node scripts/audit-content.mjs",
+    "audit:duplicates": "node scripts/audit-duplicates.mjs",
+    "audit:intent": "node scripts/audit-intent.mjs",
+    "audit:seo": "node scripts/audit-seo.mjs",
+    "audit:links": "node scripts/audit-links.mjs",
+    "audit:affiliate": "node scripts/audit-affiliate.mjs",
+    "search:index": "npx pagefind --site dist",
+    "sitemap:check": "node scripts/check-sitemap.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "node scripts/e2e-verify.mjs",
+    "check": "npm run data:validate && npm run network:stats && npm run calculator:test && npm run astro:check"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.2",
+    "pagefind": "^1.6.0",
+    "typescript": "^6.0.3"
+  }
+}

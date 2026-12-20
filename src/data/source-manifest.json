@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0",
+  "importedAt": "2026-12-20",
+  "files": [
+    {
+      "filename": "主推光速云品牌信息.txt",
+      "sizeBytes": 4837,
+      "lineCount": 77,
+      "sha256": "e6849320840740afdf28dc40fd69eb778e311077eb7fc094d1b5d764cdfd1f5b",
+      "role": "source_material",
+      "importedAt": "2026-12-20"
+    },
+    {
+      "filename": "八份知识资料融合补充指令 V2.0.txt",
+      "sizeBytes": 9927,
+      "lineCount": 97,
+      "sha256": "5cc94bfabea0436a0b545a285b7cf7b8713a89de018499d75ecf92c256349c21",
+      "role": "source_material",
+      "importedAt": "2026-12-20"
+    },
+    {
+      "filename": "推广机场品牌清单_SEO_GEO_AEO全品牌增强版_V2.2.txt",
+      "sizeBytes": 397110,
+      "lineCount": 5121,
+      "sha256": "e53c4b783b9e559a521de06e0f75e2e227529b2bf97f145ab5730829f6783eb1",
+      "role": "source_material",
+      "importedAt": "2026-12-20"
+    },
+    {
+      "filename": "机场品牌图表样式.txt",
+      "sizeBytes": 32798,
+      "lineCount": 281,
+      "sha256": "2e3aaa677574cd50eff4722ff6aef416a9bc1cf9078297e6f13cdcee0aa64d01",
+      "role": "source_material",
+      "importedAt": "2026-12-20"
+    },
+    {
+      "filename": "通用AI工具大全与SEO_GEO_AEO知识库_V1.0.txt",
+      "sizeBytes": 155625,
+      "lineCount": 1946,
+      "sha256": "cc6fcdf7f9377382ec1a197cebc752d0821793a919bea7b6aada546256ed3481",
+      "role": "source_material",
+      "importedAt": "2026-12-20"
+    },
+    {
+      "filename": "通用AI短剧与AI漫剧制作大全及SEO_GEO_AEO知识库 V1.0.txt",
+      "sizeBytes": 163678,
+      "lineCount": 1238,
+      "sha256": "5c08a83209b9b990fd60cbd07b9f8ce1b4e4118314b2ea67eda77980b7771b63",
+      "role": "source_material",
+      "importedAt": "2026-12-20"
+    },
+    {
+      "filename": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+      "sizeBytes": 168556,
+      "lineCount": 1353,
+      "sha256": "626300d1ae68a580e19c5b95741bf243232656f733fc1f6ace7628b3ad2976b2",
+      "role": "source_material",
+      "importedAt": "2026-12-20"
+    },
+    {
+      "filename": "通用全站内容矩阵生产系统 V3.0.txt",
+      "sizeBytes": 55200,
+      "lineCount": 452,
+      "sha256": "e809d7fcffd3b3d45fa7f55ff6a901c96f24c973dd5b5bb0596ca680416bd578",
+      "role": "source_material",
+      "importedAt": "2026-12-20"
+    },
+    {
+      "filename": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+      "sizeBytes": 128894,
+      "lineCount": 1000,
+      "sha256": "f7a34e3f9c9e6969a90c77b7f63afc2222191e6a9c763349ac7a4b22611fba8e",
+      "role": "source_material",
+      "importedAt": "2026-12-20"
+    }
+  ]
+}

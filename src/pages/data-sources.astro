@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import { sourceManifest, getDataCounts } from '../lib/data';
+const counts = getDataCounts();
+---
+<BaseLayout title="数据来源清单" description="列出海外代理导入的全部 9 份基础 TXT 资料哈希、行数及 21 张原始截图归档统计。" canonicalPath="/data-sources/">
+  <div class="page-hero"><div class="container"><Breadcrumbs items={[{ label: '数据来源' }]} /><h1>数据来源清单</h1><p class="page-hero-lead">已校验 {counts.sourceFiles} 份授权基础文本与 {counts.speedtestScreenshots + counts.gsyMiaoKoScreenshots} 张原始参考截图。原始文件名与 SHA-256 校验值公开可复核。</p></div></div>
+  <section class="section-compact"><div class="container">
+    <div class="table-wrap">
+      <table class="data-table tabular">
+        <thead><tr><th>文件名</th><th>行数</th><th>大小 (bytes)</th><th>SHA-256 前缀</th><th>导入日期</th></tr></thead>
+        <tbody>
+          {sourceManifest.files.map((f) => (
+            <tr>
+              <td>{f.filename}</td>
+              <td>{f.lineCount}</td>
+              <td>{f.sizeBytes}</td>
+              <td><code>{f.sha256.slice(0, 16)}</code></td>
+              <td>{f.importedAt}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div></section>
+</BaseLayout>

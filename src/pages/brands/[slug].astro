@@ -1,0 +1,549 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import EvidenceBadge from '../../components/evidence/EvidenceBadge.astro';
+import AffiliateLink from '../../components/commercial/AffiliateLink.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+import {
+  brands,
+  getPlansByBrand,
+  getSpeedtestAsset,
+  guangsuyunSupplement,
+  evidenceManifest,
+} from '../../lib/data';
+import { BILLING_CYCLE_LABELS, LINE_GROUP_LABELS, SITE, formatDateYYYYMMDD } from '../../lib/site';
+
+export function getStaticPaths() {
+  return brands.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const brandPlans = getPlansByBrand(brand.id);
+const speedtestAsset = getSpeedtestAsset(brand.id);
+const isGsy = brand.id === 'guangsuyun';
+const hasBrandGuide = true;
+const gsySupp = guangsuyunSupplement;
+const gsyMiaoKo = isGsy ? evidenceManifest.guangsuyunMiaoKo.assets : [];
+
+const sortedPlans = [...brandPlans].sort((a, b) => {
+  const rank = (c: string) =>
+    c === 'monthly' ? 1 : c === 'quarterly' ? 2 : c === 'half-year' ? 3 : c === 'yearly' || c === '1-year-label' ? 4 : c === '2-year' ? 5 : c === '3-year' ? 6 : c === 'one-time' ? 7 : 8;
+  return rank(a.billingCycle) - rank(b.billingCycle) || (a.price || 0) - (b.price || 0);
+});
+
+const faqSchema =
+  brand.faqs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: brand.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
+      }
+    : null;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: '品牌档案', item: `${SITE.url}/brands/` },
+    { '@type': 'ListItem', position: 3, name: brand.name, item: `${SITE.url}${brand.canonicalPath}` },
+  ],
+};
+
+const schemas = faqSchema ? [breadcrumbSchema, faqSchema] : [breadcrumbSchema];
+const pageTitle = isGsy
+  ? '光速云海外代理深度评测：地区覆盖、IEPL与IPLC线路、套餐及IP属性核查'
+  : `${brand.name}海外代理与网络资料核查`;
+const pageDesc = isGsy
+  ? '光速云专项深度研究：6个明确地区合计57（禁乘4）、全部7档原始价格记录、99元年付折合8.25元/月、147元247GB一次性总量、680元定制版独享原生IP边界、5张MiaoKo截图及2026-08-11原图。'
+  : brand.metaDescription;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  canonicalPath={brand.canonicalPath}
+  type="article"
+  updatedAt={brand.updatedAt}
+  schema={schemas}
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '品牌档案', href: '/brands/' }, { label: brand.name }]} />
+      <div class="brand-badges-row">
+        <span class="pill pill-blue">编号 {String(brand.order).padStart(2, '0')}</span>
+        {brand.order === 1 && <span class="pill pill-lime">第一主推品牌</span>}
+        {brand.isHistorical && <span class="pill pill-muted">历史档案（状态待核）</span>}
+        <EvidenceBadge status="user_supplied" />
+        <EvidenceBadge status={brand.reviewStatus} />
+      </div>
+      <h1>{isGsy ? pageTitle : brand.h1}</h1>
+      <p class="page-hero-lead">
+        {isGsy
+          ? '独立第三方资料研究与属性核查：严格区分品牌宣传、具体套餐适用范围、历史文字测速与用户提供的原始截图。本站非光速云官方。'
+          : `资料来源：${brand.sourceFile}（${brand.sourceLineRange}）· 最近整理：${formatDateYYYYMMDD(brand.updatedAt)}`}
+      </p>
+    </div>
+  </div>
+
+  <div class="container section-compact brand-layout">
+    <div class="brand-main">
+      <!-- Answer-First -->
+      <div class="answer-box">
+        <span class="answer-box-label">直接编辑结论 · ANSWER FIRST</span>
+        <p style="margin:0;">{brand.answerFirst}</p>
+      </div>
+
+      {brand.isHistorical && (
+        <div class="caveat-box">
+          <strong>历史档案说明：</strong>本品牌归入历史档案集合，仅保留原始历史资料供核查参考；本站不自动判定其当前已停止运营或跑路，也不纳入现行已核验推荐榜单。
+        </div>
+      )}
+
+      {isGsy && (
+        <section class="card card-pad brand-block" id="region-coverage">
+          <h2>一、光速云海外地区覆盖专项核查（为什么是 57 而不是 228）</h2>
+          <p>
+            在专项资料 <code>{gsySupp.sourceFile}</code> 中，明确列出数量的 6 个地区合计为 <strong>{gsySupp.sharedCoverageDeclaration.quantifiedSum}</strong>。另外还提及英国、法国、德国、土耳其、泰国、巴西 6 个地区，但<strong>未给出数量</strong>（禁止填 0，必须显示“未知”）。
+          </p>
+          <div class="caveat-box">
+            <strong>去重防错提醒：</strong>{gsySupp.sharedCoverageDeclaration.note}<br />
+            {gsySupp.sharedCoverageDeclaration.quantifiedSumDisclaimer}
+          </div>
+          <div class="grid-2" style="margin-top:14px;">
+            <div class="table-wrap">
+              <table class="data-table tabular" style="min-width:100%;">
+                <thead>
+                  <tr><th>明确数量地区</th><th>数量（资料标注）</th><th>属性说明</th></tr>
+                </thead>
+                <tbody>
+                  {gsySupp.sharedCoverageDeclaration.quantifiedRegions.map((r) => (
+                    <tr>
+                      <td><a href={`/regions/${r.regionId}/`}><strong>{r.name}</strong></a></td>
+                      <td>{r.quantity}</td>
+                      <td>品牌资料描述</td>
+                    </tr>
+                  ))}
+                  <tr style="background:var(--color-blue-soft);font-weight:700;">
+                    <td>已知数量部分小计</td>
+                    <td>{gsySupp.sharedCoverageDeclaration.quantifiedSum}</td>
+                    <td>非完整/在线总数</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" style="min-width:100%;">
+                <thead>
+                  <tr><th>未给数量地区</th><th>数量字段</th><th>属性说明</th></tr>
+                </thead>
+                <tbody>
+                  {gsySupp.sharedCoverageDeclaration.unquantifiedRegions.map((r) => (
+                    <tr>
+                      <td><a href={`/regions/${r.regionId}/`}><strong>{r.name}</strong></a></td>
+                      <td>未知（null）</td>
+                      <td>仅提及地区名称</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {isGsy && (
+        <section class="card card-pad brand-block" id="custom-vs-regular">
+          <h2>二、核心边界：普通套餐 vs 680 元定制版（独享原生 IP 核查）</h2>
+          <p>
+            选购光速云时最关键的防误解规则是<strong>按具体套餐读取权益</strong>：
+          </p>
+          <div class="grid-2">
+            {gsySupp.supplementalPlans.map((sp) => (
+              <div class="sub-plan-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong>{sp.name}</strong>
+                  <span class="pill pill-blue">{sp.billingLabel}</span>
+                </div>
+                <p class="sub-price tabular">
+                  ¥{sp.actualPayment}
+                  {sp.billingCycle === 'yearly' && <small>（折合 ¥{sp.monthlyEquivalent}/月 · 首次实际付款 ¥{sp.actualPayment}）</small>}
+                  {sp.billingCycle === 'monthly' && <small> / 月</small>}
+                  {sp.billingCycle === 'one-time' && <small> 一次性（非月付）</small>}
+                </p>
+                <p><strong>流量：</strong>{sp.trafficLabel}</p>
+                <p><strong>线路描述：</strong>{sp.lineDescription}</p>
+                <p><strong>IP 属性边界：</strong>{sp.ipAttributeScope}</p>
+                <p style="margin:0;color:var(--color-text-muted);font-size:0.83rem;">折扣资料：{sp.discountPolicy}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- 全部原始套餐价格表 -->
+      <section class="card card-pad brand-block" id="pricing">
+        <h2>{isGsy ? '三、全部 7 档原始价格记录（月付 → 年付 → 一次性）' : '套餐价格原始记录'}</h2>
+        <p style="font-size:0.9rem;color:var(--color-text-muted);">
+          以下数据直接解析自母档案原始价格表格，仅反映资料记录时的名义报价与额度，不代表当前实时在售状态。
+        </p>
+        {sortedPlans.length > 0 ? (
+          <div class="table-wrap">
+            <table class="data-table tabular">
+              <thead>
+                <tr>
+                  <th>套餐名称</th>
+                  <th>计费周期</th>
+                  <th>实际付款</th>
+                  <th>折合月均</th>
+                  <th>流量额度</th>
+                  <th>流量周期</th>
+                  <th>名义每GB参考</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sortedPlans.map((p) => (
+                  <tr>
+                    <td>
+                      <strong>{p.name}</strong>
+                      {p.isCustomDedicated && <span class="pill pill-lime" style="margin-left:6px;">定制独享描述</span>}
+                    </td>
+                    <td>{BILLING_CYCLE_LABELS[p.billingCycle] || p.billingCycleRaw}</td>
+                    <td>{p.priceRaw}</td>
+                    <td>{p.monthlyEquivalent !== null ? `¥${p.monthlyEquivalent.toFixed(2)}/月` : '—'}</td>
+                    <td>{p.trafficRaw || '未知'}</td>
+                    <td>
+                      {p.trafficScope === 'total_onetime'
+                        ? '一次性总量（非每月）'
+                        : p.trafficScope === 'monthly_reset'
+                          ? '每月重置'
+                          : p.trafficCycleRaw || '未知'}
+                    </td>
+                    <td>{p.nominalCostPerGb !== null ? `¥${p.nominalCostPerGb.toFixed(3)}/GB` : '未知'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p>当前资料未包含结构化价格表格记录。</p>
+        )}
+      </section>
+
+      <!-- 线路与版本差异 -->
+      <section class="card card-pad brand-block" id="network">
+        <h2>{isGsy ? '四、IEPL / IPLC 线路资料与档案版本差异' : '网络线路、协议与客户端资料'}</h2>
+        <ul class="fact-list">
+          <li><strong>线路字段原文：</strong>{brand.networkRaw || '未提供'}</li>
+          <li><strong>线路互斥分组：</strong>{LINE_GROUP_LABELS[brand.networkFlags.lineGroup]}</li>
+          <li><strong>协议提及：</strong>{brand.protocols.length > 0 ? brand.protocols.join('、') : '未明确提及'}</li>
+          <li><strong>网络摘要 IP 词：</strong>{brand.ipClaimsInNetwork.length > 0 ? brand.ipClaimsInNetwork.join('、') : '未提及原生或住宅描述'}</li>
+          <li><strong>客户端说明：</strong>{brand.clientSummary || '未知'}</li>
+          <li><strong>限制与核查提示：</strong>{brand.limitsRaw || '需向服务商核实具体套餐条款'}</li>
+          <li><strong>AI 与流媒体资料：</strong>{brand.availabilityRaw || '尚未独立测试'}</li>
+        </ul>
+
+        {isGsy && (
+          <div class="table-wrap" style="margin-top:14px;">
+            <table class="data-table">
+              <thead>
+                <tr><th>版本差异主题</th><th>品牌母档案 V2.2</th><th>光速云专项资料</th><th>本站处理规则</th></tr>
+              </thead>
+              <tbody>
+                {gsySupp.archiveVersionDiffs.map((d) => (
+                  <tr>
+                    <td><strong>{d.topic}</strong></td>
+                    <td>{d.motherArchive}</td>
+                    <td>{d.supplementFile}</td>
+                    <td>{d.resolution}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      <!-- 历史五地区文字记录 -->
+      {brand.historicalPerfRecords.length > 0 && (
+        <section class="card card-pad brand-block" id="evidence">
+          <h2>历史五地区文字记录（{brand.historicalPerfDate || '日期未知'} · 非晚高峰）</h2>
+          <div class="caveat-box">
+            <strong>证据限制：</strong>以下为用户提供的历史文字记录，缺少原始环境及物理线路归属证明，<strong>不得归因于 IEPL 或 IPLC</strong>，亦不代表当前速度。
+          </div>
+          <div class="table-wrap">
+            <table class="data-table tabular" style="min-width:100%;">
+              <thead>
+                <tr><th>地区</th><th>延迟 (ms)</th><th>下载 (Mbps)</th><th>时段</th><th>线路归属</th><th>状态</th></tr>
+              </thead>
+              <tbody>
+                {brand.historicalPerfRecords.map((r) => (
+                  <tr>
+                    <td>{r.regionName}</td>
+                    <td>{r.latencyMs !== null ? `${r.latencyMs} ms` : '未知'}</td>
+                    <td>{r.downloadMbps !== null ? `${r.downloadMbps} Mbps` : '未知'}</td>
+                    <td>{r.periodLabel}</td>
+                    <td>未知（未标注）</td>
+                    <td>历史文字记录</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      <!-- 2026-08-11 原始测速截图 -->
+      {speedtestAsset && (
+        <section class="card card-pad brand-block" id="speedtest-screenshot">
+          <h2>2026-08-11 节点测速原始截图归档</h2>
+          <div class="caveat-box">
+            <strong>图注说明：</strong>测试时间 {formatDateYYYYMMDD(speedtestAsset.testedAt)}（CST，{speedtestAsset.testedAt}）· 协议：{speedtestAsset.protocolDisplayed} · 工具：{speedtestAsset.toolFamily}。本图仅代表当次测试环境与线路快照，含原始异常值且不删除；不证明长期稳定、AI/流媒体解锁或具体专线类型。
+            {speedtestAsset.reviewNote && <div style="margin-top:6px;">复核提示：{speedtestAsset.reviewNote}</div>}
+          </div>
+          <figure style="margin:0;">
+            <button
+              type="button"
+              data-lightbox-src={speedtestAsset.publicPath}
+              data-lightbox-title={`${brand.name} 2026-08-11 原始测速截图`}
+              style="padding:0;border:none;background:transparent;cursor:zoom-in;display:block;max-width:760px;width:100%;"
+            >
+              <img
+                src={speedtestAsset.publicPath.replace('/speedtest/', '/speedtest-webp/').replace(/\.png$/i, '.webp')}
+                alt={`${brand.name} 2026-08-11 节点测速截图，点击查看原始PNG高清图`}
+                width={speedtestAsset.width}
+                height={speedtestAsset.height}
+                loading="lazy"
+                decoding="async"
+                style="border-radius:12px;border:1px solid var(--color-border);width:100%;height:auto;"
+              />
+            </button>
+            <figcaption style="font-size:0.8rem;color:var(--color-text-muted);margin-top:8px;">
+              点击缩略图放大查看原始 PNG · SHA-256 前缀：<code>{speedtestAsset.sha256.slice(0, 16)}</code> · 状态：review_required（原始 PNG 未修改）
+            </figcaption>
+          </figure>
+        </section>
+      )}
+
+      <!-- 光速云 5 张 MiaoKo 用户提供截图 -->
+      {isGsy && gsyMiaoKo.length > 0 && (
+        <section class="card card-pad brand-block" id="miaoko-evidence">
+          <h2>五、光速云 2026-08-19 第三方 MiaoKo 格式参考截图（user_supplied）</h2>
+          <div class="caveat-box">
+            <strong>证据声明：</strong>{evidenceManifest.guangsuyunMiaoKo.note}
+          </div>
+          <div class="grid-2" style="margin-top:12px;">
+            {gsyMiaoKo.map((img) => (
+              <figure class="ev-fig">
+                <button
+                  type="button"
+                  data-lightbox-src={img.publicPath}
+                  data-lightbox-title={`光速云 · ${img.title}`}
+                  style="padding:0;border:none;background:transparent;cursor:zoom-in;display:block;width:100%;"
+                >
+                  <img
+                    src={img.publicPath.replace('/guangsuyun/', '/guangsuyun-webp/').replace(/\.jpe?g$/i, '.webp')}
+                    alt={`光速云 ${img.title}，点击放大`}
+                    width={img.width}
+                    height={img.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+                <figcaption>
+                  <strong>{img.title}</strong><br />
+                  协议：{img.protocolDisplayed} · 节点：{img.nodeCountDisplayed} · 环境：{img.environmentDisplayed}<br />
+                  备注：{img.note}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- FAQ -->
+      {brand.faqs.length > 0 && (
+        <section class="card card-pad brand-block" id="faq">
+          <h2>常见问题（与 JSON-LD FAQPage 严格同步）</h2>
+          <div style="display:grid;gap:10px;">
+            {brand.faqs.map((f) => (
+              <details class="faq-box">
+                <summary>{f.question}</summary>
+                <p>{f.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+      {hasBrandGuide && <DeepGuideSection guideId={`brand-${brand.slug}`} includeFaqSchema={false} />}
+    </div>
+
+    <!-- 右侧信息栏 -->
+    <aside class="brand-aside">
+      <div class="card card-pad aside-sticky">
+        <h3>档案速览</h3>
+        <dl class="meta-dl">
+          <dt>品牌名称</dt>
+          <dd>{brand.name}</dd>
+          <dt>资料记载运营时间</dt>
+          <dd>{brand.foundedYear ? `${brand.foundedYear} 年` : '未知'}</dd>
+          <dt>优惠码</dt>
+          <dd>{brand.coupon ? <code>{brand.coupon}</code> : '无/未知'}</dd>
+          <dt>支付方式资料</dt>
+          <dd>{isGsy ? gsySupp.paymentMethods.join(' / ') : brand.paymentMethods.length > 0 ? brand.paymentMethods.join(' / ') : '未知'}</dd>
+          <dt>记录套餐行数</dt>
+          <dd class="tabular">{brand.planCount} 条</dd>
+          <dt>地区提及</dt>
+          <dd>{brand.regionsMentioned.length > 0 ? `${brand.regionsMentioned.length} 个地区` : '母档案未详列'}</dd>
+          <dt>推广入口状态</dt>
+          <dd>{brand.affiliateUrl ? '已保留原链接（待核验）' : '暂无'}</dd>
+        </dl>
+
+        {brand.affiliateUrl && (
+          <div id="registration" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--color-border);">
+            <AffiliateLink href={brand.affiliateUrl} label={`前往${brand.name}注册页面`} />
+          </div>
+        )}
+
+        <div class="aside-quick-links">
+          <a href="/tools/region-finder/">海外地区速查 →</a>
+          <a href="/tools/brand-compare/">品牌横向比较 →</a>
+          <a href="/research/network-labels/">34家线路调查 →</a>
+          <a href="/commercial-disclosure/">商业披露说明 →</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .brand-badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .brand-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (min-width: 1024px) {
+    .brand-layout {
+      grid-template-columns: minmax(0, 1fr) 300px;
+    }
+  }
+  .brand-main {
+    min-width: 0;
+  }
+  .brand-block {
+    margin-bottom: 20px;
+  }
+  .brand-block h2 {
+    font-size: 1.24rem;
+    margin-bottom: 12px;
+  }
+  .sub-plan-card {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    font-size: 0.89rem;
+  }
+  .sub-plan-card p {
+    margin: 0 0 6px;
+  }
+  .sub-price {
+    font-size: 1.28rem;
+    font-weight: 800;
+    color: var(--color-blue);
+    margin: 6px 0 8px !important;
+  }
+  .sub-price small {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    margin-left: 4px;
+  }
+  .fact-list {
+    padding-left: 1.2rem;
+    margin: 0;
+    font-size: 0.92rem;
+  }
+  .fact-list li {
+    margin-bottom: 7px;
+  }
+  .ev-fig {
+    margin: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-bg);
+  }
+  .ev-fig img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .ev-fig figcaption {
+    padding: 10px 12px;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+  .faq-box {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 12px 15px;
+    background: var(--color-bg);
+  }
+  .faq-box summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--color-navy);
+    font-size: 0.94rem;
+  }
+  .faq-box p {
+    margin: 8px 0 0;
+    font-size: 0.9rem;
+  }
+  .aside-sticky {
+    position: sticky;
+    top: calc(var(--header-h) + 20px);
+  }
+  .meta-dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 12px;
+    font-size: 0.87rem;
+    margin: 0;
+  }
+  .meta-dl dt {
+    color: var(--color-text-muted);
+  }
+  .meta-dl dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--color-navy);
+    text-align: right;
+  }
+  .aside-quick-links {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+</style>

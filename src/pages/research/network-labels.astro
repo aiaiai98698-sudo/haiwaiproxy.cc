@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import EvidenceBadge from '../../components/evidence/EvidenceBadge.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+import { brands, networkStats } from '../../lib/data';
+import { LINE_GROUP_LABELS, SITE } from '../../lib/site';
+
+const allS = networkStats.allBrands;
+const actS = networkStats.excludingHistorical;
+
+const datasetSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: '34家机场品牌网络线路资料调查数据集',
+  description: networkStats.methodology,
+  url: `${SITE.url}/research/network-labels/`,
+  inLanguage: 'zh-CN',
+  dateModified: networkStats.generatedAt,
+  creator: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+};
+---
+
+<BaseLayout
+  title="34家机场品牌网络线路资料调查"
+  description="可复算的 34 家品牌 network 事实字段统计：IEPL 21 家、IPLC 8 家、交集 2 家（光速云、全球云），去重后至少提及一种为 27 家。"
+  canonicalPath="/research/network-labels/"
+  schema={datasetSchema}
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '研究报告', href: '/brands/' }, { label: '34家线路标签调查' }]} />
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+        <span class="pill pill-lime">核心原创研究</span>
+        <EvidenceBadge status="editor_calculated" />
+        <EvidenceBadge status="vendor_reported" />
+      </div>
+      <h1>34 家机场品牌网络线路资料调查</h1>
+      <p class="page-hero-lead">
+        {networkStats.methodology} 统计日期：{networkStats.generatedAt}。
+      </p>
+    </div>
+  </div>
+
+  <section class="section-compact">
+    <div class="container">
+      <div class="grid-4" style="margin-bottom:20px;">
+        <div class="card card-pad">
+          <div style="font-size:0.84rem;color:var(--color-text-muted);">IEPL 提及</div>
+          <div class="tabular" style="font-size:2rem;font-weight:800;color:var(--color-blue);">{allS.ieplCount} / {allS.denominator}</div>
+          <small>剔除历史后：{actS.ieplCount} / {actS.denominator}</small>
+        </div>
+        <div class="card card-pad">
+          <div style="font-size:0.84rem;color:var(--color-text-muted);">IPLC 提及</div>
+          <div class="tabular" style="font-size:2rem;font-weight:800;color:var(--color-navy);">{allS.iplcCount} / {allS.denominator}</div>
+          <small>剔除历史后：{actS.iplcCount} / {actS.denominator}</small>
+        </div>
+        <div class="card card-pad">
+          <div style="font-size:0.84rem;color:var(--color-text-muted);">同时提及交集</div>
+          <div class="tabular" style="font-size:2rem;font-weight:800;color:#4D7300;">{allS.bothIeplAndIplcCount} 家</div>
+          <small>光速云、全球云</small>
+        </div>
+        <div class="card card-pad" style="background:var(--color-blue-soft);border-color:var(--color-blue-tint);">
+          <div style="font-size:0.84rem;color:var(--color-blue);font-weight:700;">至少提及一种（去重）</div>
+          <div class="tabular" style="font-size:2rem;font-weight:800;color:var(--color-blue);">{allS.atLeastOneIeplOrIplcCount} / {allS.denominator}</div>
+          <small>剔除历史后：{actS.atLeastOneIeplOrIplcCount} / {actS.denominator}（非 29 家）</small>
+        </div>
+      </div>
+
+      <!-- Zero-baseline horizontal bar SVG -->
+      <figure class="card card-pad" style="margin:0 0 24px;">
+        <figcaption style="font-weight:700;color:var(--color-navy);margin-bottom:12px;">
+          品牌 network 事实字段标签提及频次（零基线，全样本分母 N={allS.denominator}）
+        </figcaption>
+        <div class="bar-chart">
+          {[
+            { label: '至少提及 IEPL 或 IPLC（去重）', count: allS.atLeastOneIeplOrIplcCount, color: '#0758E8' },
+            { label: '提及 IEPL', count: allS.ieplCount, color: '#2589EF' },
+            { label: '提及 VLESS', count: allS.vlessCount, color: '#092345' },
+            { label: '提及 IPLC', count: allS.iplcCount, color: '#3B82F6' },
+            { label: '网络摘要提及原生 IP', count: allS.nativeIpInNetworkFieldCount, color: '#84CC16' },
+            { label: '网络摘要提及住宅描述', count: allS.residentialInNetworkFieldCount, color: '#D9FC45' },
+            { label: '提及 BGP', count: allS.bgpCount, color: '#64748B' },
+          ].map((row) => (
+            <div class="bar-row">
+              <span class="bar-label">{row.label}</span>
+              <div class="bar-track">
+                <div class="bar-fill" style={`width:${(row.count / allS.denominator) * 100}%;background:${row.color};`}></div>
+              </div>
+              <span class="bar-val tabular">{row.count} 家 ({Math.round((row.count / allS.denominator) * 100)}%)</span>
+            </div>
+          ))}
+        </div>
+        <p style="margin:12px 0 0;font-size:0.82rem;color:var(--color-text-muted);">
+          数据来源：brands.json → networkRaw；复算脚本：<code>npm run network:stats</code>。限制：仅统计文字提及，不代表物理专线或 IP 属性已通过独立测试。
+        </p>
+      </figure>
+
+      <div class="caveat-box" style="margin-bottom:24px;">
+        <strong>研究限制：</strong>
+        <ul style="margin:6px 0 0;padding-left:1.2rem;">
+          {networkStats.limitations.map((l) => <li>{l}</li>)}
+        </ul>
+      </div>
+
+      <h2 class="section-title" style="margin-bottom:12px;">全部 34 家品牌原始 network 字段明细</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>品牌</th>
+              <th>状态</th>
+              <th>互斥分组</th>
+              <th>IEPL</th>
+              <th>IPLC</th>
+              <th>BGP</th>
+              <th>VLESS</th>
+              <th>network 原始字段摘要</th>
+            </tr>
+          </thead>
+          <tbody>
+            {brands.map((b) => (
+              <tr>
+                <td class="tabular">{String(b.order).padStart(2, '0')}</td>
+                <td><a href={b.canonicalPath}><strong>{b.name}</strong></a></td>
+                <td>{b.isHistorical ? '历史档案' : '常规收录'}</td>
+                <td>{LINE_GROUP_LABELS[b.networkFlags.lineGroup]}</td>
+                <td>{b.networkFlags.hasIepl ? '提及' : '—'}</td>
+                <td>{b.networkFlags.hasIplc ? '提及' : '—'}</td>
+                <td>{b.networkFlags.hasBgp ? '提及' : '—'}</td>
+                <td>{b.networkFlags.hasVless ? '提及' : '—'}</td>
+                <td style="font-size:0.82rem;max-width:340px;">{b.networkRaw}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <DeepGuideSection guideId="research-network-labels" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .bar-chart {
+    display: grid;
+    gap: 10px;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    align-items: center;
+  }
+  @media (min-width: 720px) {
+    .bar-row {
+      grid-template-columns: 220px 1fr 110px;
+      gap: 14px;
+    }
+  }
+  .bar-label {
+    font-size: 0.87rem;
+    font-weight: 600;
+    color: var(--color-navy);
+  }
+  .bar-track {
+    height: 16px;
+    background: var(--color-surface-alt);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+  }
+  .bar-val {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--color-text);
+    text-align: right;
+  }
+</style>

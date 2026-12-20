@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+import { IP_TERMS, TERM_PAIRS } from '../../lib/ip-glossary';
+
+const termsJson = JSON.stringify(IP_TERMS).replace(/</g, '\\u003c');
+const pairsJson = JSON.stringify(TERM_PAIRS).replace(/</g, '\\u003c');
+---
+
+<BaseLayout
+  title="IP 属性术语对照工具"
+  description="选择任意两个代理 IP 术语（如原生 IP vs 住宅 IP、静态 IP vs 独享 IP）进行并排对照，明确能证明什么与不能证明什么。"
+  canonicalPath="/tools/ip-glossary/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '实用工具', href: '/tools/' }, { label: 'IP 属性术语对照' }]} />
+      <h1>IP 属性术语对照工具</h1>
+      <p class="page-hero-lead">覆盖原生、住宅、ISP、机房、静态、动态、独享、共享、出口 IP 与 HTTP/SOCKS5 等 {IP_TERMS.length} 个核心术语。</p>
+    </div>
+  </div>
+
+  <section class="section-compact">
+    <div class="container">
+      <div class="card card-pad" style="margin-bottom:20px;">
+        <div class="grid-2">
+          <div>
+            <label for="term-a" class="label">术语 A</label>
+            <select id="term-a" class="select">
+              {IP_TERMS.map((t, i) => <option value={t.id} selected={i === 0}>{t.name}（{t.english}）</option>)}
+            </select>
+          </div>
+          <div>
+            <label for="term-b" class="label">术语 B</label>
+            <select id="term-b" class="select">
+              {IP_TERMS.map((t, i) => <option value={t.id} selected={i === 1}>{t.name}（{t.english}）</option>)}
+            </select>
+          </div>
+        </div>
+        <div id="pair-verdict" class="answer-box" style="margin:16px 0 0;"></div>
+      </div>
+
+      <div id="compare-cards" class="grid-2" style="margin-bottom:28px;"></div>
+
+      <h2 class="section-title" style="margin-bottom:12px;">常见易混淆组合速览</h2>
+      <div class="grid-2">
+        {TERM_PAIRS.map((p) => {
+          const ta = IP_TERMS.find((t) => t.id === p.a)!;
+          const tb = IP_TERMS.find((t) => t.id === p.b)!;
+          return (
+            <div class="card card-pad">
+              <h3 style="font-size:1.05rem;">{ta.name} vs {tb.name}</h3>
+              <p style="margin:0;font-size:0.9rem;color:var(--color-text-muted);">{p.verdict}</p>
+            </div>
+          );
+        })}
+      </div>
+      <DeepGuideSection guideId="tool-ip-glossary" />
+    </div>
+  </section>
+
+  <script id="ig-terms" type="application/json" set:html={termsJson}></script>
+  <script id="ig-pairs" type="application/json" set:html={pairsJson}></script>
+  <script>
+    interface IpTerm {
+      id: string;
+      name: string;
+      english: string;
+      dimension: string;
+      shortDef: string;
+      canProve: string[];
+      cannotProve: string[];
+      questionsBeforeBuy: string[];
+      commonMyth: string;
+    }
+    const terms: IpTerm[] = JSON.parse(document.getElementById('ig-terms')?.textContent || '[]');
+    const pairs: Array<{ a: string; b: string; verdict: string }> = JSON.parse(document.getElementById('ig-pairs')?.textContent || '[]');
+    const selA = document.getElementById('term-a') as HTMLSelectElement;
+    const selB = document.getElementById('term-b') as HTMLSelectElement;
+    const verdictEl = document.getElementById('pair-verdict')!;
+    const cardsEl = document.getElementById('compare-cards')!;
+
+    function cardHtml(t: IpTerm) {
+      return `
+        <article class="card card-pad">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <span class="pill pill-blue">${t.dimension}</span>
+            <small style="color:var(--color-text-muted);">${t.english}</small>
+          </div>
+          <h2 style="font-size:1.25rem;margin:0 0 8px;">${t.name}</h2>
+          <p style="font-size:0.92rem;">${t.shortDef}</p>
+          <p style="font-size:0.86rem;margin:8px 0 4px;"><strong>可以说明什么：</strong></p>
+          <ul style="font-size:0.85rem;padding-left:1.2rem;margin:0 0 8px;">${t.canProve.map((x) => `<li>${x}</li>`).join('')}</ul>
+          <p style="font-size:0.86rem;margin:8px 0 4px;"><strong>不能说明什么：</strong></p>
+          <ul style="font-size:0.85rem;padding-left:1.2rem;margin:0 0 8px;">${t.cannotProve.map((x) => `<li>${x}</li>`).join('')}</ul>
+          <p style="font-size:0.84rem;background:var(--status-warn-bg);padding:8px 10px;border-radius:8px;color:#6B4200;margin:0;"><strong>常见误区：</strong>${t.commonMyth}</p>
+        </article>`;
+    }
+
+    function render() {
+      const ta = terms.find((t) => t.id === selA.value) || terms[0];
+      const tb = terms.find((t) => t.id === selB.value) || terms[1];
+      const pair = pairs.find((p) => (p.a === ta.id && p.b === tb.id) || (p.a === tb.id && p.b === ta.id));
+      verdictEl.innerHTML = `<span class="answer-box-label">核心差异判断</span><p style="margin:0;">${
+        pair
+          ? pair.verdict
+          : ta.id === tb.id
+            ? '当前选择了同一个术语，请在下拉框中更换另一侧进行对照。'
+            : `${ta.name}属于“${ta.dimension}”维度，${tb.name}属于“${tb.dimension}”维度。两者${ta.dimension === tb.dimension ? '处于同一维度下的不同选项' : '分属不同技术维度，不能互相替代或直接推断'}。`
+      }</p>`;
+      cardsEl.innerHTML = cardHtml(ta) + cardHtml(tb);
+    }
+
+    selA.addEventListener('change', render);
+    selB.addEventListener('change', render);
+    render();
+  </script>
+</BaseLayout>

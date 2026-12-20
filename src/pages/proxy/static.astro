@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+---
+
+<BaseLayout
+  title="静态 IP 与固定 IP：含义、限制与适用场景"
+  description="说明静态 IP 与动态 IP 的核心区别，为什么固定出口不等于独享出口，以及远程办公和白名单业务应如何确认条款。"
+  canonicalPath="/proxy/static/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '代理 IP 属性', href: '/proxy/' }, { label: '静态/固定 IP' }]} />
+      <h1>静态 IP 与固定 IP</h1>
+      <p class="page-hero-lead">静态（固定）只回答“出口地址会不会变”，不回答“有多少人同时共用它”。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container">
+      <div class="answer-box">
+        <span class="answer-box-label">简明答案</span>
+        <p style="margin:0;">静态 IP 在约定租期内保持公网出口地址不变，适合白名单授权与企业后台访问。但它仍可能是多人共享地址，也可能因上游维护迁移发生变更，需要书面确认替换通知与独享条件。</p>
+      </div>
+      <div class="card card-pad">
+        <h2>购买前 3 项必查</h2>
+        <ol style="padding-left:1.3rem;">
+          <li>是“节点名字固定”还是“后端公网 IPv4 地址固定”？</li>
+          <li>属于单客户独享固定 IP 还是多人共享静态出口？</li>
+          <li>若上游机房迁移或 IP 被回收，有没有提前通知与替代方案？</li>
+        </ol>
+        <a href="/blog/remote-work-static-ip/" class="btn btn-outline">阅读《远程办公需要固定 IP 吗？》 →</a>
+      </div>
+      <DeepGuideSection guideId="proxy-static" />
+    </div>
+  </section>
+</BaseLayout>

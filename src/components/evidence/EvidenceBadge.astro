@@ -1,0 +1,20 @@
+---
+import { EVIDENCE_STATUS_LABELS } from '../../lib/site';
+
+interface Props {
+  status: string;
+  text?: string;
+}
+const { status, text } = Astro.props;
+const info = EVIDENCE_STATUS_LABELS[status] || { label: status, tone: 'neutral' };
+const pillClass =
+  info.tone === 'ok'
+    ? 'pill-ok'
+    : info.tone === 'info'
+      ? 'pill-info'
+      : info.tone === 'warn'
+        ? 'pill-warn'
+        : 'pill-muted';
+---
+
+<span class={`pill ${pillClass}`}>{text || info.label}</span>

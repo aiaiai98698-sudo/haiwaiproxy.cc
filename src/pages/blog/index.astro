@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import ArticleCard from '../../components/cards/ArticleCard.astro';
+import { getCollection } from 'astro:content';
+import { estimateReadingMinutes } from '../../lib/site';
+
+const articles = (await getCollection('articles')).sort((a, b) =>
+  b.data.updatedAt.localeCompare(a.data.updatedAt),
+);
+const cats = ['全部', '线路', '品牌', '办公', '地区', '技术'];
+---
+
+<BaseLayout
+  title="研究文章与博客"
+  description="海外代理全部原创研究文章：国际线路解析、IP属性核查、品牌地区覆盖研究、跨境办公与消费决策指南。"
+  canonicalPath="/blog/"
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '研究文章' }]} />
+      <h1>研究文章与专题博客</h1>
+      <p class="page-hero-lead">共 {articles.length} 篇独立研究与科普文章，坚持 Answer-First 结构、清晰证据来源与可复算口径。</p>
+    </div>
+  </div>
+
+  <section class="section-compact">
+    <div class="container">
+      <div class="chip-row" role="group" aria-label="文章分类筛选" id="blog-filters" style="margin-bottom:20px;">
+        {cats.map((c, idx) => (
+          <button type="button" class="chip" aria-pressed={idx === 0 ? 'true' : 'false'} data-filter={c}>
+            {c}
+          </button>
+        ))}
+      </div>
+
+      <div class="grid-3" id="blog-grid">
+        {articles.map((art) => (
+          <ArticleCard
+            href={`/blog/${art.id}/`}
+            title={art.data.title}
+            description={art.data.description}
+            category={art.data.category}
+            image={art.data.heroImage}
+            imageAlt={art.data.heroAlt}
+            publishedAt={art.data.publishedAt}
+            updatedAt={art.data.updatedAt}
+            readingMinutes={estimateReadingMinutes(art.body || art.data.description)}
+            tags={art.data.tags}
+            dataCategory={art.data.category}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const bar = document.getElementById('blog-filters');
+  const grid = document.getElementById('blog-grid');
+  if (bar && grid) {
+    const apply = (cat: string) => {
+      bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === cat)));
+      grid.querySelectorAll<HTMLElement>('[data-category]').forEach((el) => {
+        el.style.display = cat === '全部' || el.dataset.category === cat ? '' : 'none';
+      });
+    };
+    bar.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('button[data-filter]') as HTMLButtonElement | null;
+      if (btn) apply(btn.dataset.filter || '全部');
+    });
+    const initCat = new URLSearchParams(window.location.search).get('cat');
+    if (initCat) apply(initCat);
+  }
+</script>

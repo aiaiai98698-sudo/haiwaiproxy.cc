@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+---
+
+<BaseLayout
+  title="团队带宽与文件传输时间计算器"
+  description="精确区分 bit 与 Byte、十进制 GB 与二进制 GiB：100Mbps = 12.5MB/s，十进制 1GB 理论传输 80 秒，10GB 理论 800 秒。"
+  canonicalPath="/tools/transfer-time/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '实用工具', href: '/tools/' }, { label: '带宽与下载时间计算' }]} />
+      <h1>团队带宽与文件传输时间计算器</h1>
+      <p class="page-hero-lead">严格区分 <code>1 Byte = 8 bit</code>、十进制 <code>GB (10⁹ B)</code> 与二进制 <code>GiB (2³⁰ B)</code>。预设参数仅作示例假设，不代表真实线路表现。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card card-pad">
+          <h2 style="font-size:1.15rem;margin-bottom:14px;">文件传输时间与流量计算</h2>
+          <div class="grid-2" style="gap:12px;margin-bottom:12px;">
+            <div>
+              <label for="tt-size" class="label">文件大小</label>
+              <input id="tt-size" type="number" min="0.01" step="0.1" value="1" class="input tabular" />
+            </div>
+            <div>
+              <label for="tt-size-unit" class="label">大小单位</label>
+              <select id="tt-size-unit" class="select">
+                <option value="GB" selected>GB（十进制 10⁹ B）</option>
+                <option value="GiB">GiB（二进制 2³⁰ B）</option>
+                <option value="TB">TB（十进制 10¹² B）</option>
+                <option value="MB">MB（十进制 10⁶ B）</option>
+                <option value="MiB">MiB（二进制 2²⁰ B）</option>
+              </select>
+            </div>
+            <div>
+              <label for="tt-bw" class="label">带宽 / 速率</label>
+              <input id="tt-bw" type="number" min="0.1" step="1" value="100" class="input tabular" />
+            </div>
+            <div>
+              <label for="tt-bw-unit" class="label">速率单位</label>
+              <select id="tt-bw-unit" class="select">
+                <option value="Mbps" selected>Mbps（兆比特/秒）</option>
+                <option value="Gbps">Gbps（千兆比特/秒）</option>
+                <option value="Kbps">Kbps（千比特/秒）</option>
+                <option value="MB/s">MB/s（兆字节/秒）</option>
+                <option value="KB/s">KB/s（千字节/秒）</option>
+              </select>
+            </div>
+            <div>
+              <label for="tt-eff" class="label">预计传输效率（%，示例假设）</label>
+              <input id="tt-eff" type="number" min="10" max="100" value="85" class="input tabular" />
+            </div>
+            <div>
+              <label for="tt-daily" class="label">每日传输次数</label>
+              <input id="tt-daily" type="number" min="1" max="1000" value="2" class="input tabular" />
+            </div>
+          </div>
+          <div id="tt-result" class="answer-box" style="margin:12px 0 0;"></div>
+        </div>
+
+        <div class="card card-pad">
+          <h2 style="font-size:1.15rem;margin-bottom:14px;">并发团队带宽需求估算</h2>
+          <div style="display:grid;gap:12px;margin-bottom:14px;">
+            <div>
+              <label for="tb-users" class="label">同时在线并发人数</label>
+              <input id="tb-users" type="number" min="1" value="10" class="input tabular" />
+            </div>
+            <div>
+              <label for="tb-per" class="label">单人预估峰值带宽（Mbps，自行假设）</label>
+              <input id="tb-per" type="number" min="0.5" step="0.5" value="8" class="input tabular" />
+            </div>
+            <div>
+              <label for="tb-headroom" class="label">安全余量（%）</label>
+              <input id="tb-headroom" type="number" min="0" max="200" value="25" class="input tabular" />
+            </div>
+          </div>
+          <div id="tb-result" class="answer-box" style="margin:0;"></div>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="margin:28px 0 12px;">常见理论换算基准表（1 Byte = 8 bit）</h2>
+      <div class="table-wrap">
+        <table class="data-table tabular">
+          <thead><tr><th>标称带宽</th><th>理论字节速率</th><th>1GB（十进制）理论耗时</th><th>10GB（十进制）理论耗时</th></tr></thead>
+          <tbody>
+            <tr><td>100 Mbps</td><td>12.5 MB/s</td><td>80 秒</td><td>800 秒（13 分 20 秒）</td></tr>
+            <tr><td>500 Mbps</td><td>62.5 MB/s</td><td>16 秒</td><td>160 秒（2 分 40 秒）</td></tr>
+            <tr><td>1 Gbps (1000 Mbps)</td><td>125 MB/s</td><td>8 秒</td><td>80 秒（1 分 20 秒）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <DeepGuideSection guideId="tool-transfer-time" />
+    </div>
+  </section>
+
+  <script>
+    const toMbps = (v: number, u: string) =>
+      u === 'Kbps' ? v / 1000 : u === 'Gbps' ? v * 1000 : u === 'KB/s' ? (v * 8) / 1000 : u === 'MB/s' ? v * 8 : v;
+    const toBits = (v: number, u: string) => {
+      const b =
+        u === 'MB' ? v * 1e6 : u === 'GB' ? v * 1e9 : u === 'TB' ? v * 1e12 : u === 'MiB' ? v * 1024 * 1024 : v * 1024 * 1024 * 1024;
+      return b * 8;
+    };
+    const fmt = (sec: number) => {
+      if (!Number.isFinite(sec)) return '无法计算';
+      if (sec < 60) return `${sec.toFixed(sec % 1 === 0 ? 0 : 1)} 秒`;
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = Math.round(sec % 60);
+      return h > 0 ? `${h} 小时 ${m} 分 ${s} 秒` : `${m} 分 ${s} 秒`;
+    };
+
+    const sz = document.getElementById('tt-size') as HTMLInputElement;
+    const szu = document.getElementById('tt-size-unit') as HTMLSelectElement;
+    const bw = document.getElementById('tt-bw') as HTMLInputElement;
+    const bwu = document.getElementById('tt-bw-unit') as HTMLSelectElement;
+    const eff = document.getElementById('tt-eff') as HTMLInputElement;
+    const daily = document.getElementById('tt-daily') as HTMLInputElement;
+    const out1 = document.getElementById('tt-result')!;
+
+    function calc1() {
+      const mbps = toMbps(Number(bw.value) || 0, bwu.value);
+      const bits = toBits(Number(sz.value) || 0, szu.value);
+      const e = Math.min(100, Math.max(1, Number(eff.value) || 85)) / 100;
+      const theo = mbps > 0 ? bits / (mbps * 1e6) : Infinity;
+      const est = theo / e;
+      const gb = bits / 8 / 1e9;
+      const d = Math.max(0, Number(daily.value) || 0);
+      out1.innerHTML = `<span class="answer-box-label">复算结果（纯理论换算）</span>
+        <p style="margin:0;" class="tabular">
+          等价带宽：<strong>${mbps.toFixed(2)} Mbps</strong>（理论下载速率 <strong>${(mbps / 8).toFixed(2)} MB/s</strong>）<br />
+          理论传输时间：<strong>${fmt(theo)}</strong><br />
+          按 ${Math.round(e * 100)}% 效率估算：<strong>${fmt(est)}</strong><br />
+          预估日均 / 月均流量（30天）：<strong>${(gb * d).toFixed(2)} GB/日 · ${(gb * d * 30).toFixed(2)} GB/月</strong>
+        </p>`;
+    }
+
+    const tu = document.getElementById('tb-users') as HTMLInputElement;
+    const tp = document.getElementById('tb-per') as HTMLInputElement;
+    const th = document.getElementById('tb-headroom') as HTMLInputElement;
+    const out2 = document.getElementById('tb-result')!;
+
+    function calc2() {
+      const u = Math.max(0, Number(tu.value) || 0);
+      const p = Math.max(0, Number(tp.value) || 0);
+      const h = Math.max(0, Number(th.value) || 0) / 100;
+      const base = u * p;
+      const rec = base * (1 + h);
+      out2.innerHTML = `<span class="answer-box-label">并发估算（基于你的假设）</span>
+        <p style="margin:0;" class="tabular">
+          基础并发需求：<strong>${base.toFixed(1)} Mbps</strong><br />
+          含 ${Math.round(h * 100)}% 余量建议：<strong>${rec.toFixed(1)} Mbps</strong>（约 ${(rec / 8).toFixed(2)} MB/s）
+        </p>`;
+    }
+
+    [sz, szu, bw, bwu, eff, daily].forEach((x) => {
+      x.addEventListener('input', calc1);
+      x.addEventListener('change', calc1);
+    });
+    [tu, tp, th].forEach((x) => x.addEventListener('input', calc2));
+    calc1();
+    calc2();
+  </script>
+</BaseLayout>

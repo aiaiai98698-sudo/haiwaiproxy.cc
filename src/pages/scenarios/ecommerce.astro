@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+---
+<BaseLayout
+  title="跨境电商网络服务选型指南"
+  description="围绕店铺后台、客服协作、视频素材上传与多地办公，区分个人消费型套餐与企业合规方案。"
+  canonicalPath="/scenarios/ecommerce/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '出海场景', href: '/scenarios/' }, { label: '跨境电商网络' }]} />
+      <h1>跨境电商网络选型指南</h1>
+      <p class="page-hero-lead">区分通用调研层、素材传输层与核心店铺生产层，避免多人共享出口带来的账号风控风险。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container">
+      <div class="answer-box">
+        <span class="answer-box-label">简明答案</span>
+        <p style="margin:0;">消费型共享机场套餐不适用于高敏感核心店铺或要求正式 SLA 的跨境企业生产系统；采购前应核实独立出口 IP 条款、ASN 归属、使用合规边界与对公售后能力。</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="/blog/ecommerce-network-guide/" class="btn btn-primary">阅读跨境电商完整指南 →</a>
+        <a href="/tools/service-type/" class="btn btn-outline">区分网络服务类型</a>
+      </div>
+      <DeepGuideSection guideId="scenario-ecommerce" />
+    </div>
+  </section>
+</BaseLayout>

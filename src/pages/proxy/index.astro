@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+import { IP_TERMS } from '../../lib/ip-glossary';
+---
+
+<BaseLayout
+  title="代理 IP 属性百科总览"
+  description="覆盖原生 IP、住宅 IP、ISP 代理、数据中心 IP、静态/动态、独享/共享、HTTP/SOCKS5 等核心概念的技术解释与核查指南。"
+  canonicalPath="/proxy/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '代理 IP 属性' }]} />
+      <h1>代理 IP 属性百科</h1>
+      <p class="page-hero-lead">网络归属、分配稳定性、资源共享度、地址范围与代理协议是五个相互独立的维度。买前逐项核对，才能避免概念混淆。</p>
+    </div>
+  </div>
+
+  <section class="section-compact">
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;">
+        <a href="/tools/ip-glossary/" class="btn btn-primary">打开双术语交互对照 →</a>
+        <a href="/proxy/native-ip/" class="btn btn-outline">原生 IP 专题</a>
+        <a href="/proxy/residential/" class="btn btn-outline">住宅 IP 专题</a>
+        <a href="/proxy/static/" class="btn btn-outline">静态/固定 IP</a>
+        <a href="/proxy/dedicated/" class="btn btn-outline">独享/共享 IP</a>
+      </div>
+
+      <div class="grid-3">
+        {IP_TERMS.map((t) => (
+          <article class="card card-pad" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span class="pill pill-blue">{t.dimension}</span>
+              <small style="color:var(--color-text-muted);font-weight:600;">{t.english}</small>
+            </div>
+            <h2 style="font-size:1.12rem;margin:2px 0;">{t.name}</h2>
+            <p style="font-size:0.88rem;color:var(--color-text-muted);margin:0;">{t.shortDef}</p>
+            <p style="font-size:0.83rem;color:#6B4200;background:var(--status-warn-bg);padding:8px 10px;border-radius:8px;margin:4px 0 0;">
+              <strong>常见误区：</strong>{t.commonMyth}
+            </p>
+            {t.href && (
+              <a href={t.href} style="margin-top:auto;font-size:0.85rem;font-weight:700;">深入阅读专题 →</a>
+            )}
+          </article>
+        ))}
+      </div>
+      <DeepGuideSection guideId="proxy-hub" />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="站内搜索"
+  description="使用 Pagefind 搜索海外代理站内全部地区资料、线路百科、34 家品牌档案、研究报告与实用工具。"
+  canonicalPath="/search/"
+  noindex
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '站内搜索' }]} />
+      <h1>站内全文搜索</h1>
+      <p class="page-hero-lead">由 Pagefind 离线索引驱动，仅收录公开页面正文，不包含内部审核报告或原始私人资料。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container">
+      <div class="card card-pad">
+        <div id="search-box-wrap" style="margin-bottom:16px;">
+          <label for="pf-input" class="label">搜索关键词</label>
+          <div style="display:flex;gap:10px;">
+            <input id="pf-input" type="search" class="input" placeholder="输入关键词，例如：海外代理、原生IP、IEPL、光速云、香港、147、680元、AMM" />
+            <button type="button" id="pf-btn" class="btn btn-primary">搜索</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;" id="pf-facets" role="group" aria-label="按栏目筛选搜索结果">
+            {['全部', '地区图鉴', '线路百科', '代理IP', '品牌档案', '研究报告', '出海场景', '实用工具', '研究文章'].map((sec, idx) => (
+              <button type="button" class="chip" aria-pressed={idx === 0 ? 'true' : 'false'} data-section={sec}>{sec}</button>
+            ))}
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+            {['光速云', 'IEPL', 'IPLC', '原生IP', '住宅IP', '香港', '新加坡', 'AMM', '147', '680元'].map((k) => (
+              <button type="button" class="chip" data-quick={k}>{k}</button>
+            ))}
+          </div>
+        </div>
+        <p id="pf-status" style="font-size:0.88rem;color:var(--color-text-muted);margin:0 0 12px;"></p>
+        <div id="pf-results" style="display:grid;gap:12px;"></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const input = document.getElementById('pf-input') as HTMLInputElement;
+  const btn = document.getElementById('pf-btn')!;
+  const status = document.getElementById('pf-status')!;
+  const results = document.getElementById('pf-results')!;
+
+  let pf: any = null;
+  let activeSection = '全部';
+  async function loadPf() {
+    if (pf) return pf;
+    try {
+      const pfPath = '/pagefind/pagefind.js';
+      pf = await import(/* @vite-ignore */ pfPath);
+      if (pf?.init) await pf.init();
+      return pf;
+    } catch {
+      status.textContent = '搜索索引尚未生成（仅在完成 build + pagefind 后可用）。';
+      return null;
+    }
+  }
+
+  async function doSearch(q: string) {
+    const query = q.trim();
+    if (!query) {
+      status.textContent = '请输入关键词开始搜索。';
+      results.innerHTML = '';
+      return;
+    }
+    const mod = await loadPf();
+    if (!mod) return;
+    status.textContent = `正在搜索 “${query}”...`;
+    const opts = activeSection !== '全部' ? { filters: { section: activeSection } } : undefined;
+    const res = await mod.search(query, opts);
+    const items = await Promise.all(res.results.slice(0, 20).map((r: any) => r.data()));
+    status.textContent = `共找到 ${res.results.length} 条相关结果${res.results.length > 20 ? '（展示前 20 条）' : ''}。`;
+    if (items.length === 0) {
+      results.innerHTML = `<div style="padding:14px;background:var(--color-bg);border-radius:10px;">未找到直接匹配内容。你可以尝试 <a href="/regions/">地区图鉴</a>、<a href="/network/">线路百科</a>、<a href="/proxy/">代理 IP 属性</a> 或 <a href="/brands/">34 家品牌档案</a>。</div>`;
+      return;
+    }
+    results.innerHTML = items
+      .map(
+        (it: any) => `
+        <a href="${it.url}" style="display:block;padding:14px 16px;border:1px solid var(--color-border);border-radius:12px;color:var(--color-text);background:var(--color-bg);">
+          <strong style="color:var(--color-navy);font-size:1.02rem;">${it.meta?.title || it.url}</strong>
+          <p style="margin:6px 0 0;font-size:0.88rem;color:var(--color-text-muted);">${it.excerpt || ''}</p>
+        </a>`,
+      )
+      .join('');
+  }
+
+  btn.addEventListener('click', () => doSearch(input.value));
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') doSearch(input.value);
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-section]').forEach((b) => {
+    b.addEventListener('click', () => {
+      activeSection = b.dataset.section || '全部';
+      document.querySelectorAll<HTMLButtonElement>('[data-section]').forEach((x) =>
+        x.setAttribute('aria-pressed', String(x === b)),
+      );
+      if (input.value.trim()) doSearch(input.value);
+    });
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-quick]').forEach((b) => {
+    b.addEventListener('click', () => {
+      input.value = b.dataset.quick || '';
+      doSearch(input.value);
+    });
+  });
+
+  const initQ = new URLSearchParams(window.location.search).get('q');
+  if (initQ) {
+    input.value = initQ;
+    doSearch(initQ);
+  }
+</script>

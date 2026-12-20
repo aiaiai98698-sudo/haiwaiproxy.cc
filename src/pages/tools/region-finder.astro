@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+import { brands, regions } from '../../lib/data';
+import { LINE_GROUP_LABELS } from '../../lib/site';
+
+const datasetJson = JSON.stringify(
+  brands.map((b) => ({
+    id: b.id,
+    name: b.name,
+    url: b.canonicalPath,
+    isHistorical: b.isHistorical,
+    lineGroup: LINE_GROUP_LABELS[b.networkFlags.lineGroup] || b.networkFlags.lineGroup,
+    hasPerf: b.hasHistoricalPerfText,
+    hasScreenshot: b.hasSpeedtestScreenshot,
+    ipClaims: b.ipClaimsInNetwork,
+    regions: b.regionsMentioned.map((r) => ({ id: r.regionId, name: r.name, qty: r.quantity })),
+  })),
+).replace(/</g, '\\u003c');
+---
+
+<BaseLayout
+  title="海外地区速查工具"
+  description="支持按香港、日本、新加坡、美国等地区执行交集（全部满足）或并集（至少一个）查询，严格区分宣传提及与已核实数据。"
+  canonicalPath="/tools/region-finder/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '实用工具', href: '/tools/' }, { label: '海外地区速查' }]} />
+      <h1>海外地区速查工具</h1>
+      <p class="page-hero-lead">按地区筛选 34 家品牌档案。未提及某地区不代表品牌没有该地区；勾选“仅看已独立核实”时，宣传提及资料不会自动混入结果。</p>
+    </div>
+  </div>
+
+  <section class="section-compact">
+    <div class="container">
+      <div class="card card-pad" style="margin-bottom:20px;">
+        <fieldset style="border:none;padding:0;margin:0 0 14px;">
+          <legend class="label">1. 选择需要查询的海外地区（可多选）</legend>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;" id="rf-regions">
+            {regions.map((r) => (
+              <label class="rf-check">
+                <input type="checkbox" value={r.id} />
+                <span>{r.name} ({r.code})</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="grid-3" style="align-items:end;">
+          <div>
+            <label for="rf-mode" class="label">2. 多地区匹配方式</label>
+            <select id="rf-mode" class="select">
+              <option value="all">全部指定地区均需提及（交集）</option>
+              <option value="any">至少提及一个指定地区（并集）</option>
+            </select>
+          </div>
+          <div>
+            <label for="rf-verify" class="label">3. 证据级别过滤</label>
+            <select id="rf-verify" class="select">
+              <option value="include_vendor">允许包含品牌自述/资料提及</option>
+              <option value="verified_only">仅查看已独立核实覆盖（严格模式）</option>
+            </select>
+          </div>
+          <div>
+            <label class="rf-check" style="height:40px;">
+              <input type="checkbox" id="rf-hist" checked />
+              <span>包含历史档案（4家）</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div id="rf-status" style="margin-bottom:12px;font-size:0.9rem;color:var(--color-text-muted);"></div>
+      <div id="rf-results" class="grid-2">
+        {brands.slice(0, 6).map((b) => (
+          <div class="card card-pad">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <a href={b.canonicalPath}><strong>{b.name}</strong></a>
+              <span class="pill pill-warn">品牌资料提及</span>
+            </div>
+            <p style="font-size:0.85rem;color:var(--color-text-muted);margin:8px 0 0;">
+              提及地区：{b.regionsMentioned.length > 0 ? b.regionsMentioned.map((r) => `${r.name}(${r.quantity ?? '未知'})`).join('、') : '母档案未详列具体地区列表'}
+            </p>
+          </div>
+        ))}
+      </div>
+      <DeepGuideSection guideId="tool-region-finder" />
+    </div>
+  </section>
+
+  <script id="rf-data" type="application/json" set:html={datasetJson}></script>
+  <script>
+    interface RfBrand {
+      id: string;
+      name: string;
+      url: string;
+      isHistorical: boolean;
+      lineGroup: string;
+      hasPerf: boolean;
+      hasScreenshot: boolean;
+      ipClaims: string[];
+      regions: Array<{ id: string; name: string; qty: number | null }>;
+    }
+    const raw = document.getElementById('rf-data')?.textContent || '[]';
+    const data: RfBrand[] = JSON.parse(raw);
+    const regBox = document.getElementById('rf-regions')!;
+    const modeEl = document.getElementById('rf-mode') as HTMLSelectElement;
+    const verEl = document.getElementById('rf-verify') as HTMLSelectElement;
+    const histEl = document.getElementById('rf-hist') as HTMLInputElement;
+    const statusEl = document.getElementById('rf-status')!;
+    const resEl = document.getElementById('rf-results')!;
+
+    function render() {
+      const selected = Array.from(regBox.querySelectorAll<HTMLInputElement>('input:checked')).map((i) => i.value);
+      const mode = modeEl.value;
+      const verifiedOnly = verEl.value === 'verified_only';
+      const includeHist = histEl.checked;
+
+      if (verifiedOnly) {
+        statusEl.textContent = '严格核验模式：当前共 0 家品牌具备独立核实的地区物理覆盖证明。宣传提及资料不会自动放入已核实结果。';
+        resEl.innerHTML = `<div class="card card-pad" style="grid-column:1/-1;"><strong style="color:var(--color-navy);">当前没有满足“已独立核实”条件的记录</strong><p style="margin:6px 0 0;font-size:0.9rem;color:var(--color-text-muted);">所有导入地区数据当前均为 <code>vendor_reported</code> 或 <code>user_supplied</code>。你可以切换回“允许包含品牌自述/资料提及”查看原始记录。</p></div>`;
+        return;
+      }
+
+      const matched = data.filter((b) => {
+        if (!includeHist && b.isHistorical) return false;
+        if (selected.length === 0) return b.regions.length > 0;
+        const ids = new Set(b.regions.map((r) => r.id));
+        return mode === 'all' ? selected.every((s) => ids.has(s)) : selected.some((s) => ids.has(s));
+      });
+
+      statusEl.textContent =
+        selected.length === 0
+          ? `未指定具体地区，展示母档案中已明确列出地区清单的 ${matched.length} 家品牌（未提及不代表无该地区）。`
+          : `共筛选出 ${matched.length} 家品牌（${mode === 'all' ? '全部满足' : '至少满足一个'}，按 brandId 去重）。`;
+
+      if (matched.length === 0) {
+        resEl.innerHTML = `<div class="card card-pad" style="grid-column:1/-1;"><strong style="color:var(--color-navy);">当前没有满足全部条件的记录</strong><p style="margin:6px 0 0;font-size:0.9rem;color:var(--color-text-muted);">请尝试减少指定地区或切换为“至少提及一个指定地区（并集）”。</p></div>`;
+        return;
+      }
+
+      resEl.innerHTML = matched
+        .map(
+          (b) => `
+          <div class="card card-pad">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <a href="${b.url}"><strong>${b.name}</strong></a>
+              <span class="pill pill-warn">${b.isHistorical ? '历史资料' : '品牌资料提及'}</span>
+            </div>
+            <p style="font-size:0.84rem;color:var(--color-text-muted);margin:8px 0 6px;">
+              <strong>线路分组：</strong>${b.lineGroup} · <strong>IP摘要：</strong>${b.ipClaims.length ? b.ipClaims.join('、') : '未提及原生/住宅'}
+            </p>
+            <p style="font-size:0.84rem;margin:0;">
+              <strong>地区明细：</strong>${b.regions.map((r) => `${r.name}(${r.qty !== null ? r.qty : '未知'})`).join('、')}
+            </p>
+            <p style="font-size:0.79rem;color:var(--color-text-subtle);margin:8px 0 0;">
+              历史文字记录：${b.hasPerf ? '有' : '无'} · 2026-08-11 原图：${b.hasScreenshot ? '有' : '无'} · 核验状态：尚未独立核实
+            </p>
+          </div>`,
+        )
+        .join('');
+    }
+
+    regBox.addEventListener('change', render);
+    modeEl.addEventListener('change', render);
+    verEl.addEventListener('change', render);
+    histEl.addEventListener('change', render);
+    render();
+  </script>
+</BaseLayout>
+
+<style>
+  .rf-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .rf-check input {
+    accent-color: var(--color-blue);
+  }
+</style>

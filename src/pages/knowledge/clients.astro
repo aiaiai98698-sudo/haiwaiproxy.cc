@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+import { clients } from '../../lib/data';
+
+const platforms = ['全部', 'Windows', 'macOS', 'Android', 'iOS', 'Linux', 'OpenWrt'];
+---
+
+<BaseLayout
+  title="代理客户端与协议知识库（28个档案）"
+  description="覆盖 Clash Verge Rev、v2rayN、Shadowrocket、Stash、sing-box、Hiddify、OpenClash 等 28 个客户端档案，区分软件工具与订阅服务。"
+  canonicalPath="/knowledge/clients/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '出海场景', href: '/scenarios/' }, { label: '客户端资料库' }]} />
+      <h1>代理客户端档案库（{clients.length} 个）</h1>
+      <p class="page-hero-lead">覆盖 Windows、macOS、Android、iOS、Linux 与 OpenWrt 六大平台。客户端只是本地连接管理软件，本身不包含节点、IP 归属或带宽资源。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container">
+      <div class="chip-row" id="client-filters" role="group" aria-label="按平台筛选客户端" style="margin-bottom:18px;">
+        {platforms.map((p, i) => (
+          <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-plat={p}>{p}</button>
+        ))}
+      </div>
+      <div class="grid-3" id="client-grid">
+        {clients.map((c) => (
+          <article class="card card-pad client-card" data-plats={c.platforms.join(',')}>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <strong style="font-size:1.04rem;color:var(--color-navy);">{c.name}</strong>
+              <span class="pill pill-muted tabular">{String(c.order).padStart(2, '0')}</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">
+              {c.platforms.map((p) => <span class="pill pill-blue">{p}</span>)}
+            </div>
+            <p style="font-size:0.86rem;color:var(--color-text-muted);margin:0 0 8px;">{c.features || c.answerFirst}</p>
+            {c.researchFocus && <p style="font-size:0.8rem;color:var(--color-text-subtle);margin:0 0 8px;">核心主题：{c.researchFocus}</p>}
+            {c.officialUrl && (
+              <a href={c.officialUrl} target="_blank" rel="noopener noreferrer" style="font-size:0.83rem;font-weight:600;">官方项目入口 ↗</a>
+            )}
+          </article>
+        ))}
+      </div>
+      <DeepGuideSection guideId="knowledge-clients" />
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const bar = document.getElementById('client-filters');
+  const grid = document.getElementById('client-grid');
+  if (bar && grid) {
+    bar.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('button[data-plat]') as HTMLButtonElement | null;
+      if (!btn) return;
+      const plat = btn.dataset.plat || '全部';
+      bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      grid.querySelectorAll<HTMLElement>('.client-card').forEach((el) => {
+        const list = (el.dataset.plats || '').split(',');
+        el.style.display = plat === '全部' || list.includes(plat) ? '' : 'none';
+      });
+    });
+  }
+</script>

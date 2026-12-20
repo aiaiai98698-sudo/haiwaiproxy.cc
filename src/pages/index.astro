@@ -1,0 +1,892 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/cards/ArticleCard.astro';
+import EvidenceBadge from '../components/evidence/EvidenceBadge.astro';
+import AffiliateLink from '../components/commercial/AffiliateLink.astro';
+import { getCollection } from 'astro:content';
+import {
+  brands,
+  regions,
+  networkStats,
+  guangsuyunSupplement,
+  getDataCounts,
+  getAffiliateConfig,
+} from '../lib/data';
+import { SITE, estimateReadingMinutes } from '../lib/site';
+
+const homePriorityOrder = [
+  'iepl-vs-iplc-guide',
+  'guangsuyun-region-coverage',
+  'remote-work-static-ip',
+  'native-ip-vs-residential-ip',
+  'network-labels-34-brands',
+  'proxy-vs-vpn-vs-airport',
+];
+const allArticles = (await getCollection('articles')).sort((a, b) => {
+  const ia = homePriorityOrder.indexOf(a.id);
+  const ib = homePriorityOrder.indexOf(b.id);
+  if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  return b.data.updatedAt.localeCompare(a.data.updatedAt);
+});
+const counts = getDataCounts();
+const gsy = brands.find((b) => b.id === 'guangsuyun')!;
+const gsyAff = getAffiliateConfig('guangsuyun');
+const statsAll = networkStats.allBrands;
+
+const quickRegions = [
+  { name: '香港', code: 'HK', href: '/regions/hong-kong/', meta: '明确20节点(光速云资料)' },
+  { name: '日本', code: 'JP', href: '/regions/japan/', meta: '明确10节点(光速云资料)' },
+  { name: '新加坡', code: 'SG', href: '/regions/singapore/', meta: '明确10节点(光速云资料)' },
+  { name: '美国', code: 'US', href: '/regions/united-states/', meta: '明确10节点(光速云资料)' },
+];
+
+const featuredBrands = brands.slice(0, 6);
+const filterCats = ['全部', '线路', '品牌', '办公', '地区', '技术'];
+---
+
+<BaseLayout
+  title="海外代理｜看懂海外网络，选对连接方式"
+  description="独立第三方海外网络服务研究平台：海外代理IP属性百科、IEPL/IPLC/BGP线路资料调查、34家品牌数据库、12个海外地区覆盖图鉴与消费决策工具。"
+  canonicalPath="/"
+>
+  <!-- 1. 非对称头版专题区（左 65% 海岸灯塔纸雕大卡 + 右 35% 地区速查 / 青柠术语卡） -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <article class="hero-feature">
+          <img
+            src="/images/cover-hero-lighthouse.webp"
+            alt="海洋蓝与青柠黄纸雕灯塔插图，象征国际网络研究与航向核查"
+            width="1344"
+            height="756"
+            class="hero-bg"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <div class="hero-content">
+            <span class="hero-tag">编辑专题</span>
+            <h1 class="hero-title">
+              有海外节点，<br />就有独享 IP 吗？
+            </h1>
+            <p class="hero-desc">
+              {SITE.tagline} 拆解节点地区、出口 IP 归属、原生与住宅差异，以及 34 家品牌的真实资料边界。
+            </p>
+            <div class="hero-actions">
+              <a href="/blog/overseas-nodes-and-dedicated-ip/" class="btn btn-white">
+                阅读专题 <span aria-hidden="true">↗</span>
+              </a>
+              <a href="/tools/region-finder/" class="hero-sub-link">进入地区速查</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="hero-side">
+          <!-- 右上：白色地区速查卡 -->
+          <section class="card quick-region-card" aria-labelledby="quick-region-heading">
+            <div class="quick-head">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" stroke="#0758E8" stroke-width="1.8" />
+                <ellipse cx="12" cy="12" rx="4.2" ry="9.5" stroke="#0758E8" stroke-width="1.5" />
+                <path d="M3.2 9H20.8M3.2 15H20.8" stroke="#0758E8" stroke-width="1.5" />
+              </svg>
+              <h2 id="quick-region-heading">地区速查</h2>
+              <a href="/tools/region-finder/" class="quick-more">全部 →</a>
+            </div>
+            <div class="quick-grid">
+              {quickRegions.map((r) => (
+                <a href={r.href} class="quick-item">
+                  <span>
+                    <strong>{r.name}</strong>
+                    <small>{r.code}</small>
+                  </span>
+                  <span class="quick-arrow" aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </section>
+
+          <!-- 右下：浅青柠色术语对照卡 -->
+          <a href="/tools/ip-glossary/" class="glossary-card card-interactive">
+            <div class="glossary-copy">
+              <span class="glossary-badge">术语对照</span>
+              <h2>原生 IP 和住宅 IP</h2>
+              <p>双术语交互对比：能说明什么、不能说明什么、买前核实什么。</p>
+              <span class="glossary-cta">打开对照表 ↗</span>
+            </div>
+            <svg class="glossary-art" viewBox="0 0 116 108" width="116" height="108" fill="none" aria-hidden="true">
+              <!-- Folded 3D blue paper map -->
+              <path d="M8 34L36 22V86L8 98V34Z" fill="#0758E8" />
+              <path d="M36 22L72 34V98L36 86V22Z" fill="#2589EF" />
+              <path d="M72 34L104 20V84L72 98V34Z" fill="#073E9E" />
+              <path d="M22 60C36 44 58 68 86 48" stroke="#D9FC45" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round" />
+              <!-- Location pin -->
+              <path d="M62 12C53 12 46 19 46 28C46 40 62 56 62 56C62 56 78 40 78 28C78 19 71 12 62 12Z" fill="#FFFFFF" stroke="#092345" stroke-width="2" />
+              <circle cx="62" cy="28" r="6" fill="#D9FC45" stroke="#092345" stroke-width="1.8" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 最新文章（支持分类筛选，默认全量静态HTML可读取） -->
+  <section class="section" id="latest-articles">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">最新文章</h2>
+          <p class="section-subtitle">覆盖国际线路、品牌地区核查、跨境办公与代理 IP 属性科普</p>
+        </div>
+        <div class="chip-row" role="group" aria-label="按分类筛选文章" id="article-filters">
+          {filterCats.map((cat, idx) => (
+            <button
+              type="button"
+              class="chip"
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              data-filter={cat}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="grid-3" id="home-articles-grid">
+        {allArticles.slice(0, 6).map((art, i) => (
+          <ArticleCard
+            href={`/blog/${art.id}/`}
+            title={art.data.title}
+            description={art.data.description}
+            category={art.data.category}
+            image={art.data.heroImage}
+            imageAlt={art.data.heroAlt}
+            publishedAt={art.data.publishedAt}
+            updatedAt={art.data.updatedAt}
+            readingMinutes={estimateReadingMinutes(art.body || art.data.description)}
+            tags={art.data.tags}
+            dataCategory={art.data.category}
+            eager={i < 3}
+          />
+        ))}
+      </div>
+
+      <div class="center-more">
+        <a href="/blog/" class="btn btn-outline">浏览全部 {allArticles.length} 篇研究文章 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 核心原创研究数据带：34家品牌线路标签统计（动态从 JSON 读取） -->
+  <section class="section section-alt-band">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">34 家品牌线路标签调查</h2>
+          <p class="section-subtitle">
+            基于品牌母档案 `network` 事实字段文字提及统计（剔除交集重复），不等于实际专线验证数量
+          </p>
+        </div>
+        <a href="/research/network-labels/" class="section-more">查看完整研究与可复算表 →</a>
+      </div>
+
+      <div class="grid-4">
+        <div class="card stat-card">
+          <span class="stat-label">样本品牌总数</span>
+          <strong class="stat-num tabular">{statsAll.denominator}</strong>
+          <small>含 {counts.brandsHistorical} 家历史档案</small>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">提及 IEPL</span>
+          <strong class="stat-num tabular">{statsAll.ieplCount}</strong>
+          <small>剔除历史后为 {networkStats.excludingHistorical.ieplCount} 家</small>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">提及 IPLC</span>
+          <strong class="stat-num tabular">{statsAll.iplcCount}</strong>
+          <small>剔除历史后为 {networkStats.excludingHistorical.iplcCount} 家</small>
+        </div>
+        <div class="card stat-card stat-highlight">
+          <span class="stat-label">至少提及 IEPL 或 IPLC</span>
+          <strong class="stat-num tabular">{statsAll.atLeastOneIeplOrIplcCount}</strong>
+          <small>交集 {statsAll.bothIeplAndIplcCount} 家（光速云、全球云），非 29 家</small>
+        </div>
+      </div>
+
+      <div class="evidence-strip">
+        <EvidenceBadge status="user_supplied" />
+        <span>
+          资料口径：已导入 {counts.plansTotal} 条原始含价格符号记录、{counts.perfHistoryTotal} 条历史五地区文字记录（{counts.perfHistoryBrands} 家品牌）、{counts.speedtestScreenshots} 张 2026-08-11 单日测速原图与 {counts.gsyMiaoKoScreenshots} 张光速云参考截图。
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 海外地区图鉴 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">海外地区图鉴</h2>
+          <p class="section-subtitle">区分“节点标签地区”“物理服务器位置”与“出口 IP 地理识别”</p>
+        </div>
+        <a href="/regions/" class="section-more">查看全部 {regions.length} 个地区 →</a>
+      </div>
+
+      <div class="grid-4">
+        {regions.slice(0, 8).map((r) => (
+          <a href={`/regions/${r.slug}/`} class="card card-interactive region-tile">
+            <div class="region-tile-top">
+              <span class="region-code">{r.code}</span>
+              <span class="region-area">{r.area}</span>
+            </div>
+            <h3>{r.name}</h3>
+            <p class="region-meta tabular">
+              提及品牌：{r.mentioningBrandCount} 家 · 明确数量：{r.quantifiedBrandCount} 家
+            </p>
+            <span class="region-link">查看核查档案 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 线路技术百科与 IP 属性 -->
+  <section class="section section-alt-band">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">线路百科与 IP 属性</h2>
+          <p class="section-subtitle">把常见宣传词放回各自正确的技术层次</p>
+        </div>
+        <a href="/network/" class="section-more">进入线路百科 →</a>
+      </div>
+
+      <div class="grid-3">
+        <a href="/proxy/native-ip/" class="card card-interactive topic-card">
+          <span class="pill pill-lime">IP 属性</span>
+          <h3>原生 IP 到底是什么？</h3>
+          <p>解释原生 IP 与住宅 IP 的本质区别，为什么多数节点仍显示为商宽或机房 ASN。</p>
+        </a>
+        <a href="/network/iepl/" class="card card-interactive topic-card">
+          <span class="pill pill-blue">国际线路</span>
+          <h3>IEPL 与 IPLC 技术边界</h3>
+          <p>区分以太网专线与点对点物理专线概念，避免直接把线路名称等同于速度承诺。</p>
+        </a>
+        <a href="/proxy/dedicated/" class="card card-interactive topic-card">
+          <span class="pill pill-blue">资源权益</span>
+          <h3>独享 IP 与固定 IP 如何区分？</h3>
+          <p>静态回答“会不会变”，独享回答“几个人用”，两者与普通套餐必须分开核查。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 光速云重点品牌研究（横向大卡片） -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">主推品牌深度研究：光速云</h2>
+          <p class="section-subtitle">地区覆盖、IEPL/IPLC 线路描述、7 档原始价格记录与 IP 属性核查</p>
+        </div>
+        <a href="/brands/guangsuyun/" class="section-more">阅读光速云旗舰评测 →</a>
+      </div>
+
+      <div class="card gsy-spotlight">
+        <div class="gsy-main">
+          <div class="gsy-badges">
+            <span class="pill pill-blue">第一主推品牌</span>
+            <EvidenceBadge status="user_supplied" />
+            <EvidenceBadge status="pending_human_review" />
+          </div>
+          <h3>光速云海外地区与 IP 属性研究</h3>
+          <p>
+            资料记载自 {gsy.foundedYear} 年开始运营，提供支付宝 / 微信 / USDT 支付方式与新人优惠码 <code>{gsy.coupon}</code>（适用范围与折扣待核实）。明确给出数量的 6 个地区合计 <strong>{guangsuyunSupplement.sharedCoverageDeclaration.quantifiedSum}</strong>（香港 20、台湾 5、日本 10、新加坡 10、美国 10、马来西亚 2），另有英国、法国、德国、土耳其、泰国、巴西未提供数量。
+          </p>
+          <div class="gsy-caveat">
+            <strong>核查提示：</strong>57 仅为明确数量部分合计，并非完整或当前在线节点总数；“专属原生 IP 与独立带宽”仅出现在 680 元/月定制版资料中，普通 99 元/年轻量版与 147 元/247GB 一次性套餐不得自动继承独享属性。
+          </div>
+          <div class="gsy-actions">
+            <a href="/brands/guangsuyun/" class="btn btn-primary">查看完整品牌评测</a>
+            {gsyAff && (
+              <AffiliateLink href={gsyAff.originalUrl} label="前往光速云注册页面" variant="outline" />
+            )}
+          </div>
+        </div>
+        <div class="gsy-plans">
+          <h4>重点核查套餐（资料原始记录）</h4>
+          <ul>
+            <li>
+              <strong>轻量版（年付）</strong>
+              <span class="tabular">¥99 / 年（折合 ¥8.25/月）· 69GB/月</span>
+            </li>
+            <li>
+              <strong>极速版（月付）</strong>
+              <span class="tabular">¥25 / 月 · 168GB/月 · 全球IPLC描述</span>
+            </li>
+            <li>
+              <strong>致敬斯诺克147（一次性）</strong>
+              <span class="tabular">¥147 一次性 · 247GB 总量（非每月）</span>
+            </li>
+            <li>
+              <strong>定制版（月付）</strong>
+              <span class="tabular">¥680 / 月 · 500GB/月 · 资料称按需独立部署</span>
+            </li>
+          </ul>
+          <p class="gsy-plans-note">另有母档案记录：流光版 ¥34、量子版 ¥68、无界版 ¥138，完整 7 档见详情页。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 品牌数据库预览 -->
+  <section class="section section-alt-band">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">机场品牌资料库</h2>
+          <p class="section-subtitle">收录 {counts.brandsTotal} 家品牌（{counts.brandsCommercial} 家商业推荐顺序 + {counts.brandsTotal - counts.brandsCommercial} 家其他收录，含 {counts.brandsHistorical} 家历史档案）</p>
+        </div>
+        <a href="/brands/" class="section-more">浏览全部 34 家 →</a>
+      </div>
+
+      <div class="grid-3">
+        {featuredBrands.map((b) => (
+          <a href={b.canonicalPath} class="card card-interactive brand-mini">
+            <div class="brand-mini-head">
+              <span class="brand-order tabular">{String(b.order).padStart(2, '0')}</span>
+              <strong>{b.name}</strong>
+              <span class="pill pill-muted">{b.planCount} 档记录</span>
+            </div>
+            <p>{b.angle || b.networkRaw || '查看品牌地区、线路与套餐核查资料。'}</p>
+            <div class="brand-mini-foot">
+              <span class="pill pill-info">{b.networkFlags.hasIepl ? 'IEPL' : b.networkFlags.hasIplc ? 'IPLC' : '线路待核'}</span>
+              {b.hasSpeedtestScreenshot && <span class="pill pill-ok">含2026-08-11原图</span>}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 实用决策工具 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">实用决策与计算工具</h2>
+          <p class="section-subtitle">全部基于纯前端确定性公式与本地结构化数据，不采集任何私人凭据</p>
+        </div>
+        <a href="/tools/" class="section-more">查看全部工具 →</a>
+      </div>
+
+      <div class="grid-4">
+        <a href="/tools/region-finder/" class="card card-interactive tool-tile">
+          <span class="tool-kicker">01 · 查询</span>
+          <h3>海外地区速查</h3>
+          <p>支持多地区交集/并集筛选，严格区分宣传提及与已核实数据。</p>
+        </a>
+        <a href="/tools/ip-glossary/" class="card card-interactive tool-tile">
+          <span class="tool-kicker">02 · 科普</span>
+          <h3>IP 属性术语对照</h3>
+          <p>两两对比原生、住宅、静态、独享与机房 IP 的边界。</p>
+        </a>
+        <a href="/tools/network-needs/" class="card card-interactive tool-tile">
+          <span class="tool-kicker">03 · 决策</span>
+          <h3>海外网络需求分析</h3>
+          <p>按人数、业务系统与固定 IP 要求匹配对应网络服务类型。</p>
+        </a>
+        <a href="/tools/transfer-time/" class="card card-interactive tool-tile">
+          <span class="tool-kicker">04 · 计算</span>
+          <h3>团队带宽与下载时间</h3>
+          <p>精确区分 bit 与 Byte、十进制 GB 与二进制 GiB 换算。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-section {
+    padding: 20px 0 12px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  @media (min-width: 960px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+      align-items: stretch;
+    }
+  }
+  .hero-feature {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    min-width: 0;
+    min-height: 360px;
+    background: var(--color-navy);
+    display: flex;
+    align-items: flex-end;
+    box-shadow: var(--shadow-md);
+  }
+  @media (min-width: 960px) {
+    .hero-feature {
+      min-height: 410px;
+      align-items: center;
+    }
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(9, 35, 69, 0.92) 0%, rgba(9, 35, 69, 0.68) 46%, rgba(9, 35, 69, 0.14) 100%);
+  }
+  @media (max-width: 959px) {
+    .hero-scrim {
+      background: linear-gradient(180deg, rgba(9, 35, 69, 0.2) 0%, rgba(9, 35, 69, 0.88) 72%, rgba(9, 35, 69, 0.95) 100%);
+    }
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: clamp(24px, 4vw, 44px);
+    max-width: 520px;
+    color: #fff;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(217, 252, 69, 0.18);
+    border: 1px solid rgba(217, 252, 69, 0.55);
+    color: var(--color-lime);
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .hero-title {
+    color: #fff;
+    font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.18;
+    margin: 0 0 14px;
+    text-shadow: 0 2px 18px rgba(9, 35, 69, 0.35);
+  }
+  .hero-desc {
+    color: rgba(241, 245, 249, 0.9);
+    font-size: 0.97rem;
+    line-height: 1.65;
+    margin: 0 0 22px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .hero-sub-link {
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.45);
+    padding-bottom: 2px;
+  }
+  .hero-sub-link:hover {
+    color: var(--color-lime);
+    border-color: var(--color-lime);
+  }
+
+  .hero-side {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 16px;
+    min-width: 0;
+  }
+  .quick-region-card {
+    padding: 20px;
+    min-width: 0;
+  }
+  .quick-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .quick-head h2 {
+    font-size: 1.06rem;
+    margin: 0;
+  }
+  .quick-more {
+    margin-left: auto;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .quick-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    color: var(--color-navy);
+    transition: all 0.18s var(--ease);
+  }
+  .quick-item:hover {
+    border-color: var(--color-blue);
+    background: var(--color-blue-soft);
+    color: var(--color-blue);
+  }
+  .quick-item strong {
+    display: block;
+    font-size: 0.98rem;
+  }
+  .quick-item small {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+  .quick-arrow {
+    font-size: 0.95rem;
+    opacity: 0.65;
+  }
+
+  .glossary-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 18px 20px;
+    border-radius: var(--radius-lg);
+    background: var(--color-lime-soft);
+    border: 1px solid var(--color-lime-border);
+    color: var(--color-navy);
+    overflow: hidden;
+    min-width: 0;
+  }
+  .glossary-art {
+    width: 88px;
+    height: auto;
+    flex-shrink: 0;
+  }
+  @media (min-width: 480px) {
+    .glossary-art {
+      width: 104px;
+    }
+  }
+  .glossary-copy {
+    flex: 1;
+    min-width: 0;
+  }
+  .glossary-badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #2C4300;
+    background: var(--color-lime);
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 8px;
+  }
+  .glossary-card h2 {
+    font-size: 1.22rem;
+    margin: 0 0 6px;
+    color: var(--color-navy);
+  }
+  .glossary-card p {
+    font-size: 0.85rem;
+    color: #364B19;
+    line-height: 1.5;
+    margin: 0 0 10px;
+  }
+  .glossary-cta {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--color-deep-blue);
+  }
+  .center-more {
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  .section-alt-band {
+    background: #FFFFFF;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .stat-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stat-highlight {
+    background: var(--color-blue-soft);
+    border-color: var(--color-blue-tint);
+  }
+  .stat-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+  .stat-num {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--color-navy);
+    line-height: 1.1;
+  }
+  .stat-highlight .stat-num {
+    color: var(--color-blue);
+  }
+  .stat-card small {
+    font-size: 0.79rem;
+    color: var(--color-text-muted);
+  }
+  .evidence-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    font-size: 0.86rem;
+    color: var(--color-text-muted);
+  }
+
+  .region-tile {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--color-text);
+  }
+  .region-tile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .region-code {
+    font-weight: 800;
+    font-size: 0.82rem;
+    color: var(--color-blue);
+    background: var(--color-blue-soft);
+    padding: 2px 8px;
+    border-radius: var(--radius-xs);
+  }
+  .region-area {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+  }
+  .region-tile h3 {
+    font-size: 1.12rem;
+    margin: 4px 0 0;
+  }
+  .region-meta {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+  .region-link {
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--color-blue);
+    margin-top: auto;
+    padding-top: 4px;
+  }
+
+  .topic-card {
+    padding: 22px;
+    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .topic-card h3 {
+    margin: 0;
+    font-size: 1.12rem;
+  }
+  .topic-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+
+  .gsy-spotlight {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: clamp(22px, 3vw, 32px);
+    background: linear-gradient(135deg, #FFFFFF 0%, #F4F9FF 100%);
+  }
+  @media (min-width: 900px) {
+    .gsy-spotlight {
+      grid-template-columns: 1.35fr 1fr;
+      align-items: start;
+    }
+  }
+  .gsy-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .gsy-main h3 {
+    font-size: 1.4rem;
+    margin: 0 0 10px;
+  }
+  .gsy-main p {
+    font-size: 0.94rem;
+    color: var(--color-text);
+  }
+  .gsy-caveat {
+    background: var(--status-warn-bg);
+    border: 1px solid var(--status-warn-border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 0.85rem;
+    color: #6B4200;
+    margin-bottom: 16px;
+  }
+  .gsy-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px 18px;
+  }
+  .gsy-plans {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 18px;
+  }
+  .gsy-plans h4 {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+  .gsy-plans ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .gsy-plans li {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.87rem;
+  }
+  .gsy-plans li:last-child {
+    border-bottom: none;
+  }
+  .gsy-plans li span {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+  }
+  .gsy-plans-note {
+    margin: 10px 0 0;
+    font-size: 0.79rem;
+    color: var(--color-text-muted);
+  }
+
+  .brand-mini {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--color-text);
+  }
+  .brand-mini-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-order {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--color-blue);
+    background: var(--color-blue-soft);
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .brand-mini-head strong {
+    font-size: 1.05rem;
+    color: var(--color-navy);
+  }
+  .brand-mini-head .pill {
+    margin-left: auto;
+  }
+  .brand-mini p {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: 1.55;
+  }
+  .brand-mini-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+  }
+
+  .tool-tile {
+    padding: 20px;
+    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tool-kicker {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--color-blue);
+  }
+  .tool-tile h3 {
+    margin: 0;
+    font-size: 1.06rem;
+  }
+  .tool-tile p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--color-text-muted);
+  }
+</style>
+
+<script>
+  const filterBar = document.getElementById('article-filters');
+  const grid = document.getElementById('home-articles-grid');
+  if (filterBar && grid) {
+    filterBar.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('button[data-filter]') as HTMLButtonElement | null;
+      if (!btn) return;
+      const cat = btn.dataset.filter || '全部';
+      filterBar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      grid.querySelectorAll<HTMLElement>('[data-category]').forEach((card) => {
+        const match = cat === '全部' || card.dataset.category === cat;
+        card.style.display = match ? '' : 'none';
+      });
+    });
+  }
+</script>

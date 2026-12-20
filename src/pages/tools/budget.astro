@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+import { plans } from '../../lib/data';
+import { BILLING_CYCLE_LABELS } from '../../lib/site';
+
+const standardPlans = plans.filter((p) => !p.isCustomDedicated && !p.isHistorical && p.price !== null).slice(0, 60);
+const plansJson = JSON.stringify(
+  plans.filter((p) => !p.isHistorical && p.price !== null).map((p) => ({
+    id: p.id,
+    brand: p.brandName,
+    brandId: p.brandId,
+    name: p.name,
+    cycle: p.billingCycle,
+    cycleLabel: BILLING_CYCLE_LABELS[p.billingCycle] || p.billingCycleRaw,
+    price: p.price,
+    monthlyEquiv: p.monthlyEquivalent,
+    trafficGb: p.trafficGb,
+    trafficScope: p.trafficScope,
+    nominalPerGb: p.nominalCostPerGb,
+    isCustom: p.isCustomDedicated,
+  })),
+).replace(/</g, '\\u003c');
+---
+
+<BaseLayout
+  title="套餐预算与流量计算工具"
+  description="按付款周期、实际首付金额与月均折算筛选 231 条原始价格记录，严格区分定制独享服务与普通共享消费套餐。"
+  canonicalPath="/tools/budget/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '实用工具', href: '/tools/' }, { label: '套餐预算与流量' }]} />
+      <h1>套餐预算与流量计算</h1>
+      <p class="page-hero-lead">所有价格均为资料记录时的名义报价，不代表当前在售。定制独享带宽服务不与普通共享套餐按每 GB 价格混排。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container">
+      <div class="card card-pad" style="margin-bottom:20px;">
+        <div class="grid-3">
+          <div>
+            <label for="bg-cycle" class="label">付款周期</label>
+            <select id="bg-cycle" class="select">
+              <option value="all">全部常规周期（不含定制独享）</option>
+              <option value="monthly">月付</option>
+              <option value="yearly">年付</option>
+              <option value="one-time">一次性流量包</option>
+              <option value="quarterly">季付</option>
+              <option value="half-year">半年付</option>
+            </select>
+          </div>
+          <div>
+            <label for="bg-max" class="label">实际首付上限（元）</label>
+            <input id="bg-max" type="number" min="0" value="150" class="input tabular" />
+          </div>
+          <div>
+            <label for="bg-gb" class="label">最低流量额度（GB）</label>
+            <input id="bg-gb" type="number" min="0" value="50" class="input tabular" />
+          </div>
+        </div>
+      </div>
+
+      <p id="bg-count" style="font-size:0.88rem;color:var(--color-text-muted);margin-bottom:10px;"></p>
+      <div class="table-wrap">
+        <table class="data-table tabular">
+          <thead>
+            <tr><th>品牌</th><th>套餐名称</th><th>计费周期</th><th>实际付款</th><th>折合月均</th><th>流量额度</th><th>流量性质</th></tr>
+          </thead>
+          <tbody id="bg-tbody">
+            {standardPlans.slice(0, 12).map((p) => (
+              <tr>
+                <td><a href={`/brands/${p.brandId}/`}><strong>{p.brandName}</strong></a></td>
+                <td>{p.name}</td>
+                <td>{BILLING_CYCLE_LABELS[p.billingCycle] || p.billingCycleRaw}</td>
+                <td>¥{p.price}</td>
+                <td>{p.monthlyEquivalent !== null ? `¥${p.monthlyEquivalent}/月` : '—'}</td>
+                <td>{p.trafficGb !== null ? `${p.trafficGb} GB` : '未知'}</td>
+                <td>{p.trafficScope === 'total_onetime' ? '一次性总量' : p.trafficScope === 'monthly_reset' ? '每月重置' : '未知'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <DeepGuideSection guideId="tool-budget" />
+    </div>
+  </section>
+
+  <script id="bg-data" type="application/json" set:html={plansJson}></script>
+  <script>
+    interface P {
+      brand: string; brandId: string; name: string; cycle: string; cycleLabel: string;
+      price: number; monthlyEquiv: number | null; trafficGb: number | null; trafficScope: string; isCustom: boolean;
+    }
+    const all: P[] = JSON.parse(document.getElementById('bg-data')?.textContent || '[]');
+    const cEl = document.getElementById('bg-cycle') as HTMLSelectElement;
+    const mEl = document.getElementById('bg-max') as HTMLInputElement;
+    const gEl = document.getElementById('bg-gb') as HTMLInputElement;
+    const cnt = document.getElementById('bg-count')!;
+    const tbody = document.getElementById('bg-tbody')!;
+
+    function render() {
+      const cyc = cEl.value;
+      const maxP = Number(mEl.value) || 0;
+      const minG = Number(gEl.value) || 0;
+      const rows = all
+        .filter((p) => !p.isCustom)
+        .filter((p) => cyc === 'all' || p.cycle === cyc)
+        .filter((p) => maxP <= 0 || p.price <= maxP)
+        .filter((p) => minG <= 0 || (p.trafficGb !== null && p.trafficGb >= minG))
+        .slice(0, 60);
+      cnt.textContent = `符合当前条件的非历史、非定制记录共 ${rows.length} 条（最多展示前 60 条，排除定制独享避免混排）。`;
+      tbody.innerHTML = rows.length
+        ? rows
+            .map(
+              (p) => `<tr>
+                <td><a href="/brands/${p.brandId}/"><strong>${p.brand}</strong></a></td>
+                <td>${p.name}</td>
+                <td>${p.cycleLabel}</td>
+                <td>¥${p.price}</td>
+                <td>${p.monthlyEquiv !== null ? `¥${p.monthlyEquiv.toFixed(2)}/月` : '—'}</td>
+                <td>${p.trafficGb !== null ? `${p.trafficGb} GB` : '未知'}</td>
+                <td>${p.trafficScope === 'total_onetime' ? '一次性总量（非每月）' : p.trafficScope === 'monthly_reset' ? '每月重置' : '未知'}</td>
+              </tr>`,
+            )
+            .join('')
+        : `<tr><td colspan="7">当前筛选条件下无匹配记录，请放宽预算或流量上限。</td></tr>`;
+    }
+    [cEl, mEl, gEl].forEach((x) => {
+      x.addEventListener('input', render);
+      x.addEventListener('change', render);
+    });
+    render();
+  </script>
+</BaseLayout>

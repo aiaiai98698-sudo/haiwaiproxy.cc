@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+import { brands } from '../../lib/data';
+
+const resBrands = brands.filter((b) => b.networkFlags.hasResidentialInNetworkField);
+---
+
+<BaseLayout
+  title="住宅 IP 与住宅代理核查指南"
+  description="说明真实家庭住宅 IP、静态 ISP 代理与普通机房 IP 的区别，列出母档案网络摘要出现住宅相关描述的 2 家品牌并提示核查边界。"
+  canonicalPath="/proxy/residential/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '代理 IP 属性', href: '/proxy/' }, { label: '住宅 IP' }]} />
+      <h1>住宅 IP 与住宅代理核查</h1>
+      <p class="page-hero-lead">住宅 IP 强调整体归属为民用宽带运营商（ISP）。消费级低价共享节点极少真正具备独享家庭住宅 IP 条件。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container">
+      <div class="answer-box">
+        <span class="answer-box-label">简明答案</span>
+        <p style="margin:0;">真实住宅 IP 由面向家庭的电信/有线宽带运营商分配。购买前必须区分“动态住宅池”“机房托管的静态 ISP”与“营销口头称呼”，并要求可核查的 ASN 证明、使用条款与独享/共享边界。</p>
+      </div>
+      <div class="card card-pad" style="margin-bottom:20px;">
+        <h2>母档案 network 摘要提及“住宅”相关描述的品牌（{resBrands.length} 家）</h2>
+        <ul>
+          {resBrands.map((b) => (
+            <li><a href={b.canonicalPath}><strong>{b.name}</strong></a>：{b.networkRaw}</li>
+          ))}
+        </ul>
+        <p style="font-size:0.86rem;color:var(--color-text-muted);margin-bottom:0;">风险提醒：上述记录属于资料文字提及，尚未经本站独立 ASN 核验，也未确认其涵盖全部套餐或为独享家庭宽带。</p>
+      </div>
+      <a href="/tools/service-type/" class="btn btn-primary">使用网络服务类型判断工具 →</a>
+      <DeepGuideSection guideId="proxy-residential" />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,508 @@
+[
+  {
+    "id": "clash-verge-rev",
+    "order": 1,
+    "name": "Clash Verge Rev",
+    "platformsRaw": "Windows、macOS、Linux",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "officialUrl": "https://github.com/clash-verge-rev/clash-verge-rev",
+    "features": "桌面图形客户端，项目说明支持Windows、macOS与Linux；原资料记录Mihomo、规则及TUN。",
+    "researchFocus": "Mihomo、Clash YAML、系统代理与TUN",
+    "answerFirst": "Clash Verge Rev是面向Windows、macOS、Linux的网络配置与连接管理软件档案。本文重点研究Mihomo、Clash YAML、系统代理与TUN，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。桌面图形客户端，项目说明支持Windows、macOS与Linux；原资料记录Mihomo、规则及TUN。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "v2rayn",
+    "order": 2,
+    "name": "v2rayN",
+    "platformsRaw": "Windows、macOS、Linux",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "officialUrl": "https://github.com/2dust/v2rayN",
+    "features": "项目说明支持Xray、sing-box等核心及三大桌面平台；具体协议按选用核心与版本核对。",
+    "researchFocus": "多核心、节点管理与配置格式",
+    "answerFirst": "v2rayN是面向Windows、macOS、Linux的网络配置与连接管理软件档案。本文重点研究多核心、节点管理与配置格式，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。项目说明支持Xray、sing-box等核心及三大桌面平台；具体协议按选用核心与版本核对。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "flclash",
+    "order": 3,
+    "name": "FlClash",
+    "platformsRaw": "Windows、Android、macOS、Linux",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "Linux"
+    ],
+    "officialUrl": "https://github.com/concord-net/FlClash",
+    "features": "原仓库chen08209/FlClash本次访问跳转至concord-net/FlClash；保留原地址供历史教程识别。项目基于ClashMeta。",
+    "researchFocus": "跨平台规则管理与Clash配置",
+    "answerFirst": "FlClash是面向Windows、Android、macOS、Linux的网络配置与连接管理软件档案。本文重点研究跨平台规则管理与Clash配置，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。原仓库chen08209/FlClash本次访问跳转至concord-net/FlClash；保留原地址供历史教程识别。项目基于ClashMeta。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "clash-nyanpasu",
+    "order": 4,
+    "name": "Clash Nyanpasu",
+    "platformsRaw": "Windows、macOS、Linux",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "officialUrl": "https://github.com/LibNyanpasu/clash-nyanpasu",
+    "features": "原资料记录桌面配置管理及多内核；各核心与平台的具体发行资产以项目版本为准。",
+    "researchFocus": "桌面配置增强、内核与迁移",
+    "answerFirst": "Clash Nyanpasu是面向Windows、macOS、Linux的网络配置与连接管理软件档案。本文重点研究桌面配置增强、内核与迁移，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。原资料记录桌面配置管理及多内核；各核心与平台的具体发行资产以项目版本为准。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "hiddify",
+    "order": 5,
+    "name": "Hiddify",
+    "platformsRaw": "Windows、Android、iOS/iPadOS、macOS、Linux",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS",
+      "Linux"
+    ],
+    "officialUrl": "https://github.com/hiddify/hiddify-app",
+    "features": "项目资料列出sing-box、Xray及多种协议支持；具体功能以平台发行版为准。",
+    "researchFocus": "跨平台多协议及配置导入",
+    "answerFirst": "Hiddify是面向Windows、Android、iOS/iPadOS、macOS、Linux的网络配置与连接管理软件档案。本文重点研究跨平台多协议及配置导入，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。项目资料列出sing-box、Xray及多种协议支持；具体功能以平台发行版为准。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "karing",
+    "order": 6,
+    "name": "Karing",
+    "platformsRaw": "Windows、Android、iOS/iPadOS、macOS、Linux",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS",
+      "Linux"
+    ],
+    "officialUrl": "https://github.com/KaringX/karing",
+    "features": "项目说明支持Clash/sing-box路由规则；原资料将其列为sing-box系跨平台客户端。",
+    "researchFocus": "多订阅、路由规则与sing-box生态",
+    "answerFirst": "Karing是面向Windows、Android、iOS/iPadOS、macOS、Linux的网络配置与连接管理软件档案。本文重点研究多订阅、路由规则与sing-box生态，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。项目说明支持Clash/sing-box路由规则；原资料将其列为sing-box系跨平台客户端。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "clash-mi",
+    "order": 7,
+    "name": "Clash Mi",
+    "platformsRaw": "Windows、Android、iOS/iPadOS、macOS、Linux",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS",
+      "Linux"
+    ],
+    "officialUrl": "https://github.com/KaringX/clashmi",
+    "features": "项目名称及说明明确覆盖上述五类系统；具体发布包和系统要求以版本为准。",
+    "researchFocus": "跨平台Mihomo与YAML配置",
+    "answerFirst": "Clash Mi是面向Windows、Android、iOS/iPadOS、macOS、Linux的网络配置与连接管理软件档案。本文重点研究跨平台Mihomo与YAML配置，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。项目名称及说明明确覆盖上述五类系统；具体发布包和系统要求以版本为准。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "clash-party",
+    "order": 8,
+    "name": "Clash Party",
+    "platformsRaw": "Windows（原资料）；macOS、Linux安装包需按发行版核对",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "officialUrl": "https://github.com/mihomo-party-org/clash-party",
+    "features": "本次核验项目已使用Clash Party名称，官方发布页仍可见发布记录。旧名称保留为别名。",
+    "researchFocus": "项目更名、配置迁移及覆写",
+    "answerFirst": "Clash Party是面向Windows（原资料）；macOS、Linux安装包需按发行版核对的网络配置与连接管理软件档案。本文重点研究项目更名、配置迁移及覆写，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。本次核验项目已使用Clash Party名称，官方发布页仍可见发布记录。旧名称保留为别名。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "v2rayng",
+    "order": 9,
+    "name": "v2rayNG",
+    "platformsRaw": "Android",
+    "platforms": [
+      "Android"
+    ],
+    "officialUrl": "https://github.com/2dust/v2rayNG",
+    "features": "项目说明为Android客户端，支持Xray及v2fly核心；不要与桌面v2rayN混同。",
+    "researchFocus": "Android节点管理、Xray与v2fly",
+    "answerFirst": "v2rayNG是面向Android的网络配置与连接管理软件档案。本文重点研究Android节点管理、Xray与v2fly，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。项目说明为Android客户端，支持Xray及v2fly核心；不要与桌面v2rayN混同。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "clash-meta-for-android",
+    "order": 10,
+    "name": "Clash Meta for Android",
+    "platformsRaw": "Android",
+    "platforms": [
+      "Android"
+    ],
+    "officialUrl": "https://github.com/MetaCubeX/ClashMetaForAndroid",
+    "features": "官方仓库说明为Android规则隧道应用；包名com.github.metacubex.clash.meta。",
+    "researchFocus": "Android规则配置、VPN权限及订阅",
+    "answerFirst": "Clash Meta for Android是面向Android的网络配置与连接管理软件档案。本文重点研究Android规则配置、VPN权限及订阅，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。官方仓库说明为Android规则隧道应用；包名com.github.metacubex.clash.meta。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "nekobox-android",
+    "order": 11,
+    "name": "NekoBox for Android",
+    "platformsRaw": "Android",
+    "platforms": [
+      "Android"
+    ],
+    "officialUrl": "https://github.com/MatsuriDayo/NekoBoxForAndroid",
+    "features": "原项目于2026-11-21归档；原资料亦记录其同名Google Play版本被第三方控制的警告。",
+    "researchFocus": "历史客户端、维护归档及迁移",
+    "answerFirst": "NekoBox for Android是面向Android的网络配置与连接管理软件档案。本文重点研究历史客户端、维护归档及迁移，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。原项目于2026-11-21归档；原资料亦记录其同名Google Play版本被第三方控制的警告。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "sing-box-android",
+    "order": 12,
+    "name": "sing-box for Android",
+    "platformsRaw": "Android",
+    "platforms": [
+      "Android"
+    ],
+    "officialUrl": "https://sing-box.sagernet.org/clients/",
+    "features": "官方客户端目录确认Android入口；配置与协议应按sing-box文档及实际版本核对。",
+    "researchFocus": "官方图形客户端与原生配置",
+    "answerFirst": "sing-box for Android是面向Android的网络配置与连接管理软件档案。本文重点研究官方图形客户端与原生配置，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。官方客户端目录确认Android入口；配置与协议应按sing-box文档及实际版本核对。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "shadowrocket",
+    "order": 13,
+    "name": "Shadowrocket",
+    "platformsRaw": "iOS/iPadOS（原资料）；其他Apple设备以商店为准",
+    "platforms": [
+      "iOS"
+    ],
+    "officialUrl": "https://apps.apple.com/us/app/shadowrocket/id932747118",
+    "features": "App Store产品页已核对；软件是网络工具，不附送机场服务或节点。",
+    "researchFocus": "Apple设备规则代理、订阅及购买条件",
+    "answerFirst": "Shadowrocket是面向iOS/iPadOS（原资料）；其他Apple设备以商店为准的网络配置与连接管理软件档案。本文重点研究Apple设备规则代理、订阅及购买条件，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。App Store产品页已核对；软件是网络工具，不附送机场服务或节点。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "stash",
+    "order": 14,
+    "name": "Stash",
+    "platformsRaw": "iOS/iPadOS（原资料）；Apple TV等以商店为准",
+    "platforms": [
+      "iOS"
+    ],
+    "officialUrl": "https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349",
+    "features": "App Store产品页已核对；具体协议、覆写及平台支持参考对应版本。",
+    "researchFocus": "Clash风格规则、策略组与覆写",
+    "answerFirst": "Stash是面向iOS/iPadOS（原资料）；Apple TV等以商店为准的网络配置与连接管理软件档案。本文重点研究Clash风格规则、策略组与覆写，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。App Store产品页已核对；具体协议、覆写及平台支持参考对应版本。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "quantumult-x",
+    "order": 15,
+    "name": "Quantumult X",
+    "platformsRaw": "iOS/iPadOS（原资料）；其他Apple设备以商店为准",
+    "platforms": [
+      "iOS"
+    ],
+    "officialUrl": "https://apps.apple.com/us/app/quantumult-x/id1443988620",
+    "features": "App Store产品页已核对；原资料记录高级规则、重写、脚本功能。",
+    "researchFocus": "规则、请求重写、脚本与DNS",
+    "answerFirst": "Quantumult X是面向iOS/iPadOS（原资料）；其他Apple设备以商店为准的网络配置与连接管理软件档案。本文重点研究规则、请求重写、脚本与DNS，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。App Store产品页已核对；原资料记录高级规则、重写、脚本功能。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "surge-ios",
+    "order": 16,
+    "name": "Surge 5",
+    "platformsRaw": "iOS/iPadOS",
+    "platforms": [
+      "iOS"
+    ],
+    "officialUrl": "https://apps.apple.com/us/app/surge-5/id1442620678",
+    "features": "App Store产品页已核对；原资料记录应用内购买，具体授权和功能按地区与版本核对。",
+    "researchFocus": "移动端网络诊断、规则与授权",
+    "answerFirst": "Surge 5是面向iOS/iPadOS的网络配置与连接管理软件档案。本文重点研究移动端网络诊断、规则与授权，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。App Store产品页已核对；原资料记录应用内购买，具体授权和功能按地区与版本核对。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "sing-box-ios",
+    "order": 17,
+    "name": "sing-box for iOS",
+    "platformsRaw": "iOS/iPadOS",
+    "platforms": [
+      "iOS"
+    ],
+    "officialUrl": "https://sing-box.sagernet.org/clients/apple/",
+    "features": "官方Apple平台文档确认SFI/SFM/SFT命名体系；App Store名称与分发渠道可能变化，实际入口需从该文档复核。",
+    "researchFocus": "Apple官方客户端、配置及分发状态",
+    "answerFirst": "sing-box for iOS是面向iOS/iPadOS的网络配置与连接管理软件档案。本文重点研究Apple官方客户端、配置及分发状态，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。官方Apple平台文档确认SFI/SFM/SFT命名体系；App Store名称与分发渠道可能变化，实际入口需从该文档复核。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "streisand",
+    "order": 18,
+    "name": "Streisand",
+    "platformsRaw": "iOS/iPadOS",
+    "platforms": [
+      "iOS"
+    ],
+    "officialUrl": "https://apps.apple.com/us/app/streisand/id6450534064",
+    "features": "App Store产品页已核对；原资料列举VLESS、VMess、Trojan及Hysteria等，具体版本支持需确认。",
+    "researchFocus": "多协议节点及Apple端版本条件",
+    "answerFirst": "Streisand是面向iOS/iPadOS的网络配置与连接管理软件档案。本文重点研究多协议节点及Apple端版本条件，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。App Store产品页已核对；原资料列举VLESS、VMess、Trojan及Hysteria等，具体版本支持需确认。",
+    "protocolsMentioned": [
+      "VMess"
+    ],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "potatso",
+    "order": 19,
+    "name": "Potatso",
+    "platformsRaw": "iOS/iPadOS（原资料）",
+    "platforms": [
+      "iOS"
+    ],
+    "officialUrl": "https://apps.apple.com/us/app/potatso/id1239860606",
+    "features": "本次商店资料称其兼容Mihomo(Clash)，并列出月订阅、年订阅或一次性购买；原旧协议描述作为历史资料。",
+    "researchFocus": "协议兼容、产品变化及软件付费",
+    "answerFirst": "Potatso是面向iOS/iPadOS（原资料）的网络配置与连接管理软件档案。本文重点研究协议兼容、产品变化及软件付费，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。本次商店资料称其兼容Mihomo(Clash)，并列出月订阅、年订阅或一次性购买；原旧协议描述作为历史资料。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "oneclick",
+    "order": 20,
+    "name": "OneClick",
+    "platformsRaw": "iOS/iPadOS（原资料）；其他Apple设备以商店为准",
+    "platforms": [
+      "iOS"
+    ],
+    "officialUrl": "https://apps.apple.com/us/app/oneclick-safe-easy-fast/id1545555197",
+    "features": "商店资料列出Shadowsocks、Trojan、VMess等；原资料还记录订阅链接能力，须按版本核对。",
+    "researchFocus": "轻量客户端与软件身份辨别",
+    "answerFirst": "OneClick是面向iOS/iPadOS（原资料）；其他Apple设备以商店为准的网络配置与连接管理软件档案。本文重点研究轻量客户端与软件身份辨别，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。商店资料列出Shadowsocks、Trojan、VMess等；原资料还记录订阅链接能力，须按版本核对。",
+    "protocolsMentioned": [
+      "Trojan"
+    ],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "surge-mac",
+    "order": 21,
+    "name": "Surge Mac",
+    "platformsRaw": "macOS",
+    "platforms": [
+      "macOS"
+    ],
+    "officialUrl": "https://nssurge.com/support/mac/release-notes/",
+    "features": "官方网站提供Mac版本发布说明，官方购买FAQ明确Mac版并非Mac App Store分发。",
+    "researchFocus": "桌面网络调试、授权及版本迁移",
+    "answerFirst": "Surge Mac是面向macOS的网络配置与连接管理软件档案。本文重点研究桌面网络调试、授权及版本迁移，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。官方网站提供Mac版本发布说明，官方购买FAQ明确Mac版并非Mac App Store分发。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "sing-box-macos",
+    "order": 22,
+    "name": "sing-box for macOS",
+    "platformsRaw": "macOS",
+    "platforms": [
+      "macOS"
+    ],
+    "officialUrl": "https://sing-box.sagernet.org/clients/apple/",
+    "features": "官方Apple平台文档列出SFM，具体安装方式与CPU架构以官方文档和发布资产为准。",
+    "researchFocus": "Apple原生配置与独立安装包",
+    "answerFirst": "sing-box for macOS是面向macOS的网络配置与连接管理软件档案。本文重点研究Apple原生配置与独立安装包，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。官方Apple平台文档列出SFM，具体安装方式与CPU架构以官方文档和发布资产为准。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "v2raya",
+    "order": 23,
+    "name": "v2rayA",
+    "platformsRaw": "Linux、部分路由与网关（原资料）；项目亦列Windows、macOS",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "officialUrl": "https://github.com/v2rayA/v2rayA",
+    "features": "项目说明为Web客户端，涉及Xray系核心及Linux、Windows、macOS；各平台透明代理能力需按文档确认。",
+    "researchFocus": "Web管理、Linux主机及透明代理",
+    "answerFirst": "v2rayA是面向Linux、部分路由与网关（原资料）；项目亦列Windows、macOS的网络配置与连接管理软件档案。本文重点研究Web管理、Linux主机及透明代理，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。项目说明为Web客户端，涉及Xray系核心及Linux、Windows、macOS；各平台透明代理能力需按文档确认。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "sing-box-desktop",
+    "order": 24,
+    "name": "sing-box for Desktop",
+    "platformsRaw": "Linux（原资料）；官方目录另列Windows",
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "officialUrl": "https://sing-box.sagernet.org/clients/",
+    "features": "本次官方图形客户端目录已明确列出Windows及Linux的Desktop入口。",
+    "researchFocus": "官方桌面客户端与核心程序区分",
+    "answerFirst": "sing-box for Desktop是面向Linux（原资料）；官方目录另列Windows的网络配置与连接管理软件档案。本文重点研究官方桌面客户端与核心程序区分，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。本次官方图形客户端目录已明确列出Windows及Linux的Desktop入口。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "openclash",
+    "order": 25,
+    "name": "OpenClash",
+    "platformsRaw": "OpenWrt",
+    "platforms": [
+      "OpenWrt"
+    ],
+    "officialUrl": "https://github.com/vernesong/OpenClash",
+    "features": "项目说明为OpenWrt的Clash客户端；原资料记录Mihomo/Clash规则代理及透明代理。",
+    "researchFocus": "路由器规则代理与依赖核查",
+    "answerFirst": "OpenClash是面向OpenWrt的网络配置与连接管理软件档案。本文重点研究路由器规则代理与依赖核查，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。项目说明为OpenWrt的Clash客户端；原资料记录Mihomo/Clash规则代理及透明代理。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "passwall2",
+    "order": 26,
+    "name": "PassWall2",
+    "platformsRaw": "OpenWrt",
+    "platforms": [
+      "OpenWrt"
+    ],
+    "officialUrl": "https://github.com/Openwrt-Passwall/openwrt-passwall2",
+    "features": "项目说明为OpenWrt LuCI代理应用；原资料记录Xray、sing-box及访问控制。",
+    "researchFocus": "LuCI、多核心及访问控制",
+    "answerFirst": "PassWall2是面向OpenWrt的网络配置与连接管理软件档案。本文重点研究LuCI、多核心及访问控制，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。项目说明为OpenWrt LuCI代理应用；原资料记录Xray、sing-box及访问控制。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "nikki",
+    "order": 27,
+    "name": "Nikki",
+    "platformsRaw": "OpenWrt",
+    "platforms": [
+      "OpenWrt"
+    ],
+    "officialUrl": "https://github.com/nikkinikki-org/OpenWrt-nikki",
+    "features": "本次项目README列出OpenWrt不低于24.10、Linux内核不低于5.13及firewall4。",
+    "researchFocus": "Mihomo透明代理与固件前置条件",
+    "answerFirst": "Nikki是面向OpenWrt的网络配置与连接管理软件档案。本文重点研究Mihomo透明代理与固件前置条件，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。本次项目README列出OpenWrt不低于24.10、Linux内核不低于5.13及firewall4。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "homeproxy",
+    "order": 28,
+    "name": "HomeProxy",
+    "platformsRaw": "OpenWrt/ImmortalWrt环境（具体固件需核实）",
+    "platforms": [
+      "OpenWrt"
+    ],
+    "officialUrl": "https://github.com/immortalwrt/homeproxy",
+    "features": "项目说明定位ImmortalWrt，明确ARM64/AMD64；不能将其描述为适配全部OpenWrt设备。",
+    "researchFocus": "sing-box路由代理、固件与架构",
+    "answerFirst": "HomeProxy是面向OpenWrt/ImmortalWrt环境（具体固件需核实）的网络配置与连接管理软件档案。本文重点研究sing-box路由代理、固件与架构，并将软件功能与机场服务、实际套餐权益、订阅格式和具体版本条件分别说明。项目说明定位ImmortalWrt，明确ARM64/AMD64；不能将其描述为适配全部OpenWrt设备。",
+    "protocolsMentioned": [],
+    "sourceFile": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V2.0.txt",
+    "evidenceStatus": "user_supplied",
+    "checkedDate": "2026-12-09"
+  }
+]

@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import EvidenceBadge from '../../components/evidence/EvidenceBadge.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+import { brands, networkStats } from '../../lib/data';
+import { LINE_GROUP_LABELS } from '../../lib/site';
+
+const ct = networkStats.allBrands.crossTab;
+const groups = [
+  { key: 'iepl_only', ...ct.iepl_only },
+  { key: 'iplc_only', ...ct.iplc_only },
+  { key: 'both_iepl_iplc', ...ct.both_iepl_iplc },
+  { key: 'neither', ...ct.neither },
+];
+---
+
+<BaseLayout
+  title="线路标签与历史性能证据交叉矩阵"
+  description="按 network 字段中 IEPL/IPLC 提及情况将 34 家品牌划分为四个互斥组，对照 16 家五地区历史文字记录覆盖率，拒绝无证据归因。"
+  canonicalPath="/research/line-evidence/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '研究报告', href: '/brands/' }, { label: '线路与证据交叉研究' }]} />
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+        <span class="pill pill-lime">证据交叉矩阵</span>
+        <EvidenceBadge status="historical" />
+      </div>
+      <h1>线路标签与历史性能证据交叉研究</h1>
+      <p class="page-hero-lead">
+        将 34 家品牌的 <code>network</code> 字段与 16 家同日五地区非晚高峰历史文字记录（2026-10-19）交叉对照，仅分析资料覆盖情况，绝不将历史数值归因于某种物理专线。
+      </p>
+    </div>
+  </div>
+
+  <section class="section-compact">
+    <div class="container">
+      <div class="caveat-box" style="margin-bottom:22px;">
+        <strong>严谨性声明：</strong>即使某个品牌同时包含“IPLC 宣传”和“测速文字”，在缺乏具体节点线路、测试套餐、后端环境与原始截图对应关系之前，也不能认定测试流量实际经过了 IPLC。
+      </div>
+
+      <h2 class="section-title" style="margin-bottom:12px;">四个互斥分组覆盖统计（总计 34 家 / 16 家有历史记录）</h2>
+      <div class="table-wrap" style="margin-bottom:28px;">
+        <table class="data-table tabular">
+          <thead>
+            <tr>
+              <th>互斥分组</th>
+              <th>品牌总数</th>
+              <th>含历史五地区文字记录</th>
+              <th>无历史文字记录</th>
+              <th>占比</th>
+              <th>对应品牌</th>
+            </tr>
+          </thead>
+          <tbody>
+            {groups.map((g) => (
+              <tr>
+                <td><strong>{LINE_GROUP_LABELS[g.key]}</strong></td>
+                <td>{g.total}</td>
+                <td>{g.withHistoricalPerf}</td>
+                <td>{g.total - g.withHistoricalPerf}</td>
+                <td>{Math.round((g.withHistoricalPerf / g.total) * 100)}%</td>
+                <td style="font-size:0.82rem;">
+                  {g.brandIds
+                    .map((id) => brands.find((b) => b.id === id)?.name || id)
+                    .join('、')}
+                </td>
+              </tr>
+            ))}
+            <tr style="background:var(--color-blue-soft);font-weight:700;">
+              <td>合计</td>
+              <td>{networkStats.allBrands.denominator}</td>
+              <td>{networkStats.allBrands.historicalPerfTotalBrands}</td>
+              <td>{networkStats.allBrands.denominator - networkStats.allBrands.historicalPerfTotalBrands}</td>
+              <td>{Math.round((networkStats.allBrands.historicalPerfTotalBrands / networkStats.allBrands.denominator) * 100)}%</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title" style="margin-bottom:12px;">全品牌证据状态矩阵</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>线路标签分组</th>
+              <th>历史文字记录 (2026-10-19)</th>
+              <th>2026-08-11 测速截图</th>
+              <th>线路归属证明</th>
+              <th>核验状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            {brands.map((b) => (
+              <tr>
+                <td><a href={b.canonicalPath}><strong>{b.name}</strong></a></td>
+                <td>{LINE_GROUP_LABELS[b.networkFlags.lineGroup]}</td>
+                <td>{b.hasHistoricalPerfText ? '有（5地区，非晚高峰）' : '无'}</td>
+                <td>{b.hasSpeedtestScreenshot ? '有（单日快照）' : '无'}</td>
+                <td>未知（未提供对应证明）</td>
+                <td><EvidenceBadge status="not_tested" text="待独立验证" /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <DeepGuideSection guideId="research-line-evidence" />
+    </div>
+  </section>
+</BaseLayout>

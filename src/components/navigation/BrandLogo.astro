@@ -1,0 +1,60 @@
+---
+interface Props {
+  size?: number;
+  showWordmark?: boolean;
+  dark?: boolean;
+}
+const { size = 34, showWordmark = true, dark = false } = Astro.props;
+---
+
+<span class="brand-logo" class:list={[{ 'is-dark': dark }]}>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 64 64"
+    width={size}
+    height={size}
+    fill="none"
+    aria-hidden="true"
+  >
+    <circle cx="32" cy="32" r="30" fill={dark ? '#2589EF' : '#0758E8'} />
+    <path d="M12 28C18 16 46 16 52 28" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
+    <path d="M17 19C25 24 39 24 47 19" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-opacity="0.88" />
+    <ellipse cx="32" cy="24" rx="10" ry="15" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.82" />
+    <line x1="32" y1="8" x2="32" y2="33" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.88" />
+    <g>
+      <path d="M6 37C15 32 22 41 32 36.5C42 32 49 41 58 36.5V58H6V37Z" fill="#092345" opacity="0.26" />
+      <path d="M9 40.5C17 36.5 24 44.5 32 40.5C40 36.5 47 44.5 55 40.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M11 48C18.5 44.5 25 51.5 32 48C39 44.5 45.5 51.5 53 48" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-opacity="0.82" />
+      <path d="M16 54.5C22 52 27 56.5 32 54.5C37 52.5 42 56.5 48 54.5" stroke="#D9FC45" stroke-width="2.6" stroke-linecap="round" />
+    </g>
+  </svg>
+  {showWordmark && (
+    <span class="brand-wordmark">
+      <strong class="brand-cn">海外代理</strong>
+    </span>
+  )}
+</span>
+
+<style>
+  .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-navy);
+    line-height: 1;
+  }
+  .brand-logo svg {
+    flex-shrink: 0;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(7, 88, 232, 0.2);
+  }
+  .brand-cn {
+    font-size: 1.22rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-navy);
+  }
+  .brand-logo.is-dark .brand-cn {
+    color: #fff;
+  }
+</style>

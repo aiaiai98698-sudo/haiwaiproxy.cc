@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+import { brands } from '../../lib/data';
+import { LINE_GROUP_LABELS } from '../../lib/site';
+
+const bJson = JSON.stringify(
+  brands.map((b) => ({
+    id: b.id,
+    name: b.name,
+    url: b.canonicalPath,
+    foundedYear: b.foundedYear,
+    planCount: b.planCount,
+    lineGroup: LINE_GROUP_LABELS[b.networkFlags.lineGroup],
+    networkRaw: b.networkRaw,
+    protocols: b.protocols,
+    ipClaims: b.ipClaimsInNetwork,
+    regions: b.regionsMentioned.map((r) => `${r.name}(${r.quantity ?? '未知'})`),
+    clientSummary: b.clientSummary,
+    limitsRaw: b.limitsRaw,
+    hasPerf: b.hasHistoricalPerfText,
+    hasScreenshot: b.hasSpeedtestScreenshot,
+    isHistorical: b.isHistorical,
+  })),
+).replace(/</g, '\\u003c');
+---
+
+<BaseLayout
+  title="品牌横向比较工具"
+  description="选择两家品牌并排对照线路标签、协议、IP 摘要描述、地区提及、历史测速证据与限制条件，仅按可比事实展示。"
+  canonicalPath="/tools/brand-compare/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '实用工具', href: '/tools/' }, { label: '品牌横向比较' }]} />
+      <h1>品牌横向比较工具</h1>
+      <p class="page-hero-lead">仅对比统一数据库中的事实字段与证据状态，不输出虚构评分、星级或无证据性能名次。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container">
+      <div class="card card-pad" style="margin-bottom:20px;">
+        <div class="grid-2">
+          <div>
+            <label for="bc-a" class="label">品牌 A</label>
+            <select id="bc-a" class="select">
+              {brands.map((b, i) => <option value={b.id} selected={i === 0}>{String(b.order).padStart(2, '0')}. {b.name}</option>)}
+            </select>
+          </div>
+          <div>
+            <label for="bc-b" class="label">品牌 B</label>
+            <select id="bc-b" class="select">
+              {brands.map((b, i) => <option value={b.id} selected={i === 1}>{String(b.order).padStart(2, '0')}. {b.name}</option>)}
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>对比维度</th><th id="th-a">品牌 A</th><th id="th-b">品牌 B</th></tr></thead>
+          <tbody id="bc-body"></tbody>
+        </table>
+      </div>
+      <DeepGuideSection guideId="tool-brand-compare" />
+    </div>
+  </section>
+
+  <script id="bc-data" type="application/json" set:html={bJson}></script>
+  <script>
+    interface B {
+      id: string; name: string; url: string; foundedYear: number | null; planCount: number;
+      lineGroup: string; networkRaw: string; protocols: string[]; ipClaims: string[];
+      regions: string[]; clientSummary: string; limitsRaw: string; hasPerf: boolean; hasScreenshot: boolean; isHistorical: boolean;
+    }
+    const list: B[] = JSON.parse(document.getElementById('bc-data')?.textContent || '[]');
+    const aEl = document.getElementById('bc-a') as HTMLSelectElement;
+    const bEl = document.getElementById('bc-b') as HTMLSelectElement;
+    const thA = document.getElementById('th-a')!;
+    const thB = document.getElementById('th-b')!;
+    const body = document.getElementById('bc-body')!;
+
+    function render() {
+      const a = list.find((x) => x.id === aEl.value) || list[0];
+      const b = list.find((x) => x.id === bEl.value) || list[1];
+      thA.innerHTML = `<a href="${a.url}">${a.name}</a>`;
+      thB.innerHTML = `<a href="${b.url}">${b.name}</a>`;
+      const rows = [
+        ['档案状态', a.isHistorical ? '历史档案' : '常规收录', b.isHistorical ? '历史档案' : '常规收录'],
+        ['资料记载年份', a.foundedYear ? `${a.foundedYear} 年` : '未知', b.foundedYear ? `${b.foundedYear} 年` : '未知'],
+        ['原始价格记录数', `${a.planCount} 条`, `${b.planCount} 条`],
+        ['线路互斥分组', a.lineGroup, b.lineGroup],
+        ['协议提及', a.protocols.join('、') || '未知', b.protocols.join('、') || '未知'],
+        ['network 摘要 IP 词', a.ipClaims.join('、') || '未提及原生/住宅', b.ipClaims.join('、') || '未提及原生/住宅'],
+        ['明确提及地区', a.regions.join('、') || '母档案未详列', b.regions.join('、') || '母档案未详列'],
+        ['客户端说明', a.clientSummary || '未知', b.clientSummary || '未知'],
+        ['历史五地区文字记录', a.hasPerf ? '有（2026-10-19）' : '无', b.hasPerf ? '有（2026-10-19）' : '无'],
+        ['2026-08-11 测速原图', a.hasScreenshot ? '有（单日快照）' : '无', b.hasScreenshot ? '有（单日快照）' : '无'],
+        ['限制与待核项', a.limitsRaw || '需核实', b.limitsRaw || '需核实'],
+      ];
+      body.innerHTML = rows.map(([k, v1, v2]) => `<tr><td><strong>${k}</strong></td><td>${v1}</td><td>${v2}</td></tr>`).join('');
+    }
+    aEl.addEventListener('change', render);
+    bEl.addEventListener('change', render);
+    render();
+  </script>
+</BaseLayout>

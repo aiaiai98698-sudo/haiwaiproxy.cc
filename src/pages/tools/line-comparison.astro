@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import NetworkPathDiagram from '../../components/network/NetworkPathDiagram.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+
+const lines = [
+  { name: 'IEPL', layer: '二层以太网专线', scenario: '低抖动跨国互联、部分中高端订阅宣传架构', cost: '较高（按容量计费）', evidence: '需具体套餐范围与对应链路说明；不可直接视为全套餐实测更快' },
+  { name: 'IPLC', layer: '点对点私用租用电路', scenario: '传统企业专线、部分定制/高价套餐描述', cost: '高（物理/电路资源）', evidence: '需合同或独立证据确认是否独享及 SLA' },
+  { name: 'BGP', layer: '三层路由协议', scenario: '多运营商入口动态选路与容灾接入', cost: '依入口机房与运营商而定', evidence: 'BGP 本身不是物理跨境专线，不能等同于出海加速' },
+  { name: '公网直连', layer: '普通互联网路径', scenario: '低成本基础访问', cost: '较低', evidence: '受国际出口拥塞与时段波动影响明显' },
+  { name: '中转线路', layer: '应用/传输层转发', scenario: '改善部分地区直连路由绕远', cost: '中等', evidence: '需区分国内中转机房带宽、倍率与负载' },
+  { name: '企业 SD-WAN', layer: '调度与管理架构', scenario: '多办公室、混合链路统一组网与审计', cost: '企业级按站点/授权计费', evidence: '底层仍需搭配合规专线或宽带' },
+];
+---
+
+<BaseLayout
+  title="国际网络线路比较工具"
+  description="并排对照 IEPL、IPLC、BGP、公网直连、中转线路与企业 SD-WAN 的技术层次、成本影响因素与证据要求。"
+  canonicalPath="/tools/line-comparison/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '实用工具', href: '/tools/' }, { label: '国际线路比较' }]} />
+      <h1>国际网络线路比较工具</h1>
+      <p class="page-hero-lead">不同技术处于网络栈不同层次，不能简单排成“谁一定比谁快”的单一榜单。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container">
+      <NetworkPathDiagram />
+      <div class="table-wrap" style="margin-top:20px;">
+        <table class="data-table">
+          <thead>
+            <tr><th>技术/方案</th><th>所在网络层次</th><th>常见适用场景</th><th>成本要素</th><th>证据与核查要求</th></tr>
+          </thead>
+          <tbody>
+            {lines.map((l) => (
+              <tr>
+                <td><strong>{l.name}</strong></td>
+                <td>{l.layer}</td>
+                <td>{l.scenario}</td>
+                <td>{l.cost}</td>
+                <td>{l.evidence}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <DeepGuideSection guideId="tool-line-comparison" />
+    </div>
+  </section>
+</BaseLayout>

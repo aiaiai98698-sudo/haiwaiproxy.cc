@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+import { SERVICE_TYPES } from '../../lib/service-types';
+---
+
+<BaseLayout
+  title="网络服务类型判断工具"
+  description="对照消费型机场订阅、独立代理 IP、品牌定制独享套餐、企业国际专线、SD-WAN 与商业 VPN 的服务目的、计费方式与限制。"
+  canonicalPath="/tools/service-type/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '实用工具', href: '/tools/' }, { label: '服务类型判断' }]} />
+      <h1>网络服务类型判断工具</h1>
+      <p class="page-hero-lead">先把“我该买哪一类产品”判断清楚，再去比较品牌。普通消费订阅绝不等同于正式企业级网络基础设施。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container grid-2">
+      {SERVICE_TYPES.map((s) => (
+        <article class="card card-pad">
+          <h2 style="font-size:1.18rem;margin:0 0 10px;color:var(--color-blue);">{s.name}</h2>
+          <p style="font-size:0.9rem;margin:0 0 6px;"><strong>主要目的：</strong>{s.purpose}</p>
+          <p style="font-size:0.88rem;margin:0 0 6px;"><strong>常见计费：</strong>{s.billing}</p>
+          <p style="font-size:0.88rem;margin:0 0 6px;"><strong>软件与客户端：</strong>{s.needsClient}</p>
+          <p style="font-size:0.88rem;margin:0 0 6px;"><strong>固定/独享地址：</strong>{s.fixedIp}</p>
+          <p style="font-size:0.88rem;margin:0 0 6px;"><strong>适用规模：</strong>{s.teamFit}</p>
+          <p style="font-size:0.84rem;background:var(--status-warn-bg);color:#6B4200;padding:8px 10px;border-radius:8px;margin:10px 0 8px;"><strong>服务限制：</strong>{s.limitations}</p>
+          <ul style="font-size:0.84rem;padding-left:1.2rem;margin:0;color:var(--color-text-muted);">
+            {s.checkBeforeBuy.map((q) => <li>{q}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+    <div class="container">
+      <DeepGuideSection guideId="tool-service-type" />
+    </div>
+  </section>
+</BaseLayout>

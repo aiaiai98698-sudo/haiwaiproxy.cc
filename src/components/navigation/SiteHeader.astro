@@ -1,0 +1,407 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import { NAV_ITEMS } from '../../lib/site';
+
+const pathname = Astro.url.pathname;
+function isActive(href: string): boolean {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(href);
+}
+---
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo-link" aria-label="海外代理首页">
+      <BrandLogo size={34} />
+    </a>
+
+    <nav class="main-nav" aria-label="主导航">
+      <ul class="nav-list">
+        {NAV_ITEMS.map((item, idx) => (
+          <li class="nav-item" class:list={[{ 'has-menu': 'children' in item && item.children }]}>
+            <a
+              href={item.href}
+              class="nav-link"
+              class:list={[{ 'is-active': isActive(item.href) }]}
+              aria-current={pathname === item.href ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+            {'children' in item && item.children && (
+              <>
+                <button
+                  type="button"
+                  class="submenu-toggle"
+                  aria-expanded="false"
+                  aria-controls={`submenu-${idx}`}
+                  aria-label={`展开${item.label}子菜单`}
+                >
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <div class="dropdown" id={`submenu-${idx}`}>
+                  <ul>
+                    {item.children.map((child) => (
+                      <li>
+                        <a href={child.href} class:list={[{ 'is-current': pathname === child.href }]}>
+                          {child.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <form action="/search/" method="get" class="header-search" role="search">
+        <label for="header-search-input" class="sr-only">搜索文章与知识</label>
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+          <path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <input
+          id="header-search-input"
+          name="q"
+          type="search"
+          placeholder="搜索文章"
+          autocomplete="off"
+        />
+      </form>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="打开导航菜单"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="container drawer-inner">
+      <form action="/search/" method="get" class="mobile-search" role="search">
+        <label for="mobile-search-input" class="sr-only">搜索文章与知识</label>
+        <input id="mobile-search-input" name="q" type="search" placeholder="搜索海外代理、IEPL、光速云..." />
+        <button type="submit" class="btn btn-primary">搜索</button>
+      </form>
+      <ul class="mobile-nav-list">
+        {NAV_ITEMS.map((item) => (
+          <li>
+            <a href={item.href} class="mobile-nav-parent" class:list={[{ 'is-active': isActive(item.href) }]}>
+              {item.label}
+            </a>
+            {'children' in item && item.children && (
+              <ul class="mobile-nav-sub">
+                {item.children.map((child) => (
+                  <li>
+                    <a href={child.href}>{child.label}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .header-inner {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .logo-link {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .main-nav {
+    display: none;
+  }
+  @media (min-width: 980px) {
+    .main-nav {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      justify-content: center;
+    }
+  }
+  .nav-list {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 18px 10px 16px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--color-text);
+    white-space: nowrap;
+  }
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: var(--color-blue);
+  }
+  .nav-link.is-active::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 6px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--color-blue);
+  }
+  .submenu-toggle {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--color-text-muted);
+    padding: 6px 4px 6px 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    margin-left: -4px;
+  }
+  .submenu-toggle:hover {
+    color: var(--color-blue);
+  }
+  .dropdown {
+    position: absolute;
+    top: calc(100% - 2px);
+    left: 0;
+    min-width: 205px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    padding: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: all 0.18s var(--ease);
+    z-index: 80;
+  }
+  .nav-item:hover .dropdown,
+  .nav-item.is-open .dropdown,
+  .nav-item:focus-within .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .dropdown ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .dropdown a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: var(--radius-xs);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+  .dropdown a:hover,
+  .dropdown a.is-current {
+    background: var(--color-blue-soft);
+    color: var(--color-blue);
+    font-weight: 600;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .header-search {
+    display: none;
+    align-items: center;
+    position: relative;
+    width: 196px;
+  }
+  @media (min-width: 640px) {
+    .header-search {
+      display: flex;
+    }
+  }
+  @media (min-width: 1120px) {
+    .header-search {
+      width: 220px;
+    }
+  }
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+  .header-search input {
+    width: 100%;
+    height: 38px;
+    padding: 0 14px 0 36px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+    color: var(--color-navy);
+    font-size: 0.88rem;
+    font-family: inherit;
+    transition: border-color 0.18s var(--ease), background 0.18s var(--ease);
+  }
+  .header-search input:focus {
+    outline: none;
+    border-color: var(--color-blue);
+    background: #fff;
+    box-shadow: 0 0 0 3px var(--color-blue-soft);
+  }
+  .mobile-menu-btn {
+    appearance: none;
+    border: 1px solid var(--color-border);
+    background: #fff;
+    color: var(--color-navy);
+    border-radius: var(--radius-sm);
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  @media (min-width: 980px) {
+    .mobile-menu-btn {
+      display: none;
+    }
+  }
+  .mobile-drawer {
+    background: #fff;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    max-height: calc(100vh - var(--header-h));
+    overflow-y: auto;
+  }
+  .drawer-inner {
+    padding-top: 16px;
+    padding-bottom: 24px;
+  }
+  .mobile-search {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .mobile-search input {
+    flex: 1;
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-pill);
+    font-size: 0.92rem;
+    font-family: inherit;
+  }
+  .mobile-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mobile-nav-list > li {
+    border-bottom: 1px solid var(--color-border);
+    padding: 10px 0;
+  }
+  .mobile-nav-parent {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-navy);
+  }
+  .mobile-nav-parent.is-active {
+    color: var(--color-blue);
+  }
+  .mobile-nav-sub {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px 12px;
+    padding: 8px 0 2px;
+    margin: 0;
+  }
+  .mobile-nav-sub a {
+    font-size: 0.87rem;
+    color: var(--color-text-muted);
+    display: block;
+    padding: 4px 0;
+  }
+</style>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const drawer = document.getElementById('mobile-drawer');
+  if (btn && drawer) {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      drawer.hidden = open;
+    });
+  }
+  document.querySelectorAll<HTMLButtonElement>('.submenu-toggle').forEach((toggle) => {
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      const li = toggle.closest('.nav-item');
+      if (!li) return;
+      const isOpen = li.classList.contains('is-open');
+      document.querySelectorAll('.nav-item.is-open').forEach((el) => {
+        el.classList.remove('is-open');
+        el.querySelector('.submenu-toggle')?.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        li.classList.add('is-open');
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.nav-item.is-open').forEach((el) => {
+        el.classList.remove('is-open');
+        el.querySelector('.submenu-toggle')?.setAttribute('aria-expanded', 'false');
+      });
+      if (btn && drawer && !drawer.hidden) {
+        btn.setAttribute('aria-expanded', 'false');
+        drawer.hidden = true;
+      }
+    }
+  });
+</script>

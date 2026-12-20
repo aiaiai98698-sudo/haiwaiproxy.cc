@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import { SITE } from '../lib/site';
+---
+<BaseLayout title="商业推广披露" description="明确海外代理的商业联盟链接、披露位置与编辑独立原则。" canonicalPath="/commercial-disclosure/">
+  <div class="page-hero"><div class="container"><Breadcrumbs items={[{ label: '商业披露' }]} /><h1>商业推广披露</h1><p class="page-hero-lead">透明展示商业合作关系，将推广入口与客观研究严格分离。</p></div></div>
+  <section class="section-compact"><div class="container"><div class="card card-pad prose">
+    <p>本站部分品牌页面与指定推荐入口含推广链接，通过链接注册可能为本站带来佣金。所有外链均保留原始 URL、参数与推广代码，并统一使用 <code>target="_blank" rel="nofollow sponsored noopener"</code>。</p>
+    <p>第一主推品牌为<strong>{SITE.primaryBrandName}</strong>。商业顺序不影响客观筛选工具的结果，不修改原始测速截图或历史文字记录，也不在缺乏证据时将普通共享套餐包装为独享 IP 或企业专线。</p>
+  </div></div></section>
+</BaseLayout>

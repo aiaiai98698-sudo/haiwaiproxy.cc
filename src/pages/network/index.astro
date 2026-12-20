@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import NetworkPathDiagram from '../../components/network/NetworkPathDiagram.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+---
+
+<BaseLayout
+  title="国际网络线路百科"
+  description="系统解释 IEPL、IPLC、BGP、直连、中转与企业 SD-WAN 的技术层次及消费核查方法，区分宣传术语与真实证据。"
+  canonicalPath="/network/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '线路百科' }]} />
+      <h1>国际网络线路百科</h1>
+      <p class="page-hero-lead">把“IEPL”“IPLC”“BGP”“中转”“直连”“SD-WAN”放回各自正确的网络层次，不再被模糊的营销缩写带偏。</p>
+    </div>
+  </div>
+
+  <section class="section-compact">
+    <div class="container">
+      <NetworkPathDiagram />
+
+      <div class="grid-3" style="margin-top:20px;">
+        <a href="/network/iepl/" class="card card-interactive card-pad" style="color:var(--color-text);">
+          <span class="pill pill-blue">二层专线</span>
+          <h2 style="font-size:1.18rem;margin:10px 0 6px;">IEPL 专线百科</h2>
+          <p style="margin:0;font-size:0.89rem;color:var(--color-text-muted);">国际以太网专线的技术定位、适用范围与 21 家品牌提及统计。</p>
+        </a>
+        <a href="/network/iplc/" class="card card-interactive card-pad" style="color:var(--color-text);">
+          <span class="pill pill-blue">物理/电路级</span>
+          <h2 style="font-size:1.18rem;margin:10px 0 6px;">IPLC 专线百科</h2>
+          <p style="margin:0;font-size:0.89rem;color:var(--color-text-muted);">点对点国际私用租用线路与普通消费套餐的边界辨析。</p>
+        </a>
+        <a href="/tools/line-comparison/" class="card card-interactive card-pad" style="color:var(--color-text);">
+          <span class="pill pill-lime">交互比较</span>
+          <h2 style="font-size:1.18rem;margin:10px 0 6px;">国际线路比较工具</h2>
+          <p style="margin:0;font-size:0.89rem;color:var(--color-text-muted);">并排对照不同传输方式的技术层、成本要素与核查条件。</p>
+        </a>
+      </div>
+      <DeepGuideSection guideId="network-hub" />
+    </div>
+  </section>
+</BaseLayout>

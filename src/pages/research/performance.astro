@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import EvidenceBadge from '../../components/evidence/EvidenceBadge.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+import { evidenceManifest } from '../../lib/data';
+import { formatDateYYYYMMDD } from '../../lib/site';
+
+const st = evidenceManifest.speedtestBatch;
+const gsy = evidenceManifest.guangsuyunMiaoKo;
+---
+
+<BaseLayout
+  title="原始测速截图与证据归档"
+  description="完整归档 16 张 2026-08-11 机场单日测速原始 PNG 与 5 张光速云 MiaoKo 参考截图，保留原始异常值、SHA-256 校验与局限说明。"
+  canonicalPath="/research/performance/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '研究报告', href: '/brands/' }, { label: '原始测速截图归档' }]} />
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+        <EvidenceBadge status="measured" />
+        <EvidenceBadge status="review_required" />
+      </div>
+      <h1>原始测速截图与证据归档</h1>
+      <p class="page-hero-lead">
+        所有原始图片保持字节级完整，未修改、未裁切测试时间、未删除 0B 或异常高延迟节点。不同品牌测试时间与后端环境不同，不用于直接生成横向排行榜。
+      </p>
+    </div>
+  </div>
+
+  <section class="section-compact">
+    <div class="container">
+      <div class="caveat-box" style="margin-bottom:22px;">
+        <strong>2026-08-11 批次共同限制：</strong>
+        <ul style="margin:6px 0 0;padding-left:1.2rem;">
+          {st.commonLimitations.map((l) => <li>{l}</li>)}
+        </ul>
+      </div>
+
+      <h2 class="section-title" style="margin-bottom:14px;">16 家品牌单日测速原始 PNG（{st.measurementDate}）</h2>
+      <div class="table-wrap" style="margin-bottom:28px;">
+        <table class="data-table tabular">
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>测试时间（CST）</th>
+              <th>图中协议</th>
+              <th>测试工具</th>
+              <th>SHA-256 前缀</th>
+              <th>查看原图</th>
+            </tr>
+          </thead>
+          <tbody>
+            {st.assets.map((a) => (
+              <tr>
+                <td>
+                  {a.brandId ? (
+                    <a href={`/brands/${a.brandId}/#speedtest-screenshot`}><strong>{a.brandName}</strong></a>
+                  ) : (
+                    <strong>{a.brandName}</strong>
+                  )}
+                </td>
+                <td>{formatDateYYYYMMDD(a.testedAt)}</td>
+                <td>{a.protocolDisplayed}</td>
+                <td style="font-size:0.82rem;">{a.toolFamily}</td>
+                <td><code>{a.sha256.slice(0, 14)}</code></td>
+                <td><a href={a.publicPath} target="_blank" rel="noopener noreferrer">打开原图 ↗</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title" style="margin-bottom:14px;">光速云参考截图归档（{gsy.count} 张 · user_supplied）</h2>
+      <div class="grid-3">
+        {gsy.assets.map((img) => (
+          <figure class="card" style="margin:0;overflow:hidden;">
+            <a
+              href={img.publicPath}
+              data-lightbox-src={img.publicPath}
+              data-lightbox-title={`光速云 · ${img.title}`}
+              style="cursor:zoom-in;display:block;"
+            >
+              <img src={img.publicPath.replace('/guangsuyun/', '/guangsuyun-webp/').replace(/\.jpe?g$/i, '.webp')} alt={`光速云 ${img.title}，点击放大`} width={img.width} height={img.height} loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;" />
+            </a>
+            <figcaption style="padding:12px 14px;font-size:0.82rem;color:var(--color-text-muted);">
+              <strong style="color:var(--color-navy);">{img.title}</strong><br />
+              协议：{img.protocolDisplayed} · 节点：{img.nodeCountDisplayed}<br />
+              备注：{img.note}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <DeepGuideSection guideId="research-performance" />
+    </div>
+  </section>
+</BaseLayout>

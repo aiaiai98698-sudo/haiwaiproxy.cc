@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+import { brands } from '../../lib/data';
+
+const nativeBrands = brands.filter((b) => b.networkFlags.hasNativeIpInNetworkField);
+---
+
+<BaseLayout
+  title="原生 IP 核查指南：含义、误区与品牌资料分布"
+  description="解析原生 IP 的常见定义差异，为什么不能把原生 IP 直接等同于住宅 IP 或独享 IP，并列出 34 家母档案网络摘要明确出现原生 IP 的 3 家品牌。"
+  canonicalPath="/proxy/native-ip/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '代理 IP 属性', href: '/proxy/' }, { label: '原生 IP' }]} />
+      <h1>原生 IP 是什么？核查指南</h1>
+      <p class="page-hero-lead">“原生 IP”是中文代理圈高频使用但缺乏统一国际标准的称呼，通常强调注册地与部署地一致，绝不自动等于住宅 IP。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container">
+      <div class="answer-box">
+        <span class="answer-box-label">简明答案</span>
+        <p style="margin:0;">多数语境下“原生 IP”指 WHOIS/GeoIP 注册国家与服务器实际所在地区一致的地址。它不限制该 IP 是否属于 IDC 机房或商业宽带，也不代表独享、固定或长期保证平台访问。</p>
+      </div>
+      <div class="card card-pad" style="margin-bottom:20px;">
+        <h2>母档案 network 摘要明确提及“原生 IP”的品牌（{nativeBrands.length} 家）</h2>
+        <p style="font-size:0.88rem;color:var(--color-text-muted);">以下仅为指定摘要字段文字统计，不构成经过独立 ASN 验证的证明：</p>
+        <ul>
+          {nativeBrands.map((b) => (
+            <li><a href={b.canonicalPath}><strong>{b.name}</strong></a>：{b.networkRaw}</li>
+          ))}
+        </ul>
+        <p style="font-size:0.86rem;color:var(--color-text-muted);margin-bottom:0;">另注：光速云在专项补充资料与 680 元/月定制版说明中出现“专属原生 IP”描述，普通低价档位不得自动继承该独享属性。</p>
+      </div>
+      <a href="/tools/ip-glossary/" class="btn btn-primary">使用双术语对照工具比较“原生 IP vs 住宅 IP” →</a>
+      <DeepGuideSection guideId="proxy-native-ip" />
+    </div>
+  </section>
+</BaseLayout>

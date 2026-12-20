@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+import { brands, networkStats } from '../../lib/data';
+
+const ieplBrands = brands.filter((b) => b.networkFlags.hasIepl);
+---
+
+<BaseLayout
+  title="IEPL 专线百科与品牌资料提及核查"
+  description="解释 IEPL（国际以太网专线）技术概念、适用层次与消费级机场宣传边界，汇总 34 家母档案中提及 IEPL 的 21 家品牌。"
+  canonicalPath="/network/iepl/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '线路百科', href: '/network/' }, { label: 'IEPL 专线' }]} />
+      <h1>IEPL 国际以太网专线</h1>
+      <p class="page-hero-lead">在 34 家品牌母档案 <code>network</code> 字段中，共有 {networkStats.allBrands.ieplCount} 家提及 IEPL（剔除 4 家历史档案后为 {networkStats.excludingHistorical.ieplCount} 家）。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container">
+      <div class="answer-box">
+        <span class="answer-box-label">简明答案</span>
+        <p style="margin:0;">IEPL（International Ethernet Private Line）是基于以太网二层技术的跨国点对点/点对多点专线概念。消费级机场资料中的“IEPL 专线”属于自述字段（vendor_reported），并不保证全部套餐、全部地区或晚高峰时段均经过独立专线，也不能替代实测证据。</p>
+      </div>
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card card-pad">
+          <h2>核心特征与技术层</h2>
+          <ul style="padding-left:1.2rem;">
+            <li><strong>所在层次</strong>：二层以太网数据传输，高于物理光纤、低于路由协议与代理协议。</li>
+            <li><strong>与 BGP 关系</strong>：常用 BGP 解决本地接入端的多运营商选路，再用专线承担跨区域传输。</li>
+            <li><strong>与速度关系</strong>：专线有助于减少公网随机拥塞，但实际体验仍受带宽超售、入口负载与出口服务器限制。</li>
+          </ul>
+        </div>
+        <div class="card card-pad">
+          <h2>买前要核查的 3 个问题</h2>
+          <ul style="padding-left:1.2rem;">
+            <li>宣传中的 IEPL 是否适用于你准备购买的最低价入门档位？</li>
+            <li>是否存在不同倍率（如 1× vs 2×）区分普通中转与专线节点？</li>
+            <li>历史测速记录是否明确标注了经过 IEPL？若未标注，禁止归因。</li>
+          </ul>
+        </div>
+      </div>
+      <h2 class="section-title" style="margin-bottom:12px;">母档案 network 字段提及 IEPL 的 {ieplBrands.length} 家品牌</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>品牌</th><th>是否同时提及 IPLC</th><th>状态</th><th>network 原文摘要</th></tr></thead>
+          <tbody>
+            {ieplBrands.map((b) => (
+              <tr>
+                <td><a href={b.canonicalPath}><strong>{b.name}</strong></a></td>
+                <td>{b.networkFlags.hasIplc ? '是（交集）' : '否'}</td>
+                <td>{b.isHistorical ? '历史档案' : '常规收录'}</td>
+                <td style="font-size:0.84rem;">{b.networkRaw}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <DeepGuideSection guideId="network-iepl" />
+    </div>
+  </section>
+</BaseLayout>

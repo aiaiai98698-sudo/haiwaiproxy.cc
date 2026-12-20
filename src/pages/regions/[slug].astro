@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import EvidenceBadge from '../../components/evidence/EvidenceBadge.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+import { regions } from '../../lib/data';
+import { LINE_GROUP_LABELS } from '../../lib/site';
+
+export function getStaticPaths() {
+  return regions.map((region) => ({
+    params: { slug: region.slug },
+    props: { region },
+  }));
+}
+
+const { region } = Astro.props;
+
+const faqs = [
+  {
+    question: `${region.name}节点名称是否等于出口 IP 归属${region.name}？`,
+    answer: `不直接等同。节点名称只是服务商在订阅列表中的显示标签，实际出口 IP 归属地取决于后端服务器出口地址以及目标平台使用的 GeoIP 数据库。`,
+  },
+  {
+    question: `为什么部分品牌在${region.name}地区的节点数量显示“未知”？`,
+    answer: `当品牌原始资料仅提及“${region.name}”地区名称而未提供具体数字时，本站保留 null 并显示“未知”，禁止用 0 代替缺失数据。`,
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+};
+---
+
+<BaseLayout
+  title={`${region.name}节点资料与代理研究`}
+  description={`${region.name}（${region.englishName}）海外节点资料研究：汇总 ${region.mentioningBrandCount} 家提及品牌、明确数量记录、历史文字数据及购买前核查问题。`}
+  canonicalPath={`/regions/${region.slug}/`}
+  schema={faqSchema}
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '地区图鉴', href: '/regions/' }, { label: region.name }]} />
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+        <span class="pill pill-blue">{region.code} · {region.area}</span>
+        <EvidenceBadge status="vendor_reported" />
+        <EvidenceBadge status="not_tested" />
+      </div>
+      <h1>{region.name}（{region.englishName}）节点资料与核查</h1>
+      <p class="page-hero-lead">
+        当前数据库记录 {region.mentioningBrandCount} 家品牌提及{region.name}，其中 {region.quantifiedBrandCount} 家给出具体数量，{region.historicalPerfCount} 条同日历史五地区文字记录。
+      </p>
+    </div>
+  </div>
+
+  <section class="section-compact">
+    <div class="container">
+      <div class="answer-box">
+        <span class="answer-box-label">简明答案 · ANSWER FIRST</span>
+        <p style="margin:0;">
+          {region.sourceNote} 在查阅{region.name}相关产品时，请分别确认“订阅节点标签”“实际出口 ASN/IP 类型（机房/商宽/住宅）”“是否独享固定”以及“是否包含对应套餐的测试证据”。
+        </p>
+      </div>
+
+      <h2 class="section-title" style="margin-bottom:12px;">品牌资料中的{region.name}提及明细</h2>
+      <div class="table-wrap" style="margin-bottom:28px;">
+        <table class="data-table tabular">
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>资料标注数量</th>
+              <th>线路字段分组</th>
+              <th>是否含历史文字记录</th>
+              <th>资料属性</th>
+            </tr>
+          </thead>
+          <tbody>
+            {region.brands.map((b) => (
+              <tr>
+                <td>
+                  <a href={`/brands/${b.brandId}/`}><strong>{b.brandName}</strong></a>
+                  {b.isHistorical && <span class="pill pill-muted" style="margin-left:6px;">历史档案</span>}
+                </td>
+                <td>{b.quantity !== null ? `${b.quantity}（资料标注）` : '未知 / 未提供'}</td>
+                <td>{LINE_GROUP_LABELS[b.lineGroup] || b.lineGroup}</td>
+                <td>{b.hasHistoricalPerf ? '有（2026-10-19 非晚高峰）' : '无'}</td>
+                <td><EvidenceBadge status={b.evidenceStatus} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {region.historicalPerfRecords.length > 0 && (
+        <>
+          <h2 class="section-title" style="margin-bottom:12px;">历史五地区文字记录（2026-10-19 非晚高峰）</h2>
+          <div class="caveat-box">
+            <strong>限制提示：</strong>以下数据为用户提供的历史文字记录，测试环境与具体物理线路归属未提供，不代表当前速度，也不得归因于 IEPL 或 IPLC。
+          </div>
+          <div class="table-wrap" style="margin-bottom:28px;">
+            <table class="data-table tabular">
+              <thead>
+                <tr>
+                  <th>品牌</th>
+                  <th>延迟 (ms)</th>
+                  <th>下载 (Mbps)</th>
+                  <th>时段</th>
+                  <th>线路归属</th>
+                  <th>证据状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                {region.historicalPerfRecords.map((p) => (
+                  <tr>
+                    <td><a href={`/brands/${p.brandId}/`}><strong>{p.brandName}</strong></a></td>
+                    <td>{p.latencyMs !== null ? `${p.latencyMs} ms` : '未知'}</td>
+                    <td>{p.downloadMbps !== null ? `${p.downloadMbps} Mbps` : '未知'}</td>
+                    <td>{p.periodLabel}</td>
+                    <td>未标注（未知）</td>
+                    <td>历史文字记录</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+
+      <div class="grid-2" style="margin-bottom:28px;">
+        <div class="card card-pad">
+          <h3>购买{region.name}相关服务前要核实的 4 件事</h3>
+          <ul style="padding-left:1.2rem;margin:0;">
+            <li>该地区节点是否覆盖你准备购买的具体套餐档位？</li>
+            <li>实际出口 IP 归属是否与“{region.name}”标签一致，是否存在“送中”或跨区识别？</li>
+            <li>你的业务是否真需要独享或住宅 IP，还是常规商宽/机房 IP 即可满足？</li>
+            <li>若用于团队办公或大文件传输，是否核对了上行带宽与流量重置规则？</li>
+          </ul>
+        </div>
+        <div class="card card-pad">
+          <h3>常见问题</h3>
+          {faqs.map((f) => (
+            <div style="margin-bottom:12px;">
+              <strong>{f.question}</strong>
+              <p style="margin:4px 0 0;font-size:0.9rem;color:var(--color-text-muted);">{f.answer}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a href="/tools/region-finder/" class="btn btn-primary">打开多地区速查工具 →</a>
+        <a href="/regions/" class="btn btn-outline">返回全部地区图鉴</a>
+      </div>
+      <DeepGuideSection guideId={`region-${region.slug}`} includeFaqSchema={false} />
+    </div>
+  </section>
+</BaseLayout>

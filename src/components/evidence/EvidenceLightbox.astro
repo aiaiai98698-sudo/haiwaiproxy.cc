@@ -1,0 +1,120 @@
+---
+// Accessible full-resolution evidence screenshot lightbox modal.
+// Triggered by any <button|a|img data-lightbox-src="/images/..."> element.
+---
+
+<dialog id="evidence-lightbox" class="lb-dialog" aria-label="原始证据高清查看">
+  <div class="lb-inner">
+    <div class="lb-bar">
+      <strong id="lb-title" class="lb-title">原始证据截图</strong>
+      <div class="lb-actions">
+        <a id="lb-raw" href="#" target="_blank" rel="noopener noreferrer" class="lb-btn">打开原件 ↗</a>
+        <button type="button" id="lb-close" class="lb-btn lb-close" aria-label="关闭大图预览">关闭 ✕</button>
+      </div>
+    </div>
+    <div class="lb-stage">
+      <img id="lb-img" src="" alt="" />
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .lb-dialog {
+    padding: 0;
+    border: none;
+    border-radius: 16px;
+    max-width: min(96vw, 1220px);
+    max-height: 94vh;
+    width: auto;
+    background: #092345;
+    color: #fff;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  }
+  .lb-dialog::backdrop {
+    background: rgba(9, 35, 69, 0.8);
+    backdrop-filter: blur(4px);
+  }
+  .lb-inner {
+    display: flex;
+    flex-direction: column;
+    max-height: 94vh;
+  }
+  .lb-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .lb-title {
+    font-size: 0.92rem;
+    color: #f1f5f9;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .lb-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .lb-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .lb-btn:hover {
+    background: #2589ef;
+    border-color: #2589ef;
+    color: #fff;
+  }
+  .lb-stage {
+    overflow: auto;
+    padding: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #0d1d36;
+  }
+  .lb-stage img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    background: #fff;
+  }
+</style>
+
+<script>
+  const dlg = document.getElementById('evidence-lightbox') as HTMLDialogElement | null;
+  const img = document.getElementById('lb-img') as HTMLImageElement | null;
+  const titleEl = document.getElementById('lb-title');
+  const rawLink = document.getElementById('lb-raw') as HTMLAnchorElement | null;
+  const closeBtn = document.getElementById('lb-close');
+
+  if (dlg && img && titleEl && rawLink && closeBtn) {
+    document.addEventListener('click', (e) => {
+      const trigger = (e.target as HTMLElement).closest('[data-lightbox-src]') as HTMLElement | null;
+      if (!trigger) return;
+      const src = trigger.dataset.lightboxSrc;
+      if (!src) return;
+      e.preventDefault();
+      img.src = src;
+      img.alt = trigger.dataset.lightboxTitle || '原始证据截图';
+      titleEl.textContent = trigger.dataset.lightboxTitle || '原始证据截图';
+      rawLink.href = src;
+      dlg.showModal();
+    });
+    closeBtn.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+  }
+</script>

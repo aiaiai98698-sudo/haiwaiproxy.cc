@@ -1,0 +1,397 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-20",
+  "sourceField": "brands[].networkRaw (母档案 Section C network 事实字段文字提及统计)",
+  "excludedHistoricalSlugs": [
+    "edgenova",
+    "lingdongcloud",
+    "wavenet",
+    "yuzoucloud"
+  ],
+  "methodology": "对指定 network 事实字段执行大小写不敏感文本标准化及子串匹配；交集剔除重复 brandId；不将文字提及解释为实际线路验证或性能结论。",
+  "limitations": [
+    "仅反映 34 家品牌档案中 network 事实字段的文字提及次数，不代表实际专线验证数量。",
+    "不能将 IEPL(21) 与 IPLC(8) 直接相加为 29 家不同品牌，因为光速云与全球云同时提及两者。",
+    "历史五地区文字记录缺少线路归属证据，不得把测试数值归因于 IEPL 或 IPLC。"
+  ],
+  "allBrands": {
+    "denominator": 34,
+    "ieplCount": 21,
+    "ieplBrandIds": [
+      "guangsuyun",
+      "breezenet",
+      "dalaoyun",
+      "xingdaomeng",
+      "jilianyun",
+      "speedworld",
+      "guangnianti",
+      "ermaoyun",
+      "roxi",
+      "yifanyun",
+      "sogoyun",
+      "kexinyun",
+      "globalcloud",
+      "shandianshu",
+      "yunjiexian",
+      "liulianyun",
+      "shenxing",
+      "huanqiuti",
+      "tiziyun",
+      "lingdongcloud",
+      "wavenet"
+    ],
+    "iplcCount": 8,
+    "iplcBrandIds": [
+      "guangsuyun",
+      "invisible",
+      "u1s1",
+      "weitu",
+      "firefly",
+      "flashleap",
+      "globalcloud",
+      "edgenova"
+    ],
+    "bgpCount": 2,
+    "bgpBrandIds": [
+      "twilight",
+      "sogoyun"
+    ],
+    "bothIeplAndIplcCount": 2,
+    "bothIeplAndIplcBrandIds": [
+      "guangsuyun",
+      "globalcloud"
+    ],
+    "atLeastOneIeplOrIplcCount": 27,
+    "atLeastOneIeplOrIplcBrandIds": [
+      "guangsuyun",
+      "breezenet",
+      "dalaoyun",
+      "xingdaomeng",
+      "jilianyun",
+      "speedworld",
+      "invisible",
+      "u1s1",
+      "weitu",
+      "guangnianti",
+      "ermaoyun",
+      "roxi",
+      "firefly",
+      "yifanyun",
+      "sogoyun",
+      "kexinyun",
+      "flashleap",
+      "globalcloud",
+      "shandianshu",
+      "yunjiexian",
+      "liulianyun",
+      "shenxing",
+      "huanqiuti",
+      "tiziyun",
+      "lingdongcloud",
+      "wavenet",
+      "edgenova"
+    ],
+    "vlessCount": 19,
+    "vlessBrandIds": [
+      "guangsuyun",
+      "breezenet",
+      "dalaoyun",
+      "speedworld",
+      "guangnianti",
+      "kuaili",
+      "ermaoyun",
+      "xiaoming-cloud",
+      "firefly",
+      "yuzoucloud",
+      "yifanyun",
+      "sogoyun",
+      "kexinyun",
+      "shandianshu",
+      "yunjiexian",
+      "shenxing",
+      "huanqiuti",
+      "tiziyun",
+      "lingdongcloud"
+    ],
+    "nativeIpInNetworkFieldCount": 3,
+    "nativeIpBrandIds": [
+      "breezenet",
+      "firefly",
+      "flashleap"
+    ],
+    "residentialInNetworkFieldCount": 2,
+    "residentialBrandIds": [
+      "roxi",
+      "yifanyun"
+    ],
+    "historicalPerfTotalBrands": 16,
+    "crossTab": {
+      "iepl_only": {
+        "total": 19,
+        "withHistoricalPerf": 5,
+        "brandIds": [
+          "breezenet",
+          "dalaoyun",
+          "xingdaomeng",
+          "jilianyun",
+          "speedworld",
+          "guangnianti",
+          "ermaoyun",
+          "roxi",
+          "yifanyun",
+          "sogoyun",
+          "kexinyun",
+          "shandianshu",
+          "yunjiexian",
+          "liulianyun",
+          "shenxing",
+          "huanqiuti",
+          "tiziyun",
+          "lingdongcloud",
+          "wavenet"
+        ],
+        "perfBrandIds": [
+          "breezenet",
+          "xingdaomeng",
+          "ermaoyun",
+          "yifanyun",
+          "sogoyun"
+        ]
+      },
+      "iplc_only": {
+        "total": 6,
+        "withHistoricalPerf": 4,
+        "brandIds": [
+          "invisible",
+          "u1s1",
+          "weitu",
+          "firefly",
+          "flashleap",
+          "edgenova"
+        ],
+        "perfBrandIds": [
+          "u1s1",
+          "weitu",
+          "firefly",
+          "flashleap"
+        ]
+      },
+      "both_iepl_iplc": {
+        "total": 2,
+        "withHistoricalPerf": 2,
+        "brandIds": [
+          "guangsuyun",
+          "globalcloud"
+        ],
+        "perfBrandIds": [
+          "guangsuyun",
+          "globalcloud"
+        ]
+      },
+      "neither": {
+        "total": 7,
+        "withHistoricalPerf": 5,
+        "brandIds": [
+          "twilight",
+          "flycat",
+          "kuaili",
+          "xiaoming-cloud",
+          "worryfree",
+          "yuzoucloud",
+          "civetnet"
+        ],
+        "perfBrandIds": [
+          "twilight",
+          "flycat",
+          "xiaoming-cloud",
+          "worryfree",
+          "civetnet"
+        ]
+      }
+    }
+  },
+  "excludingHistorical": {
+    "denominator": 30,
+    "ieplCount": 19,
+    "ieplBrandIds": [
+      "guangsuyun",
+      "breezenet",
+      "dalaoyun",
+      "xingdaomeng",
+      "jilianyun",
+      "speedworld",
+      "guangnianti",
+      "ermaoyun",
+      "roxi",
+      "yifanyun",
+      "sogoyun",
+      "kexinyun",
+      "globalcloud",
+      "shandianshu",
+      "yunjiexian",
+      "liulianyun",
+      "shenxing",
+      "huanqiuti",
+      "tiziyun"
+    ],
+    "iplcCount": 7,
+    "iplcBrandIds": [
+      "guangsuyun",
+      "invisible",
+      "u1s1",
+      "weitu",
+      "firefly",
+      "flashleap",
+      "globalcloud"
+    ],
+    "bgpCount": 2,
+    "bgpBrandIds": [
+      "twilight",
+      "sogoyun"
+    ],
+    "bothIeplAndIplcCount": 2,
+    "bothIeplAndIplcBrandIds": [
+      "guangsuyun",
+      "globalcloud"
+    ],
+    "atLeastOneIeplOrIplcCount": 24,
+    "atLeastOneIeplOrIplcBrandIds": [
+      "guangsuyun",
+      "breezenet",
+      "dalaoyun",
+      "xingdaomeng",
+      "jilianyun",
+      "speedworld",
+      "invisible",
+      "u1s1",
+      "weitu",
+      "guangnianti",
+      "ermaoyun",
+      "roxi",
+      "firefly",
+      "yifanyun",
+      "sogoyun",
+      "kexinyun",
+      "flashleap",
+      "globalcloud",
+      "shandianshu",
+      "yunjiexian",
+      "liulianyun",
+      "shenxing",
+      "huanqiuti",
+      "tiziyun"
+    ],
+    "vlessCount": 17,
+    "vlessBrandIds": [
+      "guangsuyun",
+      "breezenet",
+      "dalaoyun",
+      "speedworld",
+      "guangnianti",
+      "kuaili",
+      "ermaoyun",
+      "xiaoming-cloud",
+      "firefly",
+      "yifanyun",
+      "sogoyun",
+      "kexinyun",
+      "shandianshu",
+      "yunjiexian",
+      "shenxing",
+      "huanqiuti",
+      "tiziyun"
+    ],
+    "nativeIpInNetworkFieldCount": 3,
+    "nativeIpBrandIds": [
+      "breezenet",
+      "firefly",
+      "flashleap"
+    ],
+    "residentialInNetworkFieldCount": 2,
+    "residentialBrandIds": [
+      "roxi",
+      "yifanyun"
+    ],
+    "historicalPerfTotalBrands": 16,
+    "crossTab": {
+      "iepl_only": {
+        "total": 17,
+        "withHistoricalPerf": 5,
+        "brandIds": [
+          "breezenet",
+          "dalaoyun",
+          "xingdaomeng",
+          "jilianyun",
+          "speedworld",
+          "guangnianti",
+          "ermaoyun",
+          "roxi",
+          "yifanyun",
+          "sogoyun",
+          "kexinyun",
+          "shandianshu",
+          "yunjiexian",
+          "liulianyun",
+          "shenxing",
+          "huanqiuti",
+          "tiziyun"
+        ],
+        "perfBrandIds": [
+          "breezenet",
+          "xingdaomeng",
+          "ermaoyun",
+          "yifanyun",
+          "sogoyun"
+        ]
+      },
+      "iplc_only": {
+        "total": 5,
+        "withHistoricalPerf": 4,
+        "brandIds": [
+          "invisible",
+          "u1s1",
+          "weitu",
+          "firefly",
+          "flashleap"
+        ],
+        "perfBrandIds": [
+          "u1s1",
+          "weitu",
+          "firefly",
+          "flashleap"
+        ]
+      },
+      "both_iepl_iplc": {
+        "total": 2,
+        "withHistoricalPerf": 2,
+        "brandIds": [
+          "guangsuyun",
+          "globalcloud"
+        ],
+        "perfBrandIds": [
+          "guangsuyun",
+          "globalcloud"
+        ]
+      },
+      "neither": {
+        "total": 6,
+        "withHistoricalPerf": 5,
+        "brandIds": [
+          "twilight",
+          "flycat",
+          "kuaili",
+          "xiaoming-cloud",
+          "worryfree",
+          "civetnet"
+        ],
+        "perfBrandIds": [
+          "twilight",
+          "flycat",
+          "xiaoming-cloud",
+          "worryfree",
+          "civetnet"
+        ]
+      }
+    }
+  }
+}

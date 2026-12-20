@@ -1,0 +1,186 @@
+{
+  "brandId": "guangsuyun",
+  "brandName": "光速云",
+  "foundedYear": 2020,
+  "couponCode": "AMM",
+  "couponNote": "资料标注新人优惠券；具体折扣、适用范围、活动期限及能否叠加待核实。",
+  "affiliateUrl": "https://sahude.gsyvipaff.com/#/?code=keqgvT5Y",
+  "paymentMethods": [
+    "支付宝",
+    "微信",
+    "USDT"
+  ],
+  "sharedCoverageDeclaration": {
+    "id": "gsy-shared-coverage-v1",
+    "note": "专项资料在 4 档套餐中重复列出同一份地区覆盖描述，本站按共享声明关联，禁止将相同列表重复累加（如 57 × 4 = 228）。",
+    "quantifiedRegions": [
+      {
+        "regionId": "hong-kong",
+        "name": "香港",
+        "quantity": 20
+      },
+      {
+        "regionId": "taiwan",
+        "name": "台湾",
+        "quantity": 5
+      },
+      {
+        "regionId": "japan",
+        "name": "日本",
+        "quantity": 10
+      },
+      {
+        "regionId": "singapore",
+        "name": "新加坡",
+        "quantity": 10
+      },
+      {
+        "regionId": "united-states",
+        "name": "美国",
+        "quantity": 10
+      },
+      {
+        "regionId": "malaysia",
+        "name": "马来西亚",
+        "quantity": 2
+      }
+    ],
+    "quantifiedSum": 57,
+    "quantifiedSumDisclaimer": "57 为资料中明确给出数量的 6 个地区合计，不是完整节点总数，也不代表当前在线节点数量。",
+    "unquantifiedRegions": [
+      {
+        "regionId": "united-kingdom",
+        "name": "英国",
+        "quantity": null
+      },
+      {
+        "regionId": "france",
+        "name": "法国",
+        "quantity": null
+      },
+      {
+        "regionId": "germany",
+        "name": "德国",
+        "quantity": null
+      },
+      {
+        "regionId": "turkey",
+        "name": "土耳其",
+        "quantity": null
+      },
+      {
+        "regionId": "thailand",
+        "name": "泰国",
+        "quantity": null
+      },
+      {
+        "regionId": "brazil",
+        "name": "巴西",
+        "quantity": null
+      }
+    ],
+    "referencedByPlans": [
+      "致敬斯诺克147永久套餐",
+      "轻量版",
+      "极速版",
+      "定制版"
+    ],
+    "evidenceStatus": "vendor_reported"
+  },
+  "supplementalPlans": [
+    {
+      "id": "guangsuyun-supp-lite",
+      "name": "轻量版",
+      "price": 99,
+      "currency": "CNY",
+      "billingCycle": "yearly",
+      "billingLabel": "年付",
+      "actualPayment": 99,
+      "monthlyEquivalent": 8.25,
+      "trafficGb": 69,
+      "trafficScope": "monthly_reset",
+      "trafficLabel": "69GB/月",
+      "lineDescription": "资料描述：原生稳定节点",
+      "ipAttributeScope": "普通套餐未标注独享IP或住宅IP，不得自动赋予专属原生IP属性",
+      "devicePolicy": "不限设备（品牌资料描述，同时在线限制待核实）",
+      "discountPolicy": "资料标注：不打折",
+      "sharedCoverageRef": "gsy-shared-coverage-v1"
+    },
+    {
+      "id": "guangsuyun-supp-speed",
+      "name": "极速版",
+      "price": 25,
+      "currency": "CNY",
+      "billingCycle": "monthly",
+      "billingLabel": "月付",
+      "actualPayment": 25,
+      "monthlyEquivalent": 25.0,
+      "trafficGb": 168,
+      "trafficScope": "monthly_reset",
+      "trafficLabel": "168GB/月",
+      "lineDescription": "资料描述：全球IPLC，全节点×1倍率，单节点最高2.5Gbps标称规格",
+      "ipAttributeScope": "普通套餐未标注独享IP或住宅IP",
+      "devicePolicy": "不限设备（品牌资料描述）",
+      "discountPolicy": "半年9折 / 年付8折 / 两年75折 / 三年7折（实际适用性待核实）",
+      "sharedCoverageRef": "gsy-shared-coverage-v1"
+    },
+    {
+      "id": "guangsuyun-supp-147",
+      "name": "致敬斯诺克147永久套餐",
+      "price": 147,
+      "currency": "CNY",
+      "billingCycle": "one-time",
+      "billingLabel": "一次性",
+      "actualPayment": 147,
+      "monthlyEquivalent": null,
+      "trafficGb": 247,
+      "trafficScope": "total_onetime",
+      "trafficLabel": "247GB总量（非每月重置）",
+      "lineDescription": "资料描述：原生稳定节点、单节点最高2.5Gbps",
+      "ipAttributeScope": "普通一次性套餐未标注独享IP或住宅IP；名称含“永久版”不构成服务永久存在承诺",
+      "devicePolicy": "不限设备（品牌资料描述）",
+      "discountPolicy": "资料标注：不打折",
+      "sharedCoverageRef": "gsy-shared-coverage-v1"
+    },
+    {
+      "id": "guangsuyun-supp-custom",
+      "name": "定制版",
+      "price": 680,
+      "currency": "CNY",
+      "billingCycle": "monthly",
+      "billingLabel": "月付",
+      "actualPayment": 680,
+      "monthlyEquivalent": 680.0,
+      "trafficGb": 500,
+      "trafficScope": "monthly_reset",
+      "trafficLabel": "500GB/月",
+      "lineDescription": "资料描述：按需独立部署，全IPLC专线接入，单节点最高2.5Gbps标称规格",
+      "ipAttributeScope": "资料注明“为每位用户分配专属原生IP与独立带宽，根据业务场景单独开通与部署”；仅适用于该定制业务，需线下确认交付条件与是否固定IP",
+      "devicePolicy": "不限客户端数量（品牌资料描述）",
+      "discountPolicy": "半年9折 / 年付8折 / 两年75折 / 三年7折（实际适用性待核实）",
+      "sharedCoverageRef": "gsy-shared-coverage-v1"
+    }
+  ],
+  "archiveVersionDiffs": [
+    {
+      "topic": "套餐档位数量差异",
+      "motherArchive": "母档案记录 7 档套餐（极速版25元、流光版34元、量子版68元、无界版138元、定制套餐680元、轻量版99元/年、147元一次性247GB）。",
+      "supplementFile": "专项资料重点展开 4 档套餐（致敬斯诺克147、轻量版、极速版、定制版），未重复展开流光版、量子版、无界版。",
+      "resolution": "完整保留全部 7 条原始价格记录，并在版本差异中标注待重新核实当前在售状态。"
+    },
+    {
+      "topic": "线路与协议描述差异",
+      "motherArchive": "母档案列 IEPL、企业级内网专线、部分套餐 IPLC、VLESS，以及香港/新加坡 Gomami、美国 DMIT、台湾/日本 NEBURST 资料描述。",
+      "supplementFile": "专项资料注明极速版/定制版为 IPLC 架构，轻量版/147套餐为“原生稳定节点”，未逐档标明 VLESS。",
+      "resolution": "按具体套餐区分线路描述，不将极速版/定制版 IPLC 属性自动延伸至所有档位。"
+    },
+    {
+      "topic": "节点数量与截图对比",
+      "motherArchive": "资料列举香港20、台湾5、日本10、新加坡10、美国10、马来西亚2（合计57），另有英国、法国、德国、土耳其、泰国、巴西未给出数量。",
+      "supplementFile": "用户提供的第三方 MiaoKo 历史截图（62节点版本）中出现“商宽/机房IP”标签与 ASN 字段，另含70节点 VLESS/AnyTLS 版本截图。",
+      "resolution": "将截图归档为 user_supplied 证据；指出营销称呼“原生稳定节点”与截图“商宽/机房IP”标签存在语境差异，需用户自行核实具体业务要求。"
+    }
+  ],
+  "sourceFile": "主推光速云品牌信息.txt",
+  "sourceLines": 76
+}

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+import { freeResources } from '../../lib/data';
+---
+
+<BaseLayout
+  title="免费网络检测与建站资源库"
+  description="收录 48 份免费资源档案：Cloudflare Speed Test、FAST.com、Google Public DNS、RIPEstat、Astro、Pagefind 与开源设计素材。"
+  canonicalPath="/resources/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '出海场景', href: '/scenarios/' }, { label: '免费资源库' }]} />
+      <h1>免费资源知识库（{freeResources.length} 份）</h1>
+      <p class="page-hero-lead">涵盖网络测速、DNS、ASN 查询、静态建站、开源字体与办公工具。免费不等于永久免费或可无限商用，请核对各自官方条款。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>ID</th><th>名称</th><th>简介</th><th>官方入口</th><th>整理日期</th></tr></thead>
+          <tbody>
+            {freeResources.map((r) => (
+              <tr>
+                <td class="tabular">{r.id}</td>
+                <td><strong>{r.name}</strong></td>
+                <td style="font-size:0.84rem;">{r.summary}</td>
+                <td>{r.officialUrl ? <a href={r.officialUrl} target="_blank" rel="noopener noreferrer">访问 ↗</a> : '—'}</td>
+                <td class="tabular">{r.checkedDate}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <DeepGuideSection guideId="resources-hub" />
+    </div>
+  </section>
+</BaseLayout>

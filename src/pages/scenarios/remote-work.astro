@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+---
+<BaseLayout
+  title="海外远程办公网络需求指南"
+  description="梳理远程协作团队在邮件、文档、视频会议与内网白名单下的网络条件及核查方法。"
+  canonicalPath="/scenarios/remote-work/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '出海场景', href: '/scenarios/' }, { label: '海外远程办公' }]} />
+      <h1>海外远程办公网络指南</h1>
+      <p class="page-hero-lead">把日常协作与敏感生产后台拆开配置，远比盲目堆高单一订阅预算更稳妥。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container">
+      <div class="answer-box">
+        <span class="answer-box-label">简明答案</span>
+        <p style="margin:0;">普通远程文档协作和视频会议更看重低抖动、稳定上行带宽，通常不强制要求固定 IP；只有 ERP、财务后台或 SSH 跳板机等白名单场景才需要书面确认固定/独享出口 IP 与正式 SLA。</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="/blog/remote-work-static-ip/" class="btn btn-primary">阅读深度文章 →</a>
+        <a href="/tools/transfer-time/" class="btn btn-outline">计算团队带宽与上传耗时</a>
+        <a href="/tools/network-needs/" class="btn btn-outline">运行需求分析器</a>
+      </div>
+      <DeepGuideSection guideId="scenario-remote-work" />
+    </div>
+  </section>
+</BaseLayout>

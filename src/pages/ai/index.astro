@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+import { aiTools, shortDramaTools } from '../../lib/data';
+---
+
+<BaseLayout
+  title="AI 工具与短剧制作知识库"
+  description="扩展资料索引：汇总 45 份 AI 办公/开发/图像/视频工具档案与 40 份 AI 短剧/漫剧制作工具档案，与海外代理核心定位隔离。"
+  canonicalPath="/ai/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '出海场景', href: '/scenarios/' }, { label: 'AI 与扩展工具库' }]} />
+      <h1>AI 工具与 AI 短剧制作资料库</h1>
+      <p class="page-hero-lead">已入库 {aiTools.length} 份通用 AI 工具档案与 {shortDramaTools.length} 份 AI 短剧/漫剧制作工具档案。购买代理服务与 AI 平台账户/地区资格相互独立。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container">
+      <div class="caveat-box" style="margin-bottom:20px;">
+        <strong>说明：</strong>以下资料源自项目授权知识库整理，属于扩展参考数据库，不承诺通过任何网络服务即可自动获得特定 AI 平台访问或商业授权资格。
+      </div>
+      <h2 class="section-title" style="margin-bottom:12px;">通用 AI 工具档案（{aiTools.length} 份）</h2>
+      <div class="table-wrap" style="margin-bottom:28px;">
+        <table class="data-table">
+          <thead><tr><th>ID</th><th>工具名称</th><th>分类</th><th>提供方</th><th>状态说明</th><th>官方入口</th></tr></thead>
+          <tbody>
+            {aiTools.map((t) => (
+              <tr>
+                <td class="tabular">{t.id}</td>
+                <td><strong>{t.name}</strong>{t.isHistorical && <span class="pill pill-muted" style="margin-left:6px;">历史</span>}</td>
+                <td>{t.category}</td>
+                <td>{t.provider}</td>
+                <td style="font-size:0.82rem;">{t.statusText}</td>
+                <td>{t.officialUrl ? <a href={t.officialUrl} target="_blank" rel="noopener noreferrer">官网 ↗</a> : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title" style="margin-bottom:12px;">AI 短剧与漫剧制作工具档案（{shortDramaTools.length} 份）</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>ID</th><th>名称</th><th>来源状态</th><th>整理日期</th></tr></thead>
+          <tbody>
+            {shortDramaTools.map((s) => (
+              <tr>
+                <td class="tabular">{s.id}</td>
+                <td><strong>{s.name}</strong></td>
+                <td>{s.sourceStatus}</td>
+                <td class="tabular">{s.checkedDate}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <DeepGuideSection guideId="ai-hub" />
+    </div>
+  </section>
+</BaseLayout>

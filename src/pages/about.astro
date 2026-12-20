@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import { SITE } from '../lib/site';
+---
+<BaseLayout title="关于海外代理" description="了解海外代理（haiwaiproxy.cc）的独立第三方定位、研究范围与联系方式。" canonicalPath="/about/">
+  <div class="page-hero"><div class="container"><Breadcrumbs items={[{ label: '关于海外代理' }]} /><h1>关于海外代理（{SITE.englishName}）</h1><p class="page-hero-lead">{SITE.tagline}</p></div></div>
+  <section class="section-compact"><div class="container"><div class="card card-pad prose">
+    <h2>独立第三方研究平台</h2>
+    <p>海外代理（<code>{SITE.domain}</code>）是一个专注于海外网络服务科普、代理 IP 属性核查、国际线路百科、地区覆盖数据库与消费决策工具的独立中文平台。</p>
+    <p>我们<strong>不是</strong> IP 资源供应商、网络运营商或任何被推广品牌（包括光速云）的官方机构。即使移除本站全部商业推广链接，地区图鉴、线路百科、34 家品牌资料调查与 8 个本地计算工具依然完整可用。</p>
+    <h2>联系方式</h2>
+    <p>如发现数据勘误或有资料补充建议，可通过 Telegram 联系：<a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer">{SITE.telegramHandle}</a>。</p>
+  </div></div></section>
+</BaseLayout>

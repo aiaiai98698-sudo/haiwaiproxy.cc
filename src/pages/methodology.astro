@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+---
+<BaseLayout title="编辑方法与证据口径" description="说明海外代理统一证据状态标签、统计分母规则与人工审核要求。" canonicalPath="/methodology/">
+  <div class="page-hero"><div class="container"><Breadcrumbs items={[{ label: '编辑方法' }]} /><h1>编辑方法与证据口径</h1><p class="page-hero-lead">资料真实性与透明限制优先于宣传效果。</p></div></div>
+  <section class="section-compact"><div class="container"><div class="card card-pad prose">
+    <h2>统一证据状态体系</h2>
+    <ul>
+      <li><code>user_supplied</code>：用户提供的文字、文档或原始截图资料。</li>
+      <li><code>vendor_reported</code>：品牌自述宣传信息（例如地区列表、专线说法），不自动升级为已实测。</li>
+      <li><code>editor_calculated</code>：依据原始字段按公开公式复算得出的统计值或折算价。</li>
+      <li><code>historical</code>：带有历史日期的文字或快照记录，不代表当前表现。</li>
+      <li><code>unknown / null</code>：缺失数据一律保留未知，禁止用 <code>0</code> 或 <code>false</code> 冒充。</li>
+      <li><code>pending_human_review</code>：自动化校验通过但尚未经真实人工复核的内容状态。本站禁止 AI 伪造人工审核记录。</li>
+    </ul>
+  </div></div></section>
+</BaseLayout>

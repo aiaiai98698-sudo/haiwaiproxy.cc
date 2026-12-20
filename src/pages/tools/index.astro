@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+
+const tools = [
+  { href: '/tools/region-finder/', kicker: '01 · 查询', title: '海外地区速查', desc: '多地区交集/并集筛选，严格区分宣传提及与已核实状态，零结果如实显示。' },
+  { href: '/tools/ip-glossary/', kicker: '02 · 科普', title: 'IP 属性术语对照', desc: '双术语并排对比原生、住宅、ISP、机房、静态与独享 IP 边界。' },
+  { href: '/tools/line-comparison/', kicker: '03 · 百科', title: '国际线路比较', desc: '对比 IEPL、IPLC、BGP、直连、中转与 SD-WAN 的层次与证据要求。' },
+  { href: '/tools/network-needs/', kicker: '04 · 决策', title: '海外网络需求分析', desc: '评估人数、视频会议、白名单与 SLA 要求，避免误推消费套餐。' },
+  { href: '/tools/service-type/', kicker: '05 · 分类', title: '网络服务类型判断', desc: '辨析机场订阅、独立代理 IP、定制方案、企业专线与商业 VPN。' },
+  { href: '/tools/transfer-time/', kicker: '06 · 计算', title: '团队带宽与下载时间', desc: '支持 Kbps/Mbps/Gbps/KB/s/MB/s 与 GB/GiB/TB 精确换算。' },
+  { href: '/tools/budget/', kicker: '07 · 预算', title: '套餐预算与流量计算', desc: '区分月付实际支出、年付折算月均与一次性总量，拒绝混排。' },
+  { href: '/tools/brand-compare/', kicker: '08 · 对照', title: '品牌横向比较', desc: '按可比字段并排查看 34 家品牌的线路标签、价格档位与证据限制。' },
+];
+---
+
+<BaseLayout
+  title="海外网络实用工具与决策台"
+  description="8 个纯本地运行、确定性公式驱动的海外网络研究与消费决策工具：地区速查、IP 术语对照、线路比较、需求分析、带宽换算与预算计算。"
+  canonicalPath="/tools/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '实用工具' }]} />
+      <h1>海外网络实用工具</h1>
+      <p class="page-hero-lead">所有工具均在浏览器本地确定性计算，不上传你的IP、订阅地址或任何私人凭据。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container grid-4">
+      {tools.map((t) => (
+        <a href={t.href} class="card card-interactive card-pad" style="color:var(--color-text);display:flex;flex-direction:column;gap:6px;">
+          <span style="font-size:0.76rem;font-weight:800;color:var(--color-blue);">{t.kicker}</span>
+          <h2 style="font-size:1.1rem;margin:0;">{t.title}</h2>
+          <p style="font-size:0.86rem;color:var(--color-text-muted);margin:0;">{t.desc}</p>
+        </a>
+      ))}
+    </div>
+    <div class="container">
+      <DeepGuideSection guideId="tools-hub" />
+    </div>
+  </section>
+</BaseLayout>

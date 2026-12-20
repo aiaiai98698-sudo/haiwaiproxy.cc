@@ -1,0 +1,510 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import EvidenceBadge from '../components/evidence/EvidenceBadge.astro';
+import { formatDateYYYYMMDD, SITE } from '../lib/site';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  category: string;
+  publishedAt: string;
+  updatedAt: string;
+  heroImage: string;
+  heroAlt: string;
+  answerFirst: string;
+  tags?: string[];
+  headings?: Heading[];
+  faqs?: FaqItem[];
+  sources?: string[];
+  commercialDisclosure?: boolean;
+  reviewStatus?: string;
+  canonicalPath?: string;
+  readingMinutes?: number;
+  prevArticle?: { href: string; title: string } | null;
+  nextArticle?: { href: string; title: string } | null;
+  relatedBrands?: Array<{ name: string; href: string }>;
+  relatedRegions?: Array<{ name: string; href: string }>;
+  relatedTools?: string[];
+}
+
+const {
+  title,
+  description,
+  category,
+  publishedAt,
+  updatedAt,
+  heroImage,
+  heroAlt,
+  answerFirst,
+  tags = [],
+  headings = [],
+  faqs = [],
+  sources = [],
+  commercialDisclosure = false,
+  reviewStatus = 'pending_human_review',
+  canonicalPath,
+  readingMinutes,
+  prevArticle,
+  nextArticle,
+  relatedBrands = [],
+  relatedRegions = [],
+  relatedTools = [],
+} = Astro.props;
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const articleSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  image: heroImage.startsWith('http') ? heroImage : `${SITE.url}${heroImage}`,
+  datePublished: formatDateYYYYMMDD(publishedAt),
+  dateModified: formatDateYYYYMMDD(updatedAt),
+  inLanguage: 'zh-CN',
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+  },
+  mainEntityOfPage: `${SITE.url}${canonicalPath || Astro.url.pathname}`,
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: '研究文章', item: `${SITE.url}/blog/` },
+    { '@type': 'ListItem', position: 3, name: title, item: `${SITE.url}${canonicalPath || Astro.url.pathname}` },
+  ],
+};
+
+const faqSchema =
+  faqs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
+      }
+    : null;
+
+const schemas = faqSchema ? [articleSchema, breadcrumbSchema, faqSchema] : [articleSchema, breadcrumbSchema];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  ogImage={heroImage}
+  type="article"
+  publishedAt={formatDateYYYYMMDD(publishedAt)}
+  updatedAt={formatDateYYYYMMDD(updatedAt)}
+  schema={schemas}
+  pagefindBody
+>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '研究文章', href: '/blog/' }, { label: category, href: `/blog/?cat=${encodeURIComponent(category)}` }, { label: title }]} />
+      <div class="art-meta-row">
+        <span class="pill pill-blue">{category}</span>
+        <EvidenceBadge status={reviewStatus} />
+        <span class="meta-text tabular">发布：{formatDateYYYYMMDD(publishedAt)}</span>
+        <span class="meta-text tabular">更新：{formatDateYYYYMMDD(updatedAt)}</span>
+        {readingMinutes && <span class="meta-text">预计阅读 {readingMinutes} 分钟</span>}
+      </div>
+      <h1>{title}</h1>
+      <p class="page-hero-lead">{description}</p>
+    </div>
+  </div>
+
+  <div class="container article-shell">
+    <article class="article-main card card-pad">
+      <figure class="article-cover">
+        <img src={heroImage} alt={heroAlt} width="1344" height="756" decoding="async" />
+        <figcaption>{heroAlt}（编辑概念插图，非实测数据）</figcaption>
+      </figure>
+
+      <div class="answer-box">
+        <span class="answer-box-label">简明答案 · ANSWER FIRST</span>
+        <p style="margin:0;">{answerFirst}</p>
+      </div>
+
+      {commercialDisclosure && (
+        <div class="caveat-box">
+          <strong>商业披露：</strong>本文涉及部分商业推荐品牌资料。{SITE.commercialDisclosure} 商业关系不改变证据分级与客观技术解释。
+        </div>
+      )}
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      {faqs.length > 0 && (
+        <section class="article-faqs" id="faq">
+          <h2>常见问题</h2>
+          <div class="faq-list">
+            {faqs.map((item) => (
+              <details class="faq-item">
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {(relatedBrands.length > 0 || relatedRegions.length > 0 || relatedTools.length > 0) && (
+        <section class="article-related" aria-label="延伸阅读与相关实体">
+          <h2>延伸阅读与相关实体</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            {relatedBrands.map((b) => <a href={b.href} class="pill pill-blue">品牌：{b.name} →</a>)}
+            {relatedRegions.map((r) => <a href={r.href} class="pill pill-lime">地区：{r.name} →</a>)}
+            {relatedTools.map((t) => <a href={t} class="pill pill-info">专题/工具：{t} →</a>)}
+          </div>
+        </section>
+      )}
+
+      {sources.length > 0 && (
+        <section class="article-sources" id="sources">
+          <h2>参考来源与证据限制</h2>
+          <ul>
+            {sources.map((s) => (
+              <li>{s}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div class="article-footer-bar">
+        <div class="article-tags">
+          {tags.map((tag) => (
+            <span class="pill pill-muted">#{tag}</span>
+          ))}
+        </div>
+        <div class="article-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="bookmark-btn" data-url={canonicalPath || Astro.url.pathname} data-title={title}>收藏文章</button>
+          <button type="button" class="btn btn-outline btn-sm" id="copy-link-btn">复制链接</button>
+        </div>
+      </div>
+
+      {(prevArticle || nextArticle) && (
+        <nav class="article-pager" aria-label="上下篇导航">
+          {prevArticle ? (
+            <a href={prevArticle.href} class="pager-card">
+              <span class="pager-label">← 上一篇</span>
+              <strong>{prevArticle.title}</strong>
+            </a>
+          ) : (
+            <div></div>
+          )}
+          {nextArticle && (
+            <a href={nextArticle.href} class="pager-card pager-next">
+              <span class="pager-label">下一篇 →</span>
+              <strong>{nextArticle.title}</strong>
+            </a>
+          )}
+        </nav>
+      )}
+    </article>
+
+    <aside class="article-aside">
+      {tocHeadings.length > 0 && (
+        <div class="card aside-card toc-card">
+          <h3>文章目录</h3>
+          <nav aria-label="文章目录">
+            <ul>
+              {tocHeadings.map((h) => (
+                <li class:list={[{ 'toc-sub': h.depth === 3 }]}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      )}
+
+      <div class="card aside-card">
+        <h3>实用核查工具</h3>
+        <ul class="aside-links">
+          <li><a href="/tools/region-finder/">海外地区速查 →</a></li>
+          <li><a href="/tools/ip-glossary/">IP 属性术语对照 →</a></li>
+          <li><a href="/tools/line-comparison/">IEPL / IPLC / BGP 比较 →</a></li>
+          <li><a href="/tools/network-needs/">海外网络需求分析 →</a></li>
+          <li><a href="/tools/transfer-time/">带宽与下载时间计算 →</a></li>
+        </ul>
+      </div>
+
+      <button type="button" class="btn btn-outline back-top-btn" id="back-top-btn">↑ 返回顶部</button>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .reading-progress {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--color-blue), var(--color-lime));
+    z-index: 55;
+    transition: width 0.08s linear;
+  }
+  .art-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: 12px;
+  }
+  .meta-text {
+    font-size: 0.84rem;
+    color: var(--color-text-muted);
+  }
+  .article-shell {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 24px;
+    align-items: start;
+  }
+  @media (min-width: 1024px) {
+    .article-shell {
+      grid-template-columns: minmax(0, 1fr) 290px;
+    }
+  }
+  .article-main {
+    min-width: 0;
+    padding: clamp(18px, 3vw, 34px);
+  }
+  .article-cover {
+    margin: 0 0 20px;
+  }
+  .article-cover img {
+    width: 100%;
+    border-radius: var(--radius-md);
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .article-cover figcaption {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin-top: 8px;
+  }
+  .article-faqs {
+    margin-top: 2.2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+  .faq-list {
+    display: grid;
+    gap: 10px;
+  }
+  .faq-item {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    background: var(--color-bg);
+  }
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--color-navy);
+    font-size: 0.96rem;
+  }
+  .faq-item p {
+    margin: 10px 0 0;
+    font-size: 0.92rem;
+    color: var(--color-text);
+  }
+  .article-related {
+    margin-top: 1.8rem;
+    padding: 16px 18px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+  .article-related h2 {
+    font-size: 1rem;
+    margin: 0 0 10px;
+  }
+  .article-sources {
+    margin-top: 1.8rem;
+    padding: 16px 18px;
+    background: var(--color-surface-alt);
+    border-radius: var(--radius-md);
+    font-size: 0.88rem;
+  }
+  .article-sources h2 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+  .article-sources ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--color-text-muted);
+  }
+  .article-footer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--color-border);
+  }
+  .article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .article-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-sm {
+    padding: 6px 13px;
+    font-size: 0.83rem;
+  }
+  .article-pager {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 640px) {
+    .article-pager {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .pager-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    color: var(--color-navy);
+  }
+  .pager-card:hover {
+    border-color: var(--color-blue);
+    background: var(--color-blue-soft);
+  }
+  .pager-next {
+    text-align: right;
+  }
+  .pager-label {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+  .article-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  @media (min-width: 1024px) {
+    .article-aside {
+      position: sticky;
+      top: calc(var(--header-h) + 20px);
+    }
+  }
+  .aside-card {
+    padding: 18px;
+  }
+  .aside-card h3 {
+    font-size: 0.96rem;
+    margin-bottom: 10px;
+  }
+  .aside-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .aside-card li {
+    margin-bottom: 6px;
+    font-size: 0.87rem;
+  }
+  .toc-sub {
+    padding-left: 14px;
+  }
+  .aside-card a {
+    color: var(--color-text);
+  }
+  .aside-card a:hover {
+    color: var(--color-blue);
+  }
+  .back-top-btn {
+    width: 100%;
+  }
+</style>
+
+<script>
+  const bar = document.getElementById('reading-progress');
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!bar) return;
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      bar.style.width = `${pct}%`;
+    },
+    { passive: true },
+  );
+
+  document.getElementById('back-top-btn')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('copy-link-btn')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      btn.textContent = '已复制链接';
+      setTimeout(() => (btn.textContent = '复制链接'), 1800);
+    } catch {
+      btn.textContent = '请手动复制';
+    }
+  });
+
+  const bmBtn = document.getElementById('bookmark-btn') as HTMLButtonElement | null;
+  if (bmBtn) {
+    const url = bmBtn.dataset.url || '';
+    const title = bmBtn.dataset.title || '';
+    const load = () => JSON.parse(localStorage.getItem('hwproxy_bookmarks') || '[]') as Array<{ url: string; title: string }>;
+    const sync = () => {
+      const saved = load().some((i) => i.url === url);
+      bmBtn.textContent = saved ? '已收藏 ★' : '收藏文章';
+    };
+    sync();
+    bmBtn.addEventListener('click', () => {
+      const list = load();
+      const idx = list.findIndex((i) => i.url === url);
+      if (idx >= 0) list.splice(idx, 1);
+      else list.unshift({ url, title });
+      localStorage.setItem('hwproxy_bookmarks', JSON.stringify(list.slice(0, 50)));
+      sync();
+    });
+  }
+</script>

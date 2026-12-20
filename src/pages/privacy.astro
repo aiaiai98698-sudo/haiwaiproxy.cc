@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+---
+<BaseLayout title="隐私与免责声明" description="海外代理不采集真实 IP、订阅链接、账号密码等敏感凭据。" canonicalPath="/privacy/">
+  <div class="page-hero"><div class="container"><Breadcrumbs items={[{ label: '隐私与免责' }]} /><h1>隐私与免责声明</h1><p class="page-hero-lead">本地计算工具不上传任何用户输入。</p></div></div>
+  <section class="section-compact"><div class="container"><div class="card card-pad prose">
+    <p>本站提供的地区速查、IP 属性对照、需求分析、带宽换算与预算计算工具均在浏览器本地运行。我们不要求、也不收集用户的真实 IP、代理订阅地址、账号密码或支付凭据。</p>
+    <p>文章收藏功能仅使用浏览器本地 <code>localStorage</code>，可随时在浏览器设置中清除。本站内容仅作网络技术科普与消费研究参考，不构成任何法律、合规或商业收益承诺。</p>
+  </div></div></section>
+</BaseLayout>

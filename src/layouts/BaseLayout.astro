@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+import SEOHead from '../components/seo/SEOHead.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import SiteHeader from '../components/navigation/SiteHeader.astro';
+import SiteFooter from '../components/layout/SiteFooter.astro';
+import EvidenceLightbox from '../components/evidence/EvidenceLightbox.astro';
+import { SITE } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  publishedAt?: string;
+  updatedAt?: string;
+  schema?: Record<string, unknown> | Array<Record<string, unknown>>;
+  pagefindBody?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage,
+  noindex = false,
+  type = 'website',
+  publishedAt,
+  updatedAt,
+  schema,
+  pagefindBody = false,
+} = Astro.props;
+
+const baseOrg = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  alternateName: SITE.englishName,
+  url: SITE.url,
+  logo: `${SITE.url}/favicon.svg`,
+  sameAs: [SITE.telegramUrl],
+};
+
+const baseSite = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  inLanguage: 'zh-CN',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${SITE.url}/search/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const schemas = [baseOrg, baseSite, ...(Array.isArray(schema) ? schema : schema ? [schema] : [])];
+const pathNow = canonicalPath || Astro.url.pathname;
+const pfSection = pathNow.startsWith('/regions/')
+  ? '地区图鉴'
+  : pathNow.startsWith('/network/')
+    ? '线路百科'
+    : pathNow.startsWith('/proxy/')
+      ? '代理IP'
+      : pathNow.startsWith('/brands/')
+        ? '品牌档案'
+        : pathNow.startsWith('/research/')
+          ? '研究报告'
+          : pathNow.startsWith('/tools/')
+            ? '实用工具'
+            : pathNow.startsWith('/blog/')
+              ? '研究文章'
+              : pathNow.startsWith('/scenarios/') || pathNow.startsWith('/knowledge/')
+                ? '出海场景'
+                : pathNow.startsWith('/ai/') || pathNow.startsWith('/resources/')
+                  ? '扩展资源'
+                  : '其他';
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <SEOHead
+      title={title}
+      description={description}
+      canonicalPath={canonicalPath}
+      ogImage={ogImage}
+      noindex={noindex}
+      type={type}
+      publishedAt={publishedAt}
+      updatedAt={updatedAt}
+    />
+    <JsonLd data={schemas} />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">跳到主要内容</a>
+    <SiteHeader />
+    <main id="main-content" data-pagefind-body={pagefindBody ? '' : undefined}>
+      {pagefindBody && <span class="sr-only" data-pagefind-filter="section">{pfSection}</span>}
+      <slot />
+    </main>
+    <SiteFooter />
+    <EvidenceLightbox />
+  </body>
+</html>

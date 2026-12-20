@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+---
+
+<BaseLayout
+  title="出海场景与跨境办公网络指南"
+  description="面向海外远程办公、跨境电商、外贸团队、国际视频会议与 AI 办公用户的网络选型与需求核查场景总览。"
+  canonicalPath="/scenarios/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '出海场景' }]} />
+      <h1>出海场景与跨境办公</h1>
+      <p class="page-hero-lead">不同业务岗位对带宽、时延、固定出口与合规条款的要求差异极大，先拆场景再看方案。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container grid-3">
+      <a href="/scenarios/remote-work/" class="card card-interactive card-pad" style="color:var(--color-text);">
+        <span class="pill pill-blue">远程协作</span>
+        <h2 style="font-size:1.15rem;margin:10px 0 6px;">海外远程办公</h2>
+        <p style="margin:0;font-size:0.88rem;color:var(--color-text-muted);">区分文档邮件协作、视频会议与强白名单后台的网络需求。</p>
+      </a>
+      <a href="/scenarios/ecommerce/" class="card card-interactive card-pad" style="color:var(--color-text);">
+        <span class="pill pill-lime">业务系统</span>
+        <h2 style="font-size:1.15rem;margin:10px 0 6px;">跨境电商网络</h2>
+        <p style="margin:0;font-size:0.88rem;color:var(--color-text-muted);">店铺后台隔离、媒体素材上传与企业专线分界线。</p>
+      </a>
+      <a href="/knowledge/clients/" class="card card-interactive card-pad" style="color:var(--color-text);">
+        <span class="pill pill-info">28个档案</span>
+        <h2 style="font-size:1.15rem;margin:10px 0 6px;">客户端与协议资料库</h2>
+        <p style="margin:0;font-size:0.88rem;color:var(--color-text-muted);">覆盖 Windows、macOS、Android、iOS、Linux 与 OpenWrt。</p>
+      </a>
+      <a href="/ai/" class="card card-interactive card-pad" style="color:var(--color-text);">
+        <span class="pill pill-muted">45份工具 + 40份短剧</span>
+        <h2 style="font-size:1.15rem;margin:10px 0 6px;">AI 与创作工具库</h2>
+        <p style="margin:0;font-size:0.88rem;color:var(--color-text-muted);">海外 AI 办公工具与 AI 短剧/漫剧制作工具扩展索引。</p>
+      </a>
+      <a href="/resources/" class="card card-interactive card-pad" style="color:var(--color-text);">
+        <span class="pill pill-muted">48份资源</span>
+        <h2 style="font-size:1.15rem;margin:10px 0 6px;">免费资源知识库</h2>
+        <p style="margin:0;font-size:0.88rem;color:var(--color-text-muted);">测速工具、DNS、静态建站、开源设计与办公资源索引。</p>
+      </a>
+      <a href="/tools/network-needs/" class="card card-interactive card-pad" style="color:var(--color-text);">
+        <span class="pill pill-blue">交互工具</span>
+        <h2 style="font-size:1.15rem;margin:10px 0 6px;">海外网络需求分析器</h2>
+        <p style="margin:0;font-size:0.88rem;color:var(--color-text-muted);">结构化评估人数、业务系统与固定 IP 要求。</p>
+      </a>
+    </div>
+    <div class="container">
+      <DeepGuideSection guideId="scenarios-hub" />
+    </div>
+  </section>
+</BaseLayout>

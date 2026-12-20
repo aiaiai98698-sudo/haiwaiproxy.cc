@@ -1,0 +1,47 @@
+---
+import { SITE } from '../../lib/site';
+
+interface Props {
+  href: string;
+  label: string;
+  variant?: 'primary' | 'outline' | 'white' | 'text';
+  showDisclosure?: boolean;
+}
+const { href, label, variant = 'primary', showDisclosure = true } = Astro.props;
+const cls =
+  variant === 'text'
+    ? 'aff-text-link'
+    : variant === 'white'
+      ? 'btn btn-white'
+      : variant === 'outline'
+        ? 'btn btn-outline'
+        : 'btn btn-primary';
+---
+
+{SITE.commercialEnabled && href && (
+  <span class="aff-wrap">
+    <a href={href} target="_blank" rel="nofollow sponsored noopener" class={cls}>
+      {label}
+      <span aria-hidden="true">↗</span>
+    </a>
+    {showDisclosure && (
+      <span class="affiliate-note">{SITE.commercialDisclosure}</span>
+    )}
+  </span>
+)}
+
+<style>
+  .aff-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .aff-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+    color: var(--color-blue);
+  }
+</style>

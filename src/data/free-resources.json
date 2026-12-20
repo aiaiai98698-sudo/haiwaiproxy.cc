@@ -1,0 +1,434 @@
+[
+  {
+    "id": "FR-001",
+    "name": "Cloudflare Speed Test",
+    "category": "免费网络资源与检测；访问平台：浏览器。",
+    "officialUrl": "https://speed.cloudflare.com/",
+    "summary": "Cloudflare Speed Test",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-002",
+    "name": "FAST.com",
+    "category": "免费网络资源与检测；访问平台：浏览器。",
+    "officialUrl": "https://fast.com/",
+    "summary": "FAST.com",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-003",
+    "name": "Google Public DNS",
+    "category": "免费网络资源与检测；访问平台：支持自定义DNS的设备及网络。",
+    "officialUrl": "https://developers.google.com/speed/public-dns",
+    "summary": "Google Public DNS",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-004",
+    "name": "RIPEstat",
+    "category": "免费网络资源与检测；访问平台：浏览器。",
+    "officialUrl": "https://stat.ripe.net/",
+    "summary": "RIPEstat",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-005",
+    "name": "Proton VPN Free",
+    "category": "免费网络资源与检测；访问平台：官方支持平台。",
+    "officialUrl": "https://protonvpn.com/free-vpn",
+    "summary": "Proton VPN Free",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-006",
+    "name": "Windscribe Free",
+    "category": "免费网络资源与检测；访问平台：官方支持平台。",
+    "officialUrl": "https://windscribe.com/features/use-for-free",
+    "summary": "Windscribe Free",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-007",
+    "name": "Google Search Console",
+    "category": "免费SEO与网站检测；访问平台：浏览器；需要站点权限。",
+    "officialUrl": "https://search.google.com/search-console/about",
+    "summary": "Google Search Console",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-008",
+    "name": "Bing Webmaster Tools",
+    "category": "免费SEO与网站检测；访问平台：浏览器；需要站点权限。",
+    "officialUrl": "https://www.bing.com/webmasters/",
+    "summary": "Bing Webmaster Tools",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-009",
+    "name": "PageSpeed Insights",
+    "category": "免费SEO与网站检测；访问平台：浏览器。",
+    "officialUrl": "https://pagespeed.web.dev/",
+    "summary": "PageSpeed Insights",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-010",
+    "name": "Rich Results Test",
+    "category": "免费SEO与网站检测；访问平台：浏览器。",
+    "officialUrl": "https://search.google.com/test/rich-results",
+    "summary": "Rich Results Test",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-011",
+    "name": "Schema Markup Validator",
+    "category": "免费SEO与网站检测；访问平台：浏览器。",
+    "officialUrl": "https://validator.schema.org/",
+    "summary": "Schema Markup Validator",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-012",
+    "name": "W3C Markup Validator",
+    "category": "免费SEO与网站检测；访问平台：浏览器。",
+    "officialUrl": "https://validator.w3.org/",
+    "summary": "W3C Markup Validator",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-013",
+    "name": "GitHub",
+    "category": "免费建站与开发资源；访问平台：网页、Git客户端。",
+    "officialUrl": "https://github.com/",
+    "summary": "GitHub",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-014",
+    "name": "GitHub Pages",
+    "category": "免费建站与开发资源；访问平台：静态HTML/CSS/JS。",
+    "officialUrl": "https://pages.github.com/",
+    "summary": "GitHub Pages",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-015",
+    "name": "Cloudflare Pages",
+    "category": "免费建站与开发资源；访问平台：静态站点及适用Functions。",
+    "officialUrl": "https://pages.cloudflare.com/",
+    "summary": "Cloudflare Pages",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-016",
+    "name": "Astro",
+    "category": "免费建站与开发资源；访问平台：Node.js开发环境。",
+    "officialUrl": "https://astro.build/",
+    "summary": "Astro",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-017",
+    "name": "VitePress",
+    "category": "免费建站与开发资源；访问平台：Node.js开发环境。",
+    "officialUrl": "https://vitepress.dev/",
+    "summary": "VitePress",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-018",
+    "name": "Pagefind",
+    "category": "免费建站与开发资源；访问平台：静态HTML及浏览器。",
+    "officialUrl": "https://pagefind.app/",
+    "summary": "Pagefind",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-019",
+    "name": "Unsplash",
+    "category": "免费设计素材与字体；访问平台：网页。",
+    "officialUrl": "https://unsplash.com/",
+    "summary": "Unsplash",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-020",
+    "name": "Pexels",
+    "category": "免费设计素材与字体；访问平台：网页。",
+    "officialUrl": "https://www.pexels.com/",
+    "summary": "Pexels",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-021",
+    "name": "Pixabay",
+    "category": "免费设计素材与字体；访问平台：网页。",
+    "officialUrl": "https://pixabay.com/",
+    "summary": "Pixabay",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-022",
+    "name": "Google Fonts",
+    "category": "免费设计素材与字体；访问平台：网页、字体文件。",
+    "officialUrl": "https://fonts.google.com/",
+    "summary": "Google Fonts",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-023",
+    "name": "Lucide",
+    "category": "免费设计素材与字体；访问平台：SVG及前端组件。",
+    "officialUrl": "https://lucide.dev/",
+    "summary": "Lucide",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-024",
+    "name": "unDraw",
+    "category": "免费设计素材与字体；访问平台：SVG及网页。",
+    "officialUrl": "https://undraw.co/",
+    "summary": "unDraw",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-025",
+    "name": "PDF24 Tools",
+    "category": "免费在线与办公工具；访问平台：浏览器；另有Windows桌面工具。",
+    "officialUrl": "https://tools.pdf24.org/",
+    "summary": "PDF24 Tools",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-026",
+    "name": "Squoosh",
+    "category": "免费在线与办公工具；访问平台：浏览器。",
+    "officialUrl": "https://squoosh.app/",
+    "summary": "Squoosh",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-027",
+    "name": "Photopea",
+    "category": "免费在线与办公工具；访问平台：浏览器。",
+    "officialUrl": "https://www.photopea.com/",
+    "summary": "Photopea",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-028",
+    "name": "diagrams.net / draw.io",
+    "category": "免费在线与办公工具；访问平台：浏览器及官方桌面版本。",
+    "officialUrl": "https://app.diagrams.net/",
+    "summary": "diagrams.net / draw.io",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-029",
+    "name": "Excalidraw",
+    "category": "免费在线与办公工具；访问平台：浏览器。",
+    "officialUrl": "https://excalidraw.com/",
+    "summary": "Excalidraw",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-030",
+    "name": "LibreOffice",
+    "category": "免费在线与办公工具；访问平台：Windows/macOS/Linux等官方支持系统。",
+    "officialUrl": "https://www.libreoffice.org/",
+    "summary": "LibreOffice",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-031",
+    "name": "7-Zip",
+    "category": "免费开源桌面软件；访问平台：Windows及官方提供的其他构建。",
+    "officialUrl": "https://www.7-zip.org/",
+    "summary": "7-Zip",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-032",
+    "name": "VLC media player",
+    "category": "免费开源桌面软件；访问平台：桌面及官方支持移动平台。",
+    "officialUrl": "https://www.videolan.org/vlc/",
+    "summary": "VLC media player",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-033",
+    "name": "OBS Studio",
+    "category": "免费开源桌面软件；访问平台：Windows/macOS/Linux。",
+    "officialUrl": "https://obsproject.com/",
+    "summary": "OBS Studio",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-034",
+    "name": "GIMP",
+    "category": "免费开源桌面软件；访问平台：Windows/macOS/Linux等。",
+    "officialUrl": "https://www.gimp.org/",
+    "summary": "GIMP",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-035",
+    "name": "Inkscape",
+    "category": "免费开源桌面软件；访问平台：Windows/macOS/Linux等。",
+    "officialUrl": "https://inkscape.org/",
+    "summary": "Inkscape",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-036",
+    "name": "Audacity",
+    "category": "免费开源桌面软件；访问平台：Windows/macOS/Linux等。",
+    "officialUrl": "https://www.audacityteam.org/",
+    "summary": "Audacity",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-037",
+    "name": "MDN Web Docs",
+    "category": "免费学习、文档与电子书；访问平台：网页。",
+    "officialUrl": "https://developer.mozilla.org/",
+    "summary": "MDN Web Docs",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-038",
+    "name": "freeCodeCamp",
+    "category": "免费学习、文档与电子书；访问平台：网页。",
+    "officialUrl": "https://www.freecodecamp.org/",
+    "summary": "freeCodeCamp",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-039",
+    "name": "MIT OpenCourseWare",
+    "category": "免费学习、文档与电子书；访问平台：网页及课程提供的下载方式。",
+    "officialUrl": "https://ocw.mit.edu/",
+    "summary": "MIT OpenCourseWare",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-040",
+    "name": "Khan Academy",
+    "category": "免费学习、文档与电子书；访问平台：网页及官方应用。",
+    "officialUrl": "https://www.khanacademy.org/",
+    "summary": "Khan Academy",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-041",
+    "name": "OpenStax",
+    "category": "免费学习、文档与电子书；访问平台：网页及对应教材格式。",
+    "officialUrl": "https://openstax.org/",
+    "summary": "OpenStax",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-042",
+    "name": "Project Gutenberg",
+    "category": "免费学习、文档与电子书；访问平台：网页、电子阅读器。",
+    "officialUrl": "https://www.gutenberg.org/",
+    "summary": "Project Gutenberg",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-043",
+    "name": "ChatGPT Free",
+    "category": "免费AI资源；访问平台：官方支持的网页及应用。",
+    "officialUrl": "https://chatgpt.com/",
+    "summary": "ChatGPT Free",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-044",
+    "name": "Claude Free",
+    "category": "免费AI资源；访问平台：官方支持的网页及应用。",
+    "officialUrl": "https://claude.ai/",
+    "summary": "Claude Free",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-045",
+    "name": "Gemini",
+    "category": "免费AI资源；访问平台：官方支持的网页及应用。",
+    "officialUrl": "https://gemini.google.com/",
+    "summary": "Gemini",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-046",
+    "name": "Perplexity",
+    "category": "免费AI资源；访问平台：官方支持的网页及应用。",
+    "officialUrl": "https://www.perplexity.ai/",
+    "summary": "Perplexity",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-047",
+    "name": "Ollama",
+    "category": "免费AI资源；访问平台：官方支持的计算机系统。",
+    "officialUrl": "https://ollama.com/",
+    "summary": "Ollama",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  },
+  {
+    "id": "FR-048",
+    "name": "LM Studio",
+    "category": "免费AI资源；访问平台：官方支持的计算机系统。",
+    "officialUrl": "https://lmstudio.ai/",
+    "summary": "LM Studio",
+    "sourceFile": "通用免费资源分享大全与SEO_GEO_AEO知识库_V1.0.txt",
+    "checkedDate": "2026-12-09"
+  }
+]

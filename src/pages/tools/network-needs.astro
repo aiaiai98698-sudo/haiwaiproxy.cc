@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+---
+
+<BaseLayout
+  title="海外网络需求分析工具"
+  description="根据使用人数、业务系统、固定独享 IP 与企业 SLA 要求，匹配对应的网络服务类型并列出采购前必核问题。"
+  canonicalPath="/tools/network-needs/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '实用工具', href: '/tools/' }, { label: '网络需求分析' }]} />
+      <h1>海外网络需求分析工具</h1>
+      <p class="page-hero-lead">勾选非敏感需求信息，识别哪些需求普通订阅即可覆盖，哪些必须转向独立代理 IP 或企业专线。不会采集真实 IP 或账号。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container">
+      <div class="card card-pad" style="margin-bottom:20px;">
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div>
+            <label for="nn-scene" class="label">主要使用场景</label>
+            <select id="nn-scene" class="select">
+              <option value="personal">个人资料检索 / 日常浏览</option>
+              <option value="ai">AI 办公与海外协作软件</option>
+              <option value="video">国际视频会议 / 云端文件传输</option>
+              <option value="ecommerce">跨境电商业务系统</option>
+              <option value="team">远程团队 / 外贸企业生产办公</option>
+            </select>
+          </div>
+          <div>
+            <label for="nn-users" class="label">预计并发人数</label>
+            <input id="nn-users" type="number" min="1" max="500" value="1" class="input tabular" />
+          </div>
+          <div>
+            <label for="nn-budget" class="label">月度参考预算（元/月）</label>
+            <input id="nn-budget" type="number" min="0" value="50" class="input tabular" />
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px 20px;">
+          <label class="nn-check"><input type="checkbox" id="nn-fixed" /> 需要固定出口 IP（白名单）</label>
+          <label class="nn-check"><input type="checkbox" id="nn-dedicated" /> 需要独享出口 IP（不与他人共用）</label>
+          <label class="nn-check"><input type="checkbox" id="nn-sla" /> 需要正式 SLA 服务等级协议</label>
+          <label class="nn-check"><input type="checkbox" id="nn-compliance" /> 需要企业对公合规与统一权限管理</label>
+        </div>
+      </div>
+
+      <div id="nn-output" class="card card-pad"></div>
+      <DeepGuideSection guideId="tool-network-needs" />
+    </div>
+  </section>
+
+  <script>
+    const sceneEl = document.getElementById('nn-scene') as HTMLSelectElement;
+    const usersEl = document.getElementById('nn-users') as HTMLInputElement;
+    const budgetEl = document.getElementById('nn-budget') as HTMLInputElement;
+    const fixedEl = document.getElementById('nn-fixed') as HTMLInputElement;
+    const dedEl = document.getElementById('nn-dedicated') as HTMLInputElement;
+    const slaEl = document.getElementById('nn-sla') as HTMLInputElement;
+    const compEl = document.getElementById('nn-compliance') as HTMLInputElement;
+    const outEl = document.getElementById('nn-output')!;
+
+    function render() {
+      const users = Math.max(1, Number(usersEl.value) || 1);
+      const budget = Math.max(0, Number(budgetEl.value) || 0);
+      const needFixed = fixedEl.checked;
+      const needDed = dedEl.checked;
+      const needSla = slaEl.checked;
+      const needComp = compEl.checked;
+      const enterprise = needSla || needComp || users >= 15;
+      const strictIp = needFixed || needDed;
+
+      let serviceType = '消费型多地区网络订阅 / 辅助办公';
+      let note = '你的需求未勾选固定独享 IP 或正式企业 SLA，可优先关注常规套餐的流量周期、地区覆盖与客户端兼容性。';
+      let candidateHtml = `<p><strong>资料中有依据的参考方向：</strong>可浏览 <a href="/brands/">34 家品牌档案库</a>，或查看 <a href="/brands/guangsuyun/">光速云地区覆盖与套餐核查</a>。若只需小额流量，先算清月付实际支出与年付折算价差异。</p>`;
+
+      if (enterprise) {
+        serviceType = '企业国际专线（IPLC/IEPL）或合规企业 SD-WAN 组网';
+        note = '检测到正式 SLA、企业合规或较大团队并发要求：本站禁止在此场景下自动推荐普通个人消费型套餐。';
+        candidateHtml = `<div class="caveat-box"><strong>重要提示：</strong>普通消费级订阅无法替代正式企业网络基础设施。请直接向具备合规资质的运营商咨询书面 SLA、固定公网出口、双线冗余及对公合同条款。</div>`;
+      } else if (strictIp) {
+        serviceType = '独立静态/独享代理 IP 产品，或需线下书面确认的定制独享方案';
+        note = '检测到固定或独享出口 IP 需求：普通共享低价套餐不能满足此要求，不得自动推荐 99 元年付或普通月付档位。';
+        candidateHtml = `<p><strong>可进一步核查的方向：</strong><br />1. 正规独立代理 IP 服务商（核查 ASN、静态与独享条款）；<br />2. 若考虑代理品牌定制服务，例如资料中提及“按需独立部署专属原生 IP”的 <a href="/brands/guangsuyun/#custom-vs-regular">光速云定制版（680 元/月资料标价）</a>，必须先向客服书面确认具体覆盖地区、是否严格固定 IP 及退款条款（资料宣传不等于正式合同）。</p>`;
+      }
+
+      const checklist = [
+        '明确要求覆盖的具体国家/地区与节点数量',
+        '确认流量是“每月重置”还是“一次性总量”',
+        strictIp ? '书面确认出口 IP 是否独享、是否固定以及更换提前通知规则' : '核对常用设备客户端兼容性',
+        enterprise ? '要求正式 SLA、发票资质、数据合规与员工离职权限回收方案' : '优先评估短期试错成本，谨慎对待长期预付',
+      ];
+
+      outEl.innerHTML = `
+        <span class="pill ${enterprise ? 'pill-warn' : strictIp ? 'pill-info' : 'pill-ok'}">需求分析结果</span>
+        <h2 style="margin:10px 0 8px;">建议优先评估的服务类型：${serviceType}</h2>
+        <p style="font-size:0.93rem;color:var(--color-text-muted);">${note}</p>
+        <p style="font-size:0.86rem;" class="tabular">当前输入：并发 ${users} 人 · 预算参考 ¥${budget}/月 · 场景：${sceneEl.selectedOptions[0].text}</p>
+        ${candidateHtml}
+        <h3 style="font-size:1rem;margin-top:16px;">采购前必问清单</h3>
+        <ul style="padding-left:1.25rem;margin:0;font-size:0.9rem;">${checklist.map((c) => `<li>${c}</li>`).join('')}</ul>
+      `;
+    }
+
+    [sceneEl, usersEl, budgetEl, fixedEl, dedEl, slaEl, compEl].forEach((el) => el.addEventListener('input', render));
+    [sceneEl, fixedEl, dedEl, slaEl, compEl].forEach((el) => el.addEventListener('change', render));
+    render();
+  </script>
+</BaseLayout>
+
+<style>
+  .nn-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .nn-check input {
+    accent-color: var(--color-blue);
+  }
+</style>

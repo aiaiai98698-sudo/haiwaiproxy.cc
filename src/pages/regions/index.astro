@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import EvidenceBadge from '../../components/evidence/EvidenceBadge.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+import { regions } from '../../lib/data';
+import { SITE } from '../../lib/site';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '海外地区覆盖图鉴',
+  numberOfItems: regions.length,
+  itemListElement: regions.map((r, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: `${r.name}节点资料`,
+    url: `${SITE.url}/regions/${r.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="海外地区图鉴"
+  description="覆盖香港、台湾、日本、新加坡、美国、马来西亚及欧洲等 12 个海外地区的节点资料索引，严格区分节点标签、物理服务器与出口 IP 地理识别。"
+  canonicalPath="/regions/"
+  schema={schema}
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '地区图鉴' }]} />
+      <h1>海外地区图鉴</h1>
+      <p class="page-hero-lead">
+        索引 {regions.length} 个品牌资料涉及的海外地区。明确区分“节点显示名称”“实际服务器物理位置”与“出口 IP 地理识别”，缺失节点数量统一显示“未知”，禁止填 0。
+      </p>
+    </div>
+  </div>
+
+  <section class="section-compact">
+    <div class="container">
+      <div class="answer-box">
+        <span class="answer-box-label">核心口径说明</span>
+        <p style="margin:0;">
+          某个品牌未在地区资料中提及某国家/地区，不代表一定没有该节点，仅表示当前录入文本未覆盖；品牌列出地区数量也属于 <code>vendor_reported</code> 自述资料，不等于当前在线节点总数。
+        </p>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:28px;">
+        {regions.map((r) => (
+          <a href={`/regions/${r.slug}/`} class="card card-interactive card-pad" style="color:var(--color-text);display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="pill pill-blue">{r.code}</span>
+              <span style="font-size:0.8rem;color:var(--color-text-muted);">{r.area}</span>
+            </div>
+            <h2 style="font-size:1.18rem;margin:2px 0 0;">{r.name}</h2>
+            <p style="margin:0;font-size:0.84rem;color:var(--color-text-muted);" class="tabular">
+              提及品牌：{r.mentioningBrandCount} 家<br />
+              给出数量：{r.quantifiedBrandCount} 家 · 历史测速文字：{r.historicalPerfCount} 条
+            </p>
+            <div style="margin-top:auto;padding-top:6px;">
+              <EvidenceBadge status="vendor_reported" />
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <h2 class="section-title" style="margin-bottom:14px;">地区资料汇总表（可访问静态表）</h2>
+      <div class="table-wrap">
+        <table class="data-table tabular">
+          <thead>
+            <tr>
+              <th>地区</th>
+              <th>代码</th>
+              <th>地理区域</th>
+              <th>提及品牌数</th>
+              <th>明确数量品牌</th>
+              <th>未给数量品牌</th>
+              <th>历史文字记录</th>
+              <th>核验状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            {regions.map((r) => (
+              <tr>
+                <td><a href={`/regions/${r.slug}/`}><strong>{r.name}</strong></a></td>
+                <td>{r.code}</td>
+                <td>{r.area}</td>
+                <td>{r.mentioningBrandCount}</td>
+                <td>{r.quantifiedBrandCount}</td>
+                <td>{r.unquantifiedBrandCount}</td>
+                <td>{r.historicalPerfCount}</td>
+                <td>尚未独立核验</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <DeepGuideSection guideId="regions-hub" />
+    </div>
+  </section>
+</BaseLayout>

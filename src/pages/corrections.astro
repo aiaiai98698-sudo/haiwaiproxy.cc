@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+---
+<BaseLayout title="勘误与待核查队列" description="公开记录已知档案版本差异、缺失字段与待人工复核事项。" canonicalPath="/corrections/">
+  <div class="page-hero"><div class="container"><Breadcrumbs items={[{ label: '核查队列' }]} /><h1>勘误与待核查队列</h1><p class="page-hero-lead">资料冲突不静默覆盖，保留原始证据并公开列为待核查项。</p></div></div>
+  <section class="section-compact"><div class="container"><div class="card card-pad prose">
+    <ul>
+      <li><strong>光速云档案版本差异</strong>：母档案记录 7 档套餐，专项资料重点展开 4 档；本站完整保留 7 条原始记录，当前在售状态待重新核实。</li>
+      <li><strong>光速云节点数量口径</strong>：明确数量 6 地区合计 57，另有 6 地区未给数量；历史截图分别出现 62 与 70 节点版本。</li>
+      <li><strong>可信云 2026-08-11 截图日期</strong>：manifest 备注完整日期未在图底清晰显示，按批次暂记 2026-08-11，正式发布前待人工复核。</li>
+      <li><strong>跨站正文查重</strong>：当前未提供其他自有网站正文对照语料，跨站正文查重状态标记为“尚未执行”。</li>
+      <li><strong>人工质量审核</strong>：所有自动化检查通过的页面仍保持 <code>pending_human_review</code>，直至完成真实人工复核。</li>
+    </ul>
+  </div></div></section>
+</BaseLayout>

@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+import { brands, networkStats } from '../../lib/data';
+
+const iplcBrands = brands.filter((b) => b.networkFlags.hasIplc);
+---
+
+<BaseLayout
+  title="IPLC 专线百科与品牌资料提及核查"
+  description="解释 IPLC（国际私用租用线路）技术概念与消费级套餐区别，列出 34 家母档案中提及 IPLC 的 8 家品牌及交集说明。"
+  canonicalPath="/network/iplc/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '线路百科', href: '/network/' }, { label: 'IPLC 专线' }]} />
+      <h1>IPLC 国际私用租用线路</h1>
+      <p class="page-hero-lead">在 34 家品牌母档案 <code>network</code> 字段中，共有 {networkStats.allBrands.iplcCount} 家提及 IPLC（其中光速云与全球云同时提及 IEPL）。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container">
+      <div class="answer-box">
+        <span class="answer-box-label">简明答案</span>
+        <p style="margin:0;">IPLC（International Private Leased Circuit）指传统的国际点对点私用租用电路。在正规企业通信领域通常按独享带宽与正式 SLA 签署合同；而在消费型订阅资料中，IPLC 名称往往只反映部分节点或特定套餐（如光速云极速版、定制版）的传输架构描述。</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>品牌</th><th>是否同时提及 IEPL</th><th>状态</th><th>network 原文摘要</th></tr></thead>
+          <tbody>
+            {iplcBrands.map((b) => (
+              <tr>
+                <td><a href={b.canonicalPath}><strong>{b.name}</strong></a></td>
+                <td>{b.networkFlags.hasIepl ? '是（交集）' : '否'}</td>
+                <td>{b.isHistorical ? '历史档案' : '常规收录'}</td>
+                <td style="font-size:0.84rem;">{b.networkRaw}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:16px;"><a href="/tools/line-comparison/" class="btn btn-primary">打开 IEPL / IPLC / BGP 交互比较 →</a></p>
+      <DeepGuideSection guideId="network-iplc" />
+    </div>
+  </section>
+</BaseLayout>

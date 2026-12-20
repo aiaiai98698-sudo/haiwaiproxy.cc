@@ -1,0 +1,66 @@
+---
+import { SITE } from '../../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  publishedAt?: string;
+  updatedAt?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = '/images/cover-hero-lighthouse.webp',
+  noindex = false,
+  type = 'website',
+  publishedAt,
+  updatedAt,
+} = Astro.props;
+
+const fullTitle = title.includes(SITE.name) ? title : `${title}｜${SITE.name}`;
+const normalizedPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
+const canonicalUrl = new URL(normalizedPath, SITE.url).toString();
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, SITE.url).toString();
+const allowIndex = SITE.indexable && !noindex;
+const robotsContent = allowIndex ? 'index, follow' : 'noindex, nofollow';
+
+// Zero-placeholder verification hooks: emitted ONLY when real env vars are supplied
+const googleVerify = process.env.PUBLIC_GOOGLE_SITE_VERIFICATION || '';
+const bingVerify = process.env.PUBLIC_BING_SITE_VERIFICATION || '';
+const baiduVerify = process.env.PUBLIC_BAIDU_SITE_VERIFICATION || '';
+const shenmaVerify = process.env.PUBLIC_SHENMA_SITE_VERIFICATION || '';
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={robotsContent} />
+{googleVerify && <meta name="google-site-verification" content={googleVerify} />}
+{bingVerify && <meta name="msvalidate.01" content={bingVerify} />}
+{baiduVerify && <meta name="baidu-site-verification" content={baiduVerify} />}
+{shenmaVerify && <meta name="shenma-site-verification" content={shenmaVerify} />}
+<link rel="canonical" href={canonicalUrl} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="sitemap" href="/sitemap.xml" />
+<link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
+
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:locale" content="zh_CN" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+{publishedAt && <meta property="article:published_time" content={publishedAt} />}
+{updatedAt && <meta property="article:modified_time" content={updatedAt} />}

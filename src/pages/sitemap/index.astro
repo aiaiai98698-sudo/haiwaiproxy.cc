@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import { getCollection } from 'astro:content';
+import { brands, regions } from '../../lib/data';
+
+const articles = await getCollection('articles');
+---
+
+<BaseLayout title="HTML 网站地图" description="海外代理（haiwaiproxy.cc）全站公开页面索引。" canonicalPath="/sitemap/">
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'HTML 网站地图' }]} />
+      <h1>HTML 网站地图</h1>
+      <p class="page-hero-lead">覆盖本站全部研究文章、地区图鉴、线路百科、34 家品牌档案与实用工具。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container grid-2">
+      <div class="card card-pad">
+        <h2>核心栏目与工具</h2>
+        <ul>
+          <li><a href="/">首页</a></li>
+          <li><a href="/regions/">海外地区图鉴</a></li>
+          <li><a href="/proxy/">代理 IP 属性总览</a>（<a href="/proxy/native-ip/">原生 IP</a>、<a href="/proxy/residential/">住宅 IP</a>、<a href="/proxy/static/">静态 IP</a>、<a href="/proxy/dedicated/">独享 IP</a>）</li>
+          <li><a href="/network/">国际线路百科</a>（<a href="/network/iepl/">IEPL</a>、<a href="/network/iplc/">IPLC</a>）</li>
+          <li><a href="/research/network-labels/">34 家线路标签调查</a></li>
+          <li><a href="/research/line-evidence/">线路与证据交叉研究</a></li>
+          <li><a href="/research/performance/">原始测速截图归档</a></li>
+          <li><a href="/scenarios/">出海场景</a>（<a href="/scenarios/remote-work/">远程办公</a>、<a href="/scenarios/ecommerce/">跨境电商</a>）</li>
+          <li><a href="/knowledge/clients/">28 个客户端档案</a> · <a href="/ai/">AI 与短剧工具库</a> · <a href="/resources/">48 份免费资源库</a></li>
+          <li><a href="/tools/">实用工具</a>（<a href="/tools/region-finder/">地区速查</a>、<a href="/tools/ip-glossary/">IP 术语对照</a>、<a href="/tools/line-comparison/">线路比较</a>、<a href="/tools/network-needs/">需求分析</a>、<a href="/tools/service-type/">服务类型判断</a>、<a href="/tools/transfer-time/">带宽与下载时间</a>、<a href="/tools/budget/">预算计算</a>、<a href="/tools/brand-compare/">品牌比较</a>）</li>
+          <li><a href="/about/">关于</a> · <a href="/methodology/">编辑方法</a> · <a href="/data-sources/">数据来源</a> · <a href="/commercial-disclosure/">商业披露</a> · <a href="/corrections/">核查队列</a> · <a href="/privacy/">隐私与免责</a></li>
+        </ul>
+      </div>
+      <div class="card card-pad">
+        <h2>研究文章（{articles.length}）与地区（{regions.length}）</h2>
+        <ul>
+          {articles.map((a) => <li><a href={`/blog/${a.id}/`}>{a.data.title}</a></li>)}
+        </ul>
+        <h3>海外地区图鉴</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:6px 12px;">
+          {regions.map((r) => <a href={`/regions/${r.slug}/`}>{r.name}</a>)}
+        </div>
+      </div>
+      <div class="card card-pad" style="grid-column:1/-1;">
+        <h2>34 家品牌档案</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px 14px;">
+          {brands.map((b) => <a href={b.canonicalPath}>{String(b.order).padStart(2, '0')}. {b.name}</a>)}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

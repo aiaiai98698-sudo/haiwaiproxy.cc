@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import DeepGuideSection from '../../components/editorial/DeepGuideSection.astro';
+---
+
+<BaseLayout
+  title="独享 IP 与共享 IP 区别及套餐核查"
+  description="解析独享 IP 与共享 IP 的成本与隔离差异，说明为什么普通消费型套餐不得自动继承定制版独享属性。"
+  canonicalPath="/proxy/dedicated/"
+  pagefindBody
+>
+  <div class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '代理 IP 属性', href: '/proxy/' }, { label: '独享/共享 IP' }]} />
+      <h1>独享 IP 与共享 IP</h1>
+      <p class="page-hero-lead">独享资源意味着单独分配、成本显著更高，不能通过低价共享订阅的名称或地区标签自动推定。</p>
+    </div>
+  </div>
+  <section class="section-compact">
+    <div class="container">
+      <div class="answer-box">
+        <span class="answer-box-label">简明答案</span>
+        <p style="margin:0;">共享 IP 由多个用户共同分摊成本，是消费级机场套餐的常态；独享 IP 仅分配给单一用户或账户，用于降低连带风控风险。独享 IP 与独享带宽、固定 IP、住宅 IP 都是彼此独立的权益条件。</p>
+      </div>
+      <div class="card card-pad">
+        <h2>典型资料实例：光速云权益分层</h2>
+        <p>在用户提供的光速云资料中，“专属原生 IP 与独立带宽”仅出现在 <strong>680 元/月定制版</strong>（按需独立部署）中；普通 <strong>99 元/年轻量版</strong>与 <strong>147 元/247GB 一次性套餐</strong>未标注独享属性。</p>
+        <a href="/brands/guangsuyun/#custom-vs-regular" class="btn btn-primary">查看光速云定制版核查详情 →</a>
+      </div>
+      <DeepGuideSection guideId="proxy-dedicated" />
+    </div>
+  </section>
+</BaseLayout>
